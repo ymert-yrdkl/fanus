@@ -8,8 +8,7 @@ import { REFERANSLAR } from "@/site/icerik";
 import { dugmeSinifi } from "./dugme";
 
 /**
- * Giriş: afiş gibi büyük başlık solda, sağda (telefonda altta) 3B silindir fanus. Altta ince çizgiyle ayrılmış
- * "şu an yayında" satırı.
+ * Giriş: afiş gibi büyük başlık, kısa metin ve düğmeler. Altta ince çizgiyle ayrılmış "şu an yayında" satırı.
  */
 export default function Giris() {
   const kok = useRef<HTMLElement>(null);
@@ -103,9 +102,6 @@ export default function Giris() {
           </div>
         </div>
       </div>
-
-      {/* Telefonda alev bu boşlukta yanar */}
-      <div aria-hidden="true" className="h-[44svh] md:hidden" />
 
       <div
         data-giris

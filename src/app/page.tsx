@@ -5,7 +5,6 @@ import HizmetVitrini from "@/bilesenler/HizmetVitrini";
 import Isler from "@/bilesenler/Isler";
 import Manifesto from "@/bilesenler/Manifesto";
 import Serit from "@/bilesenler/Serit";
-import FanusSahnesi from "@/sahne/FanusSahnesi";
 import type { Metadata } from "next";
 import { SITE } from "@/site/ayarlar";
 import { REFERANSLAR } from "@/site/icerik";
@@ -43,11 +42,8 @@ export default async function AnaSayfa() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(yapilandirilmisVeri) }} />
-      {/* Telefonda en büyük öğe fanusun sabit görseli: HTML gelir gelmez istensin (LCP). HTML'e gömmek denendi:
-          Next görseli sayfa verisinde ikinci kez yazdığı için HTML ~19 KB büyüyor, ölçüme faydası çıkmadı */}
-      <link rel="preload" as="image" href="/fanus-telefon.webp" media="(max-width: 767px)" fetchPriority="high" />
-      <FanusSahnesi />
-      {/* Bütün sayfa kâğıt üstünde (3B sahne dahil); tek koyu blok fiyat tahtası (kendi data-zemin="koyu"su) */}
+      {/* Ana sayfada 3B fanus yok (17 Aralık 2026, Yusuf: "zayıf duruyor, yerine bir şey istemiyorum").
+          Bütün sayfa kâğıt üstünde; tek koyu blok fiyat tahtası (kendi data-zemin="koyu"su) */}
       <main id="icerik" data-zemin="acik">
         <Giris />
         <Manifesto />
