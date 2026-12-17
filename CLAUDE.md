@@ -180,6 +180,8 @@ yeniden kurulur (`SayfaEtkileri`). Fiyat ve paketler `src/site/icerik.ts` › PA
   Rehbere 2 yazı: mobil uygulama, özel yazılım (mağaza ücretleri ve kuralları resmi kaynaklı); yazılar birbirine
   bağlı, `guncelleme` tarihi. Site haritasında gerçek tarih (`SAYFALARIN_GUNCELLENMESI`, metin değişince elle).
   Düzeltme: Google Play geliştirici ücreti yıllık değil tek seferlik (25 USD). Şehir sayfası açılmaz (kapı sayfası).
+  YAYINDA (17 Aralık, e350e77); IndexNow gönderildi, Search Console'da ana sayfa ve iki yeni yazı için dizine ekleme
+  istendi (softfanus hesabı ayrı Chrome profilinde; diğer profillerdeki hesapların mülke erişimi yok).
 - Saklanan iş: dinamik QR/NFC hizmeti (`/hizmetler/dinamik-qr`, 1 Kasım 2026 oturumu, hiç yayına alınmadı) git
   stash'te: `git stash list` › "dinamik-qr hizmeti". 17 Aralık SEO turuyla aynı dosyalara dokunuyor (icerik.ts, seo.ts,
   hizmet sayfaları, CLAUDE.md, docs/seo.md); geri alınırken çakışmalar elle çözülür.
