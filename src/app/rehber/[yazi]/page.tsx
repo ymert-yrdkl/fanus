@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/rehber/[yazi]">):
   const meta = sayfaMetasi({ baslik: y.seoBasligi, aciklama: y.aciklama, yol: `/rehber/${y.adres}` });
   return {
     ...meta,
-    openGraph: { ...meta.openGraph, type: "article", publishedTime: y.tarih, modifiedTime: y.tarih },
+    openGraph: { ...meta.openGraph, type: "article", publishedTime: y.tarih, modifiedTime: y.guncelleme ?? y.tarih },
   };
 }
 
@@ -46,13 +46,17 @@ export default async function RehberYazisiSayfasi({ params }: PageProps<"/rehber
         headline: y.baslik,
         description: y.aciklama,
         datePublished: y.tarih,
-        dateModified: y.tarih,
+        dateModified: y.guncelleme ?? y.tarih,
+        // Rehberin parçası (yazılar rehber sayfasından ve birbirinden bağlantı alır)
+        isPartOf: { "@id": `${tamAdres("/rehber")}#sayfa` },
         inLanguage: "tr-TR",
         author: ISLETME,
         publisher: ISLETME,
         mainEntityOfPage: { "@id": `${tamAdres(yol)}#sayfa` },
         image: tamAdres("/opengraph-image.png"),
-        ...(hizmet ? { about: { "@type": "Service", name: hizmet.ad, url: tamAdres(`/hizmetler/${hizmet.adres}`) } } : {}),
+        ...(hizmet
+          ? { about: { "@type": "Service", name: hizmet.ad, url: tamAdres(`/hizmetler/${hizmet.adres}`) } }
+          : {}),
       },
       {
         "@type": "FAQPage",
@@ -68,9 +72,21 @@ export default async function RehberYazisiSayfasi({ params }: PageProps<"/rehber
   return (
     <main id="icerik" data-zemin="acik">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(yapilandirilmisVeri) }} />
-      <SayfaBasi iz={[{ ad: "Rehber", adres: "/rehber" }, { ad: y.baslik }]} baslik={y.baslik} uzunBaslik metin={y.ozet}>
+      <SayfaBasi
+        iz={[{ ad: "Rehber", adres: "/rehber" }, { ad: y.baslik }]}
+        baslik={y.baslik}
+        uzunBaslik
+        metin={y.ozet}
+      >
         <p className="etiket">
-          <time dateTime={y.tarih}>{tarihBicimi.format(new Date(y.tarih))}</time> · {y.okumaDakika} dakikalık okuma
+          <time dateTime={y.tarih}>{tarihBicimi.format(new Date(y.tarih))}</time>
+          {y.guncelleme && (
+            <>
+              {" "}
+              · güncellendi <time dateTime={y.guncelleme}>{tarihBicimi.format(new Date(y.guncelleme))}</time>
+            </>
+          )}{" "}
+          · {y.okumaDakika} dakikalık okuma
         </p>
       </SayfaBasi>
 

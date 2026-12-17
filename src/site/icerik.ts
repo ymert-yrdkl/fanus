@@ -23,6 +23,11 @@ export type Hizmet = {
   sayfaMetni: string;
   seoBasligi: string;
   seoAciklamasi: string;
+  /**
+   * Sayfa başının hemen altındaki kısa tanım: aranan soruya ilk cümlede cevap verir. Google ve yapay zekâ aramaları
+   * sayfanın başındaki, kendi başına anlaşılan bu tür paragrafları alıntılar.
+   */
+  nedir: { baslik: string; paragraflar: string[] };
   kimlerIcin: string[];
   ozellikler: OzellikGrubu[];
   paketler: PaketKodu[];
@@ -191,6 +196,13 @@ export function kdvHaricYaz(tutar: number, baslangic = false) {
   return `${fiyatYaz(tutar)} ${kdvEki(baslangic)}`;
 }
 
+/** Paketin fiyatı metin olarak: "₺65.000 +KDV" (fiyatlar metinlere elle yazılmaz). */
+const paketFiyati = (kod: PaketKodu) => kdvHaricYaz(paketBul(kod).fiyat!, paketBul(kod).baslangic);
+
+// Kaynaklar (17 Aralık 2026'da okundu):
+// - Google'ın tarama süresi ("birkaç günden birkaç haftaya"): developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl
+// - Apple Developer Program yıllık 99 USD: developer.apple.com/support/enrollment
+// - Google Play tek seferlik 25 USD kayıt ücreti: support.google.com/googleplay/android-developer/answer/6112435
 export const HIZMETLER: Hizmet[] = [
   {
     kod: "eticaret",
@@ -210,8 +222,14 @@ export const HIZMETLER: Hizmet[] = [
     sayfaMetni:
       "Ürünlerinizi kendiniz eklediğiniz, kartla ödeme alan, siparişi ve kargoyu tek panelden yönettiğiniz e-ticaret sitesi.",
     seoBasligi: "E-ticaret Sitesi Yaptırma ve Fiyatı",
-    seoAciklamasi:
-      "E-ticaret sitesi yaptırma: ürün ve stok paneli, iyzico/PayTR ile kartla ödeme, sipariş ve kargo takibi. ₺65.000 +KDV, yıllık yenileme ₺2.399 +KDV.",
+    seoAciklamasi: `Kendi alan adınızda satan online mağaza: ürün ve stok paneli, iyzico ya da PayTR ile kartla ödeme, kargo takibi. ${paketFiyati("e-ticaret")}, Türkiye geneli.`,
+    nedir: {
+      baslik: "E-ticaret sitesi nedir, kimler yaptırmalı?",
+      paragraflar: [
+        "E-ticaret sitesi, ürünlerinizi kendi alan adınızda satan online mağazadır: müşteri ürünü seçer, sepete ekler, kartla, havaleyle ya da kapıda öder; sipariş yönetim panelinize düşer. Pazaryerinden farkı, mağazanın, müşteri listesinin ve kampanyaların sizin elinizde olması ve satış başına pazaryeri komisyonu ödememenizdir. Kartla ödemede yalnız ödeme kuruluşunun (iyzico, PayTR) kesintisi kalır.",
+        "Kendi ürününü üreten markalar, butik mağazalar, baskı ve promosyon işletmeleri ve pazaryerinin yanında kendi sitesini de açmak isteyenler için kurulur. Türkiye'nin neresinde olursanız olun iş uzaktan yürür: görüşmeler telefonla ya da görüntülü yapılır, tasarım bağlantıyla onayınıza gelir, ürünleriniz panelden ya da gönderdiğiniz tablodan yüklenir.",
+      ],
+    },
     kimlerIcin: ["Üretici markalar", "Butik mağazalar", "Baskı ve promosyon", "Pazaryerinden kendi sitesine geçenler"],
     ozellikler: [
       {
@@ -268,6 +286,15 @@ export const HIZMETLER: Hizmet[] = [
         soru: "Pazaryerlerinde de satıyorum, ikisi birlikte olur mu?",
         cevap: "Olur. Trendyol ya da Hepsiburada ile ürün ve stok eşitlemesi web otomasyonu olarak ayrıca kurulabilir.",
       },
+      {
+        soru: "Satışa başlamak için hangi kayıtlar gerekir?",
+        cevap:
+          "Vergi kaydı olan bir işletme ve satışa başlamadan önce ETBİS kaydı gerekir. Sitede ön bilgilendirme formu, mesafeli satış sözleşmesi, iade koşulları ve KVKK aydınlatma metni bulunmalıdır; paketimizde bu sayfaların taslağı var. Ayrıntılı liste ve resmi kaynaklar rehberdeki “E-ticaret sitesi kurmak için neler gerekir?” yazısında.",
+      },
+      {
+        soru: "Abonelikli hazır mağaza altyapısından farkı ne?",
+        cevap: `Hazır mağaza altyapılarında abonelik ücreti ödenir ve tasarım çoğunlukla temalarla sınırlıdır. Bizde site bir kez ödenir; yıllık yenileme (${kdvHaricYaz(YILLIK_YENILEME)}) sunucu, SSL, güncelleme ve yedeği kapsar. Tasarım ve özellikler işletmenize göre yapılır.`,
+      },
     ],
   },
   {
@@ -287,9 +314,15 @@ export const HIZMETLER: Hizmet[] = [
     sayfaBasligi: "İlk bakışta güven veren site.",
     sayfaMetni:
       "Tek sayfalık bir tanıtım sitesinden yönetim panelli, çok dilli kurumsal siteye kadar. Firmanızı doğru anlatan, telefonda hızlı açılan ve Google'da bulunan bir site.",
-    seoBasligi: "Kurumsal Web Sitesi Yaptırma ve Fiyatı",
-    seoAciklamasi:
-      "Kurumsal web sitesi yaptırma: tek sayfa site ₺9.999 +KDV, yönetim panelli tam paket ₺45.000 +KDV. Sıfırdan tasarım, SEO, çok dil, hızlı açılan sayfalar.",
+    seoBasligi: "Kurumsal Web Sitesi Yaptırma ve Fiyatları",
+    seoAciklamasi: `Sektörünüze göre sıfırdan tasarlanan, telefonda hızlı açılan, Google'da bulunan site. Tek sayfa ${paketFiyati("tek-sayfa")}, yönetim panelli tam paket ${paketFiyati("kurumsal")}.`,
+    nedir: {
+      baslik: "Kurumsal web sitesi ne işe yarar?",
+      paragraflar: [
+        "Kurumsal web sitesi, firmanızı, hizmetlerinizi ya da ürünlerinizi, referanslarınızı ve iletişim bilgilerinizi anlatan sitedir. Sizi ilk kez duyan biri genellikle önce adınızı ya da işinizi internette arar; karşısına çıkan site, arayıp aramayacağına ya da teklif isteyip istemeyeceğine karar verdiği ilk izlenimdir. Bu yüzden telefonda hızlı açılmalı, ne yaptığınızı ilk ekranda söylemeli ve aranan kelimelerle bulunmalıdır.",
+        "İki yol var: her şeyi tek sayfada anlatan, içeriğini bizim güncellediğimiz tek sayfa site ya da istediğiniz kadar sayfası, yönetim paneli, blogu ve çok dili olan tam paket. İkisinde de hazır tema kullanılmaz, tasarım sektörünüze göre çizilir. Türkiye'nin her yerinden çalışıyoruz; görüşmeler telefonla ya da görüntülü yapılır.",
+      ],
+    },
     kimlerIcin: ["Üretim ve sanayi", "Klinik ve ofisler", "Restoran ve kafeler", "Hizmet işletmeleri"],
     ozellikler: [
       {
@@ -346,6 +379,15 @@ export const HIZMETLER: Hizmet[] = [
         soru: "Mevcut sitemin Google sıralaması kaybolur mu?",
         cevap: "Eski adreslerden yenilerine yönlendirme kurarız; sayfalarınız Google'da bulunmaya devam eder.",
       },
+      {
+        soru: "Kurumsal web sitesi fiyatı neye göre değişir?",
+        cevap: `Sayfa sayısına, yönetim paneli ve çok dil isteyip istemediğinize, içeriği kimin hazırlayacağına göre. Tek sayfa site ${paketFiyati("tek-sayfa")}, tam paket ${paketFiyati("kurumsal")}; paketin dışında kalan istekler için yazılı teklif verilir, teklifte olmayan bir kalem sonradan faturaya eklenmez.`,
+      },
+      {
+        soru: "Site yayına girince Google'da ne zaman görünür?",
+        cevap:
+          "Yayından sonra site haritası Search Console'a gönderilir. Google'a göre taramanın tamamlanması birkaç günden birkaç haftaya kadar sürebilir. Sıralama ise rekabete, içeriğe ve sitenin geçmişine bağlıdır; hiç kimse belirli bir sırayı garanti edemez.",
+      },
     ],
   },
   {
@@ -365,9 +407,15 @@ export const HIZMETLER: Hizmet[] = [
     sayfaBasligi: "Masadaki kod, telefondaki menü.",
     sayfaMetni:
       "Restoran, kafe ve pastaneler için dijital menü. Müşteri okutur, menü açılır; fiyatı panelden değiştirirsiniz, kod aynı kalır.",
-    seoBasligi: "QR Menü: Restoran ve Kafe İçin Dijital Menü",
-    seoAciklamasi:
-      "Restoran, kafe ve pastaneler için QR menü: kategoriler, fotoğraflar, porsiyon fiyatları, panelden anında güncelleme. ₺9.999 +KDV'den başlayan fiyatlar.",
+    seoBasligi: "QR Menü Sistemi ve Fiyatları: Restoran ve Kafe",
+    seoAciklamasi: `Masadan okutulan dijital menü: kategoriler, fotoğraflar, porsiyon fiyatları, panelden anında güncelleme, baskıya hazır kodlar. ${paketFiyati("qr-menu")} başlayan.`,
+    nedir: {
+      baslik: "QR menüyle masada ne değişir?",
+      paragraflar: [
+        "QR menü, müşterinin masadaki kodu telefonunun kamerasıyla okutup menünüzü tarayıcıda açtığı dijital menüdür; uygulama indirmek gerekmez. Fiyatı, fotoğrafı ya da tükenen ürünü panelden değiştirirsiniz; değişiklik aynı kodla açılan menüde hemen görünür, menüyü yeniden bastırmazsınız.",
+        "Restoran, kafe, pastane ve otel işletmeleri için logonuz ve renklerinizle kurulur; isterseniz birden çok dilde ve telefonla ya da WhatsApp'tan sipariş düğmesiyle. Masalar için kodlar baskıya hazır teslim edilir. Türkiye'nin her yerine uzaktan kurulur: ürün listenizi ve fotoğraflarınızı gönderirsiniz, menü bağlantıyla onayınıza gelir.",
+      ],
+    },
     kimlerIcin: ["Restoranlar", "Kafeler", "Pastaneler", "Otel ve plaj işletmeleri"],
     ozellikler: [
       {
@@ -415,6 +463,16 @@ export const HIZMETLER: Hizmet[] = [
         soru: "Müşterinin uygulama indirmesi gerekir mi?",
         cevap: "Hayır. Telefonun kamerasıyla okutmak yeterli; menü tarayıcıda açılır.",
       },
+      {
+        soru: "QR menü varken basılı fiyat listesi de gerekir mi?",
+        cevap:
+          "Evet. Fiyat Etiketi Yönetmeliği'ne göre lokanta, restoran, kafe ve pastanelerde giriş kapısına fiyat listesi konur. Masalardaki liste karekodla gösterilebilir, ama müşteri isterse listeyi ayrıca vermeniz gerekir. Ayrıntılar ve kaynaklar rehberdeki “QR menü nedir, nasıl çalışır?” yazısında.",
+      },
+      {
+        soru: "Menü birden çok dilde olur mu?",
+        cevap:
+          "Olur. Ürün adları ve açıklamaları istediğiniz dillerde girilir, müşteri menüde dilini seçer. Çok dilli menüde fiyat, dil ve ürün sayısına göre başlangıç fiyatının üstüne çıkar.",
+      },
     ],
   },
   {
@@ -430,13 +488,20 @@ export const HIZMETLER: Hizmet[] = [
       "Üretim takibi, iş emirleri ve stok sayımı",
       "Size özel yönetim panelleri ve raporlar",
     ],
-    ustBaslik: "Özel yazılım ve iş otomasyonu",
+    ustBaslik: "Özel yazılım yaptırma ve iş otomasyonu",
     sayfaBasligi: "Tekrar eden işi yazılıma devredin.",
     sayfaMetni:
       "Her gün elle yaptığınız işleri birbirine bağlayan özel yazılım: sipariş, fatura, kargo, randevu ve bildirimlerden üretim takibine; mevcut sistemlerinize eklenir, kendiliğinden yürür.",
-    seoBasligi: "Özel Yazılım ve İş Otomasyonu",
+    seoBasligi: "Özel Yazılım Yaptırma ve İş Otomasyonu",
     seoAciklamasi:
-      "Özel yazılım ve iş otomasyonu: sipariş, fatura, kargo ve WhatsApp bildirim akışları, üretim takibi, ERP ve muhasebe bağlantısı. Fiyat teklifle belirlenir.",
+      "Sipariş, fatura, kargo ve WhatsApp bildirimlerini birbirine bağlayan, üretim ve stok takibi yapan, ERP ve muhasebeye bağlanan size özel yazılım. Fiyat teklifle.",
+    nedir: {
+      baslik: "Özel yazılım nedir, ne zaman gerekir?",
+      paragraflar: [
+        "Özel yazılım, hazır programların karşılamadığı ya da birkaç program arasında elle taşınan işler için işletmenize göre yazılan yazılımdır. Çoğu zaman sıfırdan büyük bir sistem değildir, var olanları birbirine bağlayan akışlardır: sipariş gelince stok düşer, fatura kesilir, müşteriye WhatsApp'tan haber gider, gün sonunda rapor e-postanıza gelir.",
+        "Gerekip gerekmediğini anlamanın kısa yolu şu: her gün aynı bilgiyi bir yerden alıp başka bir yere elle yazıyorsanız ya da aynı tabloyu her hafta yeniden dolduruyorsanız, o iş yazılıma devredilebilir. İhtiyacı dinler, bağlanacak sistemlere bakar ve yazılı fiyat veririz; iş Türkiye'nin her yerinden uzaktan yürür.",
+      ],
+    },
     kimlerIcin: ["E-ticaret siteleri", "Üretim ve atölyeler", "Randevulu işletmeler", "Ofis ve muhasebe işleri"],
     ozellikler: [
       {
@@ -493,6 +558,16 @@ export const HIZMETLER: Hizmet[] = [
         cevap:
           "Akışlar tarayıcıda çalışan panellerle kurulur; telefonda da kullanılır, barkod okuma gibi işler telefonun kamerasıyla yapılır. Mağazadan indirilen ayrı bir uygulama gerekiyorsa (bildirim, çevrimdışı çalışma, abonelik) onu da yaparız: Mobil uygulama hizmeti.",
       },
+      {
+        soru: "Hazır program varken neden özel yazılım?",
+        cevap:
+          "Hazır program işinizin çoğunu görüyorsa onu kullanmaya devam edin; özel yazılım çoğu zaman onun yerine değil yanına kurulur. Hazır programın yapamadığı ya da programlar arasında elle taşınan işler, size özel küçük akışlarla kendiliğinden yürür hâle gelir.",
+      },
+      {
+        soru: "Nasıl başlıyoruz?",
+        cevap:
+          "Önce bir görüşmede bugün elle yaptığınız işleri ve kullandığınız programları konuşuruz. Bağlanacak sistemlere baktıktan sonra hangi akışların kurulacağını ve fiyatını yazılı olarak veririz; onaydan sonra akışlar tek tek kurulur ve sizinle birlikte denenir.",
+      },
     ],
   },
   {
@@ -509,13 +584,20 @@ export const HIZMETLER: Hizmet[] = [
       "Uygulama içi abonelik (Apple ve Google)",
       "Yönetim paneli ve API ile birlikte",
     ],
-    ustBaslik: "Mobil uygulama geliştirme",
+    ustBaslik: "Mobil uygulama yaptırma",
     sayfaBasligi: "Mağazada yayınlanan, cepte duran uygulama.",
     sayfaMetni:
       "iPhone ve Android için tek kod tabanıyla yazılan, App Store ve Google Play'de yayınlanan mobil uygulamalar: üyelik, bildirim, harita, kamera, abonelik ve yapay zekâ destekli özellikler; arkasında yönetim paneli ve API.",
-    seoBasligi: "Mobil Uygulama Geliştirme: iOS ve Android",
+    seoBasligi: "Mobil Uygulama Yaptırma: iOS ve Android",
     seoAciklamasi:
-      "iOS ve Android mobil uygulama geliştirme: tek kod tabanı, App Store ve Google Play yayını, bildirim, abonelik, yönetim paneli. Fiyat teklifle belirlenir.",
+      "iPhone ve Android için tek kod tabanıyla yazılan uygulama: App Store ve Google Play yayını, bildirim, abonelik, yönetim paneli ve API. Fiyat teklifle.",
+    nedir: {
+      baslik: "Mobil uygulama mı, mobil uyumlu site mi?",
+      paragraflar: [
+        "Mobil uygulama, App Store ya da Google Play'den indirilip telefona kurulan yazılımdır; mobil uyumlu site ise tarayıcıda açılır, kurulum istemez. Anlık bildirim göndermek, çevrimdışı çalışmak, kamerayı ve konumu sık kullanmak ya da uygulama içi abonelik satmak istiyorsanız uygulama doğru seçimdir. Amacınız tanıtım ve satışsa çoğu zaman iyi bir site yeter.",
+        "Uygulamaları iPhone ve Android için tek kod tabanıyla yazarız; iki mağazaya aynı sürüm gider, arkasında yönetim paneli ve API bulunur. Mağaza hesapları sizin adınıza açılır, uygulama sizin adınızla yayınlanır. Görüşmeler Türkiye'nin her yerinden uzaktan yapılır.",
+      ],
+    },
     kimlerIcin: [
       "Abonelikli hizmetler",
       "Sadakat ve kampanya uygulamaları",
@@ -562,12 +644,17 @@ export const HIZMETLER: Hizmet[] = [
       {
         soru: "Mağazaya kim yükler, uygulama kimin adına yayınlanır?",
         cevap:
-          "Apple ve Google geliştirici hesapları sizin adınıza açılır (yıllık ücretleri mağazalara siz ödersiniz); yayın sürecini, görselleri ve açıklamayı biz hazırlarız. Uygulama sizin hesabınızda, sizin adınızla yayınlanır.",
+          "Apple ve Google geliştirici hesapları sizin adınıza açılır; Apple'ın yıllık, Google Play'in tek seferlik kayıt ücretini mağazalara siz ödersiniz. Yayın sürecini, görselleri ve açıklamayı biz hazırlarız; uygulama sizin hesabınızda, sizin adınızla yayınlanır.",
       },
       {
         soru: "Abonelik ya da ücretli özellik satabilir miyim?",
         cevap:
           "Evet. App Store ve Google Play'in uygulama içi abonelik sistemi kurulur; ücretler mağaza üzerinden tahsil edilir, ücretsiz ve premium planlar ayrılır.",
+      },
+      {
+        soru: "Mobil uygulama fiyatı neye göre değişir?",
+        cevap:
+          "Ekran sayısına, üyelik, bildirim, ödeme ve abonelik gibi özelliklere, arkasında yönetim paneli gerekip gerekmediğine ve hangi sistemlere bağlanacağına göre. Bu yüzden sabit paket yerine ihtiyacı dinledikten sonra yazılı fiyat veririz.",
       },
     ],
   },
@@ -615,7 +702,6 @@ export const REFERANSLAR: Referans[] = [
     alanAdi: "dijitalbaskimerkezim.com",
     adres: "https://dijitalbaskimerkezim.com",
     tur: "E-ticaret",
-    sehir: "Düzce",
     ozet: "Promosyon ürünleri, UV, DTF ve dijital baskı için online mağaza. Müşteri logosunu yükler, ürünün üzerinde görür, fiyatı teklif beklemeden öğrenir.",
     maddeler: [
       "Logonuzla deneyin: ürün üzerinde önizleme",
@@ -639,7 +725,6 @@ export const REFERANSLAR: Referans[] = [
     gosterim: "nfcqrkartim",
     adres: "https://nfcqrkartimcom.ahmcloud.com",
     tur: "Ürün ve e-ticaret",
-    sehir: "Düzce",
     ozet: "İşletmelerin kasasına konan NFC ve dinamik QR'lı pleksi standlar (Google yorum, Instagram takip) için ürün ve satış sitesi: sepet, ödeme, sipariş takibi ve yönetim paneli.",
     maddeler: [
       "NFC ve dinamik QR: tek dokunuşla yorum ya da takip",
@@ -661,7 +746,6 @@ export const REFERANSLAR: Referans[] = [
     alanAdi: "ayyildizrobotics.com",
     adres: "https://ayyildizrobotics.com",
     tur: "Kurumsal site ve parça kataloğu",
-    sehir: "Düzce",
     ozet: "Membran pres yedek parça ve CNC hassas torna üreticisi için kurumsal site ve ölçü şemalı parça kataloğu. Fiyatlar onaylı firma üyelerine açılır.",
     maddeler: [
       "336 parça ailesi, ölçü şemasıyla",
@@ -684,7 +768,6 @@ export const REFERANSLAR: Referans[] = [
     alanAdi: "emrepide.com.tr",
     adres: "https://emrepide.com.tr",
     tur: "Kurumsal site ve QR menü",
-    sehir: "Düzce",
     ozet: "Azmimilli'de 25 yılı aşkın taş fırın pide salonu için site, blog ve masadan okutulan QR menü. Müşteri menüden seçer, telefonla ya da WhatsApp'tan sipariş verir.",
     maddeler: [
       "QR menü: menu.emrepide.com.tr",
@@ -784,8 +867,8 @@ export const SSS = [
       "Hayır. QR kod menünün adresini taşır; panelden değiştirdiğiniz fiyat aynı kodla açılan menüde hemen görünür.",
   },
   {
-    soru: "Şehir dışındayız, birlikte çalışabilir miyiz?",
+    soru: "Türkiye'nin her yerinde çalışıyor musunuz?",
     cevap:
-      "Evet. Görüşmeler telefonla ya da görüntülü yapılır, taslaklar bağlantıyla paylaşılır. Referanslarımız Düzce'de ama işin hiçbir adımı aynı şehirde olmayı gerektirmiyor.",
+      "Evet. Görüşmeler telefonla ya da görüntülü yapılır, taslaklar bağlantıyla paylaşılır, site yayına uzaktan alınır. İşin hiçbir adımı aynı şehirde olmayı gerektirmez.",
   },
 ];

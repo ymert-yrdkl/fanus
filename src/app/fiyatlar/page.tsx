@@ -11,8 +11,8 @@ import { jsonLd, sayfaMetasi, sayfaVerisi } from "@/site/seo";
 const yil = new Date().getFullYear();
 const fiyat = (kod: Parameters<typeof paketBul>[0]) => fiyatYaz(paketBul(kod).fiyat ?? 0);
 const SEO = {
-  baslik: `Web Sitesi ve E-ticaret Fiyatları ${yil}`,
-  aciklama: `Tek sayfa site ${fiyat("tek-sayfa")}, kurumsal site ${fiyat("kurumsal")}, e-ticaret ${fiyat("e-ticaret")}, QR menü ${fiyat("qr-menu")}'dan başlayan (+KDV). Paketlerin içeriği ve yıllık ${fiyatYaz(YILLIK_YENILEME)} yenileme açıkça yazılı.`,
+  baslik: `Web Sitesi Fiyatları ${yil}: Kurumsal ve E-ticaret`,
+  aciklama: `Tek sayfa site ${fiyat("tek-sayfa")}, kurumsal site ${fiyat("kurumsal")}, e-ticaret ${fiyat("e-ticaret")}, QR menü ${fiyat("qr-menu")}'dan (+KDV). Her paketin içeriği ve yıllık yenileme bir arada.`,
   yol: "/fiyatlar",
 };
 
@@ -51,7 +51,7 @@ export default function FiyatlarSayfasi() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(yapilandirilmisVeri) }} />
       <SayfaBasi
         iz={[{ ad: "Fiyatlar" }]}
-        ustBaslik={`Web sitesi ve e-ticaret fiyatları ${yil}`}
+        ustBaslik={`Web sitesi fiyatları ${yil}`}
         baslik="Fiyatı baştan söylüyoruz."
         metin={`Her paketin fiyatı ve içeriği aşağıda yazılı. Site yayına girdikten sonra her yıl ${kdvHaricYaz(YILLIK_YENILEME)} yenileme ödersiniz; sunucu, SSL, güncelleme ve yedek buna dahildir.`}
       />

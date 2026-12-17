@@ -20,9 +20,9 @@ export const SITE: SiteAyarlari = {
   alanAdi: "fanussoft.com",
   adres: process.env.NEXT_PUBLIC_SITE_ADRESI ?? "https://fanussoft.com",
   // Ana sayfanın arama başlığı ve açıklaması (anahtar kelime planı docs/seo.md)
-  baslik: "Düzce Web Tasarım, E-ticaret ve Özel Yazılım | fanussoft",
+  baslik: "Web Sitesi Yaptırma, E-ticaret ve Özel Yazılım | fanussoft",
   aciklama:
-    "Düzce merkezli yazılım stüdyosu: kurumsal web sitesi, e-ticaret, QR menü, NFC kart, mobil uygulama ve özel yazılım. Açık fiyatlar, Türkiye geneline hizmet.",
+    "Kurumsal web sitesi, e-ticaret, QR menü, mobil uygulama ve özel yazılım; Türkiye'nin her yerine uzaktan. Paket fiyatları ve yayındaki işler sitede.",
 
   // ONAY BEKLİYOR: WhatsApp numarası, ülke koduyla ve boşluksuz (ör. "905xxxxxxxxx").
   // Boşken WhatsApp düğmeleri gizlenir, teklif e-postayla gönderilir.

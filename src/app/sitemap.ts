@@ -1,10 +1,7 @@
 import type { MetadataRoute } from "next";
 import { HIZMETLER, REFERANSLAR } from "@/site/icerik";
 import { REHBER } from "@/site/rehber";
-import { tamAdres } from "@/site/seo";
-
-/** Derleme anı: her yayın yeni içerik getirir, son değişiklik tarihi odur. */
-const SON_GUNCELLEME = new Date();
+import { SAYFALARIN_GUNCELLENMESI, tamAdres } from "@/site/seo";
 
 /** Bir referansın görselleri (site ekranları ya da mağaza görselleri), tam adresle. */
 function referansGorselleri(kodlar: string[]) {
@@ -15,31 +12,37 @@ function referansGorselleri(kodlar: string[]) {
   );
 }
 
-/** Site haritası: her sayfa, son değişiklik tarihi ve sayfadaki görseller (Google Görseller için). */
+/**
+ * Site haritası: her sayfa, içeriğinin son değiştiği gün ve sayfadaki görseller (Google Görseller için).
+ * Tarih derleme anı değildir: Google lastmod'u ancak doğruysa dikkate alır. priority ve changefreq yazılmaz (Google
+ * ikisini de okumuyor).
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
   const butunIsler = REFERANSLAR.map((r) => r.kod);
   const paylasimGorseli = tamAdres("/opengraph-image.png");
 
-  const sayfalar: { yol: string; oncelik: number; gorseller: string[] }[] = [
-    { yol: "/", oncelik: 1, gorseller: [paylasimGorseli, ...referansGorselleri(butunIsler)] },
-    { yol: "/hizmetler", oncelik: 0.9, gorseller: [] },
+  const t = SAYFALARIN_GUNCELLENMESI;
+  // Rehber sayfasının tarihi: en son değişen yazı ya da sayfaların kendisi, hangisi yeniyse
+  const rehberTarihi = [t, ...REHBER.map((y) => y.guncelleme ?? y.tarih)].sort().at(-1)!;
+
+  const sayfalar: { yol: string; tarih: string; gorseller: string[] }[] = [
+    { yol: "/", tarih: t, gorseller: [paylasimGorseli, ...referansGorselleri(butunIsler)] },
+    { yol: "/hizmetler", tarih: t, gorseller: [] },
     ...HIZMETLER.map((h) => ({
       yol: `/hizmetler/${h.adres}`,
-      oncelik: 0.9,
+      tarih: t,
       gorseller: referansGorselleri(h.referanslar ?? []),
     })),
-    { yol: "/fiyatlar", oncelik: 0.9, gorseller: [] },
-    { yol: "/isler", oncelik: 0.7, gorseller: referansGorselleri(butunIsler) },
-    { yol: "/iletisim", oncelik: 0.6, gorseller: [] },
-    { yol: "/rehber", oncelik: 0.7, gorseller: [] },
-    ...REHBER.map((y) => ({ yol: `/rehber/${y.adres}`, oncelik: 0.7, gorseller: [] as string[] })),
+    { yol: "/fiyatlar", tarih: t, gorseller: [] },
+    { yol: "/isler", tarih: t, gorseller: referansGorselleri(butunIsler) },
+    { yol: "/iletisim", tarih: t, gorseller: [] },
+    { yol: "/rehber", tarih: rehberTarihi, gorseller: [] },
+    ...REHBER.map((y) => ({ yol: `/rehber/${y.adres}`, tarih: y.guncelleme ?? y.tarih, gorseller: [] as string[] })),
   ];
 
   return sayfalar.map((s) => ({
     url: tamAdres(s.yol),
-    lastModified: SON_GUNCELLEME,
-    changeFrequency: "monthly",
-    priority: s.oncelik,
+    lastModified: s.tarih,
     ...(s.gorseller.length ? { images: s.gorseller } : {}),
   }));
 }

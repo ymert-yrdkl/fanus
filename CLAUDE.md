@@ -166,9 +166,26 @@ yeniden kurulur (`SayfaEtkileri`). Fiyat ve paketler `src/site/icerik.ts` › PA
     `/hizmetler/ozel-yazilim`; IndexNow da gönderildi (`npm run indexnow`).
   - Denenip alınmayanlar: Suspense ile parça parça canlandırma (masaüstünde SplitText henüz canlanmamış bölümün
     DOM'unu değiştiriyor, React #418), `content-visibility` (gerçek ölçümde kazanç yok), stili gömmek (HTML 2 kat).
-- SIRADAKİ: Yusuf'un tasarım geri bildirimi; sosyal medya görsel dili; hesap gerektiren SEO adımları (`docs/seo.md`:
-  İşletme Profili doğrulaması ancak yüz yüze hizmet ve belgeyle, Bing/Yandex); rehbere düzenli yeni yazı; Hakkımızda
-  sayfası (Yusuf'un bilgisiyle).
+- Ana sayfada 3B fanus yok (17 Aralık 2026, Yusuf: "zayıf duruyor, yerine bir şey istemiyorum, sitenin kalanından
+  memnunum"): girişte sağdaki ve manifestodaki sahne kalktı, manifesto cümlesi ekranın ortasında, kartlar köşelerde,
+  rüzgâr ipucu yok (bölüm 430vh). İletişim sayfasındaki fanus (`FanusSahnesi poz="son"`) yerinde; `poz="akis"`,
+  telefon posteri (`public/fanus-telefon.webp`, `npm run poster`) artık kullanılmıyor. Paylaşım görseli fanussuz
+  yeniden çekildi.
+- Türkiye geneli SEO (17 Aralık 2026, Yusuf: "Düzce geçmesine gerek yok, tüm Türkiye'ye hitap ediyoruz"; kontrol
+  listesi AgriciDaniel/claude-seo'dan, plan ve gerekçe `docs/seo.md`): "Düzce" sitenin hiçbir yerinde yok (başlık,
+  açıklama, altbilgi, giriş satırı, SSS, referans şehirleri, llms.txt, yapılandırılmış veri: adres yalnız ülke,
+  hizmet bölgesi `seo.ts` › `HIZMET_BOLGESI` Türkiye). Ana sayfa başlığı "Web Sitesi Yaptırma, E-ticaret ve Özel
+  Yazılım", H1'in ilk satırı aranan kelime (`Giris.tsx`). Hizmet sayfalarında sayfa başının altında kısa tanım
+  (`icerik.ts` › `nedir`), her hizmette 5 soru, bölüm başlıklarında hizmetin adı; açıklamalar başlığı tekrar etmiyor.
+  Rehbere 2 yazı: mobil uygulama, özel yazılım (mağaza ücretleri ve kuralları resmi kaynaklı); yazılar birbirine
+  bağlı, `guncelleme` tarihi. Site haritasında gerçek tarih (`SAYFALARIN_GUNCELLENMESI`, metin değişince elle).
+  Düzeltme: Google Play geliştirici ücreti yıllık değil tek seferlik (25 USD). Şehir sayfası açılmaz (kapı sayfası).
+- Saklanan iş: dinamik QR/NFC hizmeti (`/hizmetler/dinamik-qr`, 1 Kasım 2026 oturumu, hiç yayına alınmadı) git
+  stash'te: `git stash list` › "dinamik-qr hizmeti". 17 Aralık SEO turuyla aynı dosyalara dokunuyor (icerik.ts, seo.ts,
+  hizmet sayfaları, CLAUDE.md, docs/seo.md); geri alınırken çakışmalar elle çözülür.
+- SIRADAKİ: Hakkımızda ve gizlilik/KVKK sayfaları (Yusuf'un bilgisiyle; güven sinyalinin en büyük eksiği), iş
+  hikâyeleri, rehbere düzenli yeni yazı; hesap gerektiren SEO adımları (`docs/seo.md`: Bing/Yandex, bağlantılar,
+  yorumlar); sosyal medya görsel dili.
 - YAYINDA (20 Ekim 2026): https://fanustr.ahmcloud.com (Coolify Root Team › fanus, Let's Encrypt). Ayrıntı
   `docs/yayina-alma.md`; push sonrası Coolify'da elle Deploy. Sıradaki: fanus.tr alan adı, iletişim bilgileri,
   `docs/acik-kararlar.md` (KDV, ilk yıl, paket özellikleri).

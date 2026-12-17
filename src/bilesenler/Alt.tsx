@@ -51,8 +51,8 @@ export default function Alt() {
         <div className="lg:col-span-3">
           <Logo />
           <p className="mt-5 max-w-[22rem] leading-relaxed text-soluk">
-            Düzce merkezli yazılım stüdyosu: web tasarım, e-ticaret, QR ve NFC sistemleri, mobil uygulama, özel yazılım
-            ve otomasyon. Işığınızı koruyan cam.
+            Yazılım stüdyosu: web tasarım, e-ticaret, QR ve NFC sistemleri, mobil uygulama, özel yazılım ve otomasyon;
+            Türkiye&apos;nin her yerine. Işığınızı koruyan cam.
           </p>
         </div>
         <nav aria-label="Sayfa" className="lg:col-span-2">

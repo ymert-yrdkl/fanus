@@ -3,7 +3,7 @@
 
 import { SITE } from "@/site/ayarlar";
 import { fiyatYaz, HIZMETLER, PAKETLER, REFERANSLAR, YENILEMEYE_DAHIL, YILLIK_YENILEME } from "@/site/icerik";
-import { MARKA, SEHIR, tamAdres } from "@/site/seo";
+import { MARKA, tamAdres } from "@/site/seo";
 import { REHBER } from "@/site/rehber";
 
 export const dynamic = "force-static";
@@ -17,7 +17,7 @@ export function GET() {
     "",
     `> ${SITE.aciklama}`,
     "",
-    `${MARKA}, ${SEHIR} merkezli bir yazılım ve teknoloji stüdyosudur; Türkiye'nin her yerindeki işletmelere web sitesi, e-ticaret, QR menü, NFC kart sistemleri, mobil uygulama ve özel yazılım kurar. Fiyatlar sitede açıkça yazılıdır ve KDV hariçtir. Adres: ${SITE.adres}`,
+    `${MARKA}, Türkiye'nin her yerindeki işletmelere uzaktan web sitesi, e-ticaret, QR menü, NFC kart sistemleri, mobil uygulama ve özel yazılım kuran bir yazılım ve teknoloji stüdyosudur. Görüşmeler telefonla ya da görüntülü yapılır. Fiyatlar sitede açıkça yazılıdır ve KDV hariçtir. Adres: ${SITE.adres}`,
     "",
     "## Hizmetler",
     "",
@@ -43,7 +43,7 @@ export function GET() {
     `- [Hizmetler](${tamAdres("/hizmetler")}): her hizmetin canlı örneği`,
     `- [Fiyatlar](${tamAdres("/fiyatlar")})`,
     `- [İşler](${tamAdres("/isler")}): yayındaki siteler ve uygulamalar`,
-    `- [Rehber](${tamAdres("/rehber")}): web sitesi, e-ticaret ve QR menü üzerine yazılar`,
+    `- [Rehber](${tamAdres("/rehber")}): web sitesi, e-ticaret, QR menü, mobil uygulama ve özel yazılım üzerine yazılar`,
     `- [İletişim ve teklif](${tamAdres("/iletisim")})`,
     "",
     "## İletişim",

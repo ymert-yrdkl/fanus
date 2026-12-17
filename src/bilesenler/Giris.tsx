@@ -9,6 +9,7 @@ import { dugmeSinifi } from "./dugme";
 
 /**
  * Giriş: afiş gibi büyük başlık, kısa metin ve düğmeler. Altta ince çizgiyle ayrılmış "şu an yayında" satırı.
+ * H1'in küçük ilk satırı aranan kelimeyi taşır (iç sayfalardaki SayfaBasi › ustBaslik gibi); büyük satır slogan.
  */
 export default function Giris() {
   const kok = useRef<HTMLElement>(null);
@@ -19,8 +20,14 @@ export default function Giris() {
       // Telefon: başlık, metin, düğmeler ve şerit JavaScript'i beklemeden CSS ile görünür (globals.css)
 
       mm.add(`${HAREKET_ACIK} and ${GENIS}`, () => {
-        const baslik = kok.current!.querySelector<HTMLElement>("h1")!;
-        const parcalar = SplitText.create(baslik, { type: "lines,words", mask: "lines", linesClass: "bol-satir" });
+        // Yalnız büyük satır bölünür. Bölünen öğe başlık değil (h1 içindeki span): aria-label konmaz, metin olduğu gibi okunur
+        const baslik = kok.current!.querySelector<HTMLElement>("[data-giris-baslik]")!;
+        const parcalar = SplitText.create(baslik, {
+          type: "lines,words",
+          mask: "lines",
+          linesClass: "bol-satir",
+          aria: "none",
+        });
         gsap.set(baslik, { opacity: 1 });
         gsap.set(parcalar.words, { yPercent: 120, rotate: 5, transformOrigin: "0% 100%" });
 
@@ -67,22 +74,25 @@ export default function Giris() {
       className="relative z-10 flex min-h-svh flex-col px-4 pt-[calc(var(--ust-yukseklik)+1.5rem)] sm:px-6 md:min-h-dvh md:pt-[calc(var(--ust-yukseklik)+3rem)] lg:px-10"
     >
       <div data-giris-icerik className="mx-auto flex w-full max-w-[90rem] flex-1 flex-col md:justify-center">
-        <p data-giris className="etiket flex items-center gap-3">
-          <span className="h-px w-8 bg-cizgi-guclu" aria-hidden="true" />
-          Yazılım ve teknoloji çözümleri
-          <span className="max-md:hidden"> · Düzce&apos;den Türkiye&apos;nin her yerine</span>
-        </p>
-        <h1 id="giris-baslik" data-giris-baslik className="dev-baslik mt-6 max-w-[15ch] md:mt-8">
-          Web&apos;den üretime,
-          <br /> işinizi yürüten
-          <br />
-          <span className="relative inline-block text-vurgu">
-            yazılım.
-            <span
-              data-vurgu-cizgi
-              aria-hidden="true"
-              className="absolute -bottom-1 left-0 h-[0.06em] w-full origin-left rounded-full bg-vurgu/70"
-            />
+        <h1 id="giris-baslik">
+          <span data-giris className="etiket flex items-center gap-3">
+            <span className="h-px w-8 bg-cizgi-guclu" aria-hidden="true" />
+            Web sitesi, e-ticaret ve özel yazılım
+            <span className="max-md:hidden"> · Türkiye&apos;nin her yerine</span>
+          </span>{" "}
+          <span data-giris-baslik className="dev-baslik mt-6 block max-w-[15ch] md:mt-8">
+            Web&apos;den üretime,
+            <br /> işinizi yürüten
+            {/* Satır sonundan sonra boşluk: ekran okuyucu ve arama motoru "yürüten yazılım" diye ayrı okusun */}
+            <br />{" "}
+            <span className="relative inline-block text-vurgu">
+              yazılım.
+              <span
+                data-vurgu-cizgi
+                aria-hidden="true"
+                className="absolute -bottom-1 left-0 h-[0.06em] w-full origin-left rounded-full bg-vurgu/70"
+              />
+            </span>
           </span>
         </h1>
         <div className="mt-8 grid gap-7 md:mt-12 md:grid-cols-12 md:items-end md:gap-8">

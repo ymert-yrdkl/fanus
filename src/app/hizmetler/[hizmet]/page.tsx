@@ -14,7 +14,7 @@ import Sss from "@/bilesenler/Sss";
 import { REHBER } from "@/site/rehber";
 import { dugmeSinifi } from "@/bilesenler/dugme";
 import { SITE } from "@/site/ayarlar";
-import { ISLETME, jsonLd, SEHIR, sayfaMetasi, sayfaVerisi } from "@/site/seo";
+import { HIZMET_BOLGESI, ISLETME, jsonLd, sayfaMetasi, sayfaVerisi } from "@/site/seo";
 import {
   fiyatYaz,
   HIZMETLER,
@@ -59,10 +59,7 @@ export default async function HizmetSayfasi({ params }: PageProps<"/hizmetler/[h
         serviceType: h.seoBasligi,
         description: h.seoAciklamasi,
         url: `${SITE.adres}/hizmetler/${h.adres}`,
-        areaServed: [
-          { "@type": "City", name: SEHIR },
-          { "@type": "Country", name: "Türkiye" },
-        ],
+        areaServed: HIZMET_BOLGESI,
         provider: ISLETME,
         offers: paketler
           .filter((p) => p.fiyat !== null)
@@ -130,6 +127,29 @@ export default async function HizmetSayfasi({ params }: PageProps<"/hizmetler/[h
           ))}
         </div>
       </SayfaBasi>
+      {/* Kısa tanım: aranan soruya ilk paragrafta cevap (Google ve yapay zekâ aramaları bu bloğu alıntılar) */}
+      <section
+        aria-labelledby="nedir"
+        className="relative z-10 bg-gece px-4 pt-4 pb-6 sm:px-6 md:pt-6 md:pb-10 lg:px-10"
+      >
+        <div className="mx-auto grid max-w-[90rem] gap-6 border-t border-cizgi-guclu pt-8 md:grid-cols-12 md:gap-8 md:pt-10">
+          <h2 id="nedir" data-belir className="ara-baslik md:col-span-4">
+            {h.nedir.baslik}
+          </h2>
+          <div className="grid gap-5 md:col-span-8 lg:col-span-7">
+            {h.nedir.paragraflar.map((p, i) => (
+              <p
+                key={i}
+                data-belir
+                data-gecikme={String(i * 0.08)}
+                className="max-w-[44rem] text-lg leading-relaxed text-soluk"
+              >
+                {p}
+              </p>
+            ))}
+          </div>
+        </div>
+      </section>
       {/* Canlı örnek */}
       <section
         aria-labelledby="canli-ornek"
@@ -157,7 +177,7 @@ export default async function HizmetSayfasi({ params }: PageProps<"/hizmetler/[h
         className="relative z-10 bg-gece px-4 pt-10 pb-16 sm:px-6 md:pt-14 md:pb-24 lg:px-10"
       >
         <div className="mx-auto max-w-[90rem]">
-          <BolumBasi id="ozellikler" etiket="Kapsam" baslik="Neler dahil?" />
+          <BolumBasi id="ozellikler" etiket="Kapsam" baslik={`${h.ad}: neler dahil?`} />
           <ul
             className={`mt-10 grid gap-x-8 gap-y-8 border-t border-cizgi-guclu pt-8 sm:grid-cols-2 md:mt-14 ${h.ozellikler.length === 4 ? "xl:grid-cols-4" : "lg:grid-cols-3"}`}
           >
@@ -192,11 +212,7 @@ export default async function HizmetSayfasi({ params }: PageProps<"/hizmetler/[h
         className="relative z-10 bg-gece px-4 pt-10 pb-16 sm:px-6 md:pt-14 md:pb-24 lg:px-10"
       >
         <div className="mx-auto max-w-[90rem]">
-          <BolumBasi
-            id="paketler"
-            etiket="Fiyat"
-            baslik={paketler.length > 1 ? "Paketler ve fiyatlar." : "Paket ve fiyat."}
-          />
+          <BolumBasi id="paketler" etiket="Fiyat" baslik={`${h.ad} ${paketler.length > 1 ? "fiyatları" : "fiyatı"}.`} />
           <div
             className={`mt-10 grid gap-5 md:mt-14 ${paketler.length > 1 || paketler[0]!.yenileme !== null ? "lg:grid-cols-2" : "max-w-[44rem]"}`}
           >
@@ -254,7 +270,7 @@ export default async function HizmetSayfasi({ params }: PageProps<"/hizmetler/[h
           }
         />
       )}
-      <Sss sorular={h.sss} baslik="Bu hizmetle ilgili sorular." />
+      <Sss sorular={h.sss} baslik={`${h.ad} hakkında sorular.`} />
       {/* Bu hizmetle ilgili rehber yazıları: yazılar hizmetten, hizmet yazılardan bağlantı alır */}
       {REHBER.some((y) => y.ilgiliHizmet === h.adres) && (
         <section aria-labelledby="ilgili-yazilar" className="relative z-10 bg-gece px-4 pb-12 sm:px-6 lg:px-10">

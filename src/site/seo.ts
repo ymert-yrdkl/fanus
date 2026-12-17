@@ -10,8 +10,18 @@ import { HIZMETLER, PAKETLER } from "./icerik";
 
 /** Aramada ve paylaşımda görünen marka adı. */
 export const MARKA = "fanussoft";
-/** Stüdyonun bulunduğu şehir (yerel arama: "Düzce web tasarım"). */
-export const SEHIR = "Düzce";
+
+/**
+ * Hizmet bölgesi: bütün Türkiye (Yusuf, 17 Aralık 2026: "tüm Türkiye'ye hitap eden hizmetler"). Şehir yazılmaz:
+ * ziyaret edilecek ofis yok, iş uzaktan yürür; yerel aramaya değil ülke genelindeki aramalara hazırlanır.
+ */
+export const HIZMET_BOLGESI = { "@type": "Country", name: "Türkiye" };
+
+/**
+ * Sayfaların içeriğinin son değiştiği gün (site haritasındaki lastmod). Google bu tarihi ancak doğruysa dikkate alır:
+ * yalnız sayfa metni değişince güncellenir, her yayında değil. Rehber yazılarının kendi tarihi var.
+ */
+export const SAYFALARIN_GUNCELLENMESI = "2026-12-17";
 
 /** Tam adres: "/hizmetler" → "https://fanussoft.com/hizmetler". */
 export const tamAdres = (yol: string) => `${SITE.adres}${yol === "/" ? "" : yol}`;
@@ -63,7 +73,7 @@ const fiyatlar = PAKETLER.flatMap((p) => (p.fiyat === null ? [] : [p.fiyat]));
 const tl = (n: number) => `₺${n.toLocaleString("tr-TR")}`;
 
 /**
- * Bütün sayfalarda bulunan çekirdek: işletme (yerel hizmet işletmesi) ve web sitesi. Arama motorları ve yapay zekâ
+ * Bütün sayfalarda bulunan çekirdek: işletme (Türkiye geneline hizmet veren stüdyo) ve web sitesi. Arama motorları ve yapay zekâ
  * aramaları "fanussoft kim, nerede, ne yapar, kaç para" sorularının cevabını buradan okur.
  */
 export function cekirdekVeri() {
@@ -79,11 +89,8 @@ export function cekirdekVeri() {
       image: `${SITE.adres}/opengraph-image.png`,
       description: SITE.aciklama,
       slogan: "Web'den üretime, işinizi yürüten yazılım.",
-      address: { "@type": "PostalAddress", addressLocality: SEHIR, addressRegion: SEHIR, addressCountry: "TR" },
-      areaServed: [
-        { "@type": "City", name: SEHIR },
-        { "@type": "Country", name: "Türkiye" },
-      ],
+      address: { "@type": "PostalAddress", addressCountry: "TR" },
+      areaServed: HIZMET_BOLGESI,
       priceRange: `${tl(Math.min(...fiyatlar))} - ${tl(Math.max(...fiyatlar))}`,
       currenciesAccepted: "TRY",
       ...(SITE.eposta ? { email: SITE.eposta } : {}),

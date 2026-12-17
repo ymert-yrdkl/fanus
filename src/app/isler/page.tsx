@@ -7,7 +7,7 @@ import { jsonLd, sayfaMetasi, sayfaVerisi } from "@/site/seo";
 
 const adlar = REFERANSLAR.map((r) => r.ad);
 const SEO = {
-  baslik: "Referanslar: Yayındaki Siteler ve Uygulamalar",
+  baslik: "Web Sitesi Örnekleri ve Referanslar",
   aciklama: `Yayındaki işlerimiz: ${adlar.slice(0, -1).join(", ")} ve ${adlar.at(-1)}. Görüntüler sitelerin ve mağazanın kendisinden.`,
   yol: "/isler",
 };
@@ -44,7 +44,7 @@ export default function IslerSayfasi() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(yapilandirilmisVeri) }} />
       <SayfaBasi
         iz={[{ ad: "İşler" }]}
-        ustBaslik="Referanslar"
+        ustBaslik="Web sitesi örnekleri ve referanslar"
         baslik="Yayında olan işler."
         metin="Hepsi bugün çalışıyor. Ekran görüntüleri sitelerin ve mağazanın kendisinden; kaydırdıkça gezin, tıklayıp açın."
       />

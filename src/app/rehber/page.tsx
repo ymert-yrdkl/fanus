@@ -7,9 +7,9 @@ import { REHBER } from "@/site/rehber";
 import { jsonLd, sayfaMetasi, sayfaVerisi, tamAdres } from "@/site/seo";
 
 const SEO = {
-  baslik: "Web Sitesi ve E-ticaret Rehberi",
+  baslik: "Web Sitesi, E-ticaret ve Yazılım Rehberi",
   aciklama:
-    "E-ticaret sitesi kurmak, QR menü, web sitesi fiyatları ve kurumsal site seçimi üzerine sade rehber yazıları: yaptırmadan önce bilinmesi gerekenler.",
+    "E-ticaret sitesi kurmak, web sitesi fiyatları, QR menü, mobil uygulama ve özel yazılım üzerine sade yazılar: yaptırmadan önce bilinmesi gerekenler.",
   yol: "/rehber",
 };
 
@@ -40,9 +40,9 @@ export default function RehberSayfasi() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(yapilandirilmisVeri) }} />
       <SayfaBasi
         iz={[{ ad: "Rehber" }]}
-        ustBaslik="Web sitesi ve e-ticaret rehberi"
+        ustBaslik="Web sitesi, e-ticaret ve yazılım rehberi"
         baslik="Yaptırmadan önce bilinmesi gerekenler."
-        metin="E-ticaret, QR menü, kurumsal site ve fiyatlar üzerine kısa yazılar. Uydurma sayı yok; her biri vereceğiniz bir kararı kolaylaştırmak için."
+        metin="E-ticaret, kurumsal site, fiyatlar, QR menü, mobil uygulama ve özel yazılım üzerine kısa yazılar. Uydurma sayı yok; her biri vereceğiniz bir kararı kolaylaştırmak için."
       />
       <section aria-label="Yazılar" className="relative z-10 bg-gece px-4 pb-16 sm:px-6 md:pb-24 lg:px-10">
         <ul className="mx-auto grid max-w-[90rem] gap-5 md:grid-cols-2 md:gap-6">
@@ -53,7 +53,8 @@ export default function RehberSayfasi() {
                 className="group flex h-full flex-col rounded-[1.25rem] border border-cizgi-guclu bg-gece-2 p-6 transition-[border-color,transform] duration-500 ease-yay hover:-translate-y-1 hover:border-vurgu sm:p-8"
               >
                 <p className="etiket">
-                  {y.okumaDakika} dakikalık okuma · <time dateTime={y.tarih}>{tarihBicimi.format(new Date(y.tarih))}</time>
+                  {y.okumaDakika} dakikalık okuma ·{" "}
+                  <time dateTime={y.tarih}>{tarihBicimi.format(new Date(y.tarih))}</time>
                 </p>
                 <h2 className="ara-baslik mt-5">{y.baslik}</h2>
                 <p className="mt-4 leading-relaxed text-soluk">{y.ozet}</p>

@@ -16,6 +16,17 @@
 // - .com.tr belgesiz tahsis (14 Eylül 2022): trabis.gov.tr/content/belgesizeGecis
 // - Fiyat Etiketi Yönetmeliği m.8, güncel metin: mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.19819.pdf
 //   (RG 11/10/2025-33044: giriş kapısı ve masa, karekod, talep hâlinde liste; RG 30/1/2026-33153: servis/masa/kuver ücreti)
+//
+// Mobil uygulama ve özel yazılım yazılarının kaynakları (17 Aralık 2026'da okundu):
+// - Apple Developer Program yıllık 99 USD: developer.apple.com/support/enrollment
+// - Google Play 25 USD tek seferlik kayıt ücreti: support.google.com/googleplay/android-developer/answer/6112435
+// - Google Play, 13 Kasım 2023'ten sonra açılan kişisel hesaplarda kapalı test (en az 12 test kullanıcısı, kesintisiz
+//   14 gün): support.google.com/googleplay/android-developer/answer/14151465
+// - Dijital özellik ve abonelikte mağazanın ödeme sistemi, fiziksel ürün ve hizmette başka yöntem: App Store İnceleme
+//   Kuralları 3.1.1 ve 3.1.3(e) (developer.apple.com/app-store/review/guidelines), Google Play Ödemeler politikası
+//   (support.google.com/googleplay/android-developer/answer/9858738)
+// - Google Play hedef API düzeyi (yeni uygulama ve güncellemelerde güncel Android sürümü; eski hedefli uygulamalar
+//   yeni sürümlü cihazlardaki yeni kullanıcılara görünmez): support.google.com/googleplay/android-developer/answer/11926878
 import type { HizmetAdresi } from "./icerik";
 
 export type RehberBolumu = { baslik: string; paragraflar: string[]; maddeler?: string[] };
@@ -25,8 +36,10 @@ export type RehberYazisi = {
   seoBasligi: string;
   aciklama: string;
   ozet: string;
-  /** ISO tarih */
+  /** ISO tarih: yayın */
   tarih: string;
+  /** ISO tarih: gövde metni sonradan değiştiyse (site haritası ve dateModified bunu kullanır) */
+  guncelleme?: string;
   okumaDakika: number;
   ilgiliHizmet: HizmetAdresi;
   bolumler: RehberBolumu[];
@@ -39,9 +52,10 @@ export const REHBER: RehberYazisi[] = [
     baslik: "E-ticaret sitesi kurmak için neler gerekir?",
     seoBasligi: "E-ticaret Sitesi Kurmak İçin Gerekenler",
     aciklama:
-      "E-ticaret sitesi kurmak için gerekenler: vergi kaydı, ETBİS, sanal POS başvurusu, alan adı, yasal metinler ve kargo. Satışa başlamadan önceki adımlar.",
+      "Kendi sitenizden satışa başlamadan önce: vergi kaydı, ETBİS, sanal POS başvurusu, alan adı, yasal metinler ve kargo. Resmi kaynaklarıyla adım adım.",
     ozet: "Vergi kaydından ETBİS'e, sanal POS başvurusundan mesafeli satış sözleşmesine kadar, kendi sitenizden satışa başlamadan önce hazırlamanız gerekenler.",
     tarih: "2026-10-26",
+    guncelleme: "2026-12-17",
     okumaDakika: 5,
     ilgiliHizmet: "e-ticaret",
     bolumler: [
@@ -106,7 +120,7 @@ export const REHBER: RehberYazisi[] = [
           "Müşteri ürünü elle tutamadığı için karar fotoğraf ve açıklamayla verilir. Her ürün için aynı ışıkta, sade zeminde çekilmiş birkaç fotoğraf ve ölçü, malzeme, kullanım bilgisi yazılmış bir açıklama hazırlayın. Renk ve beden gibi seçenekleri ayrı ürün yerine varyant olarak girmek stok takibini kolaylaştırır.",
           "Kargo için bir ya da birkaç kargo firmasıyla anlaşırsınız; ücret genellikle paketin ağırlığına ve hacmine (desi) göre belirlenir. Hangi bölgelere gönderim yaptığınızı ve kabul ettiğiniz ödeme yöntemlerini müşteri siparişi vermeden önce açıkça yazmalısınız. Yönetmeliğe göre teslim süresi, kişiye özel ürünler dışında 30 günü geçemez.",
           "Site yayına girdikten sonra işin çoğu panelde geçer. Bizim sitelerimizde ürün, varyant ve stok, kupon ve kampanya, sipariş durumu ve kargo takip numarası aynı paneldedir; yeni sipariş size e-posta ya da WhatsApp ile bildirilir. İlk ürünlerinizi bir tablo hâlinde gönderirseniz yayına alırken biz yükleriz.",
-          "Pazaryerlerinde de satıyorsanız ürün ve stok eşitlemesi [özel yazılım ve otomasyon](/hizmetler/ozel-yazilim) olarak ayrıca kurulabilir. E-ticaret paketimiz ₺65.000 +KDV, yıllık yenileme ₺2.399 +KDV; ayrıntılar [fiyatlar sayfasında](/fiyatlar).",
+          "Pazaryerlerinde de satıyorsanız ürün ve stok eşitlemesi [özel yazılım ve otomasyon](/hizmetler/ozel-yazilim) olarak ayrıca kurulabilir; böyle bir işin nasıl planlandığını [özel yazılım rehberinde](/rehber/ozel-yazilim-yaptirmak) anlattık. E-ticaret paketimiz ₺65.000 +KDV, yıllık yenileme ₺2.399 +KDV; ayrıntılar [fiyatlar sayfasında](/fiyatlar).",
         ],
       },
     ],
@@ -133,7 +147,7 @@ export const REHBER: RehberYazisi[] = [
     baslik: "QR menü nedir, nasıl çalışır?",
     seoBasligi: "QR Menü Nedir, Nasıl Çalışır?",
     aciklama:
-      "QR menü nedir, nasıl çalışır? Müşteri masadaki kodu okutur, menü telefonda açılır. Fiyat güncelleme, çok dil, masaya yerleşim ve fiyat listesi kuralları.",
+      "Müşteri masadaki kodu okutur, menü telefonda açılır. Fiyat güncelleme, çok dil, kodun masaya yerleşimi ve Fiyat Etiketi Yönetmeliği'nin kuralları.",
     ozet: "Masadaki kodu okutan müşterinin telefonunda menü açılır; fiyatı panelden değiştirirsiniz, kod aynı kalır. Kurulumdan masaya yerleştirmeye ve fiyat listesi kurallarına kadar.",
     tarih: "2026-10-26",
     okumaDakika: 4,
@@ -227,9 +241,10 @@ export const REHBER: RehberYazisi[] = [
     baslik: "Web sitesi fiyatları neye göre değişir?",
     seoBasligi: "Web Sitesi Fiyatları Neye Göre Değişir?",
     aciklama:
-      "Web sitesi fiyatları neye göre değişir? Sayfa sayısı, panel, e-ticaret, tasarım, içerik, çok dil ve yıllık giderler. Teklifleri doğru karşılaştırın.",
+      "Sayfa sayısı, yönetim paneli, e-ticaret, tasarım, içerik, çok dil ve yıllık giderler fiyatı nasıl belirler; teklifleri karşılaştırırken sorulacaklar.",
     ozet: "Aynı “web sitesi” sözü birbirinden çok farklı işleri anlatır. Fiyatı belirleyen kalemler, yıllık giderler ve teklif karşılaştırırken sorulacak sorular.",
     tarih: "2026-10-26",
+    guncelleme: "2026-12-17",
     okumaDakika: 4,
     ilgiliHizmet: "kurumsal-site",
     bolumler: [
@@ -245,7 +260,7 @@ export const REHBER: RehberYazisi[] = [
         baslik: "Sayfa sayısı ve yönetim paneli",
         paragraflar: [
           "Her sayfa ayrı bir tasarım, metin ve görsel düzeni demektir; sayfa arttıkça iş de artar. Tek sayfalık bir site işletmenizi tek, uzun bir sayfada anlatır. Çok sayfalı sitede her hizmetin, ürün grubunun ya da konunun kendi sayfası olur.",
-          "Kaç sayfa gerektiğini düşünürken Google'ı da hesaba katın. Google'da ayrı ayrı bulunmak istediğiniz her hizmet, kendi başlığı ve açıklaması olan ayrı bir sayfa ister.",
+          "Kaç sayfa gerektiğini düşünürken Google'ı da hesaba katın. Google'da ayrı ayrı bulunmak istediğiniz her hizmet, kendi başlığı ve açıklaması olan ayrı bir sayfa ister. İki yapının farkını [tek sayfa mı, kurumsal site mi yazısında](/rehber/tek-sayfa-mi-kurumsal-site-mi) ayrıca anlattık.",
           "İkinci büyük kalem yönetim panelidir. Panel, metni, görseli ve haberleri teknik bilgi olmadan kendiniz değiştirmenizi sağlar; panelsiz sitede bu değişiklikleri siteyi yapan kişi yapar.",
           "Örnek olarak bizim [tek sayfa kurumsal sitemiz](/hizmetler/kurumsal-site) ₺9.999 +KDV'dir; arama ve WhatsApp düğmesi, Google Haritalar konumu, temel SEO ve SSL dahildir, içeriğini biz güncelleriz. Yönetim panelli, çok sayfalı, blog, form ve çok dil içeren tam paket ₺45.000 +KDV.",
         ],
@@ -253,9 +268,9 @@ export const REHBER: RehberYazisi[] = [
       {
         baslik: "E-ticaret ve özel işlevler",
         paragraflar: [
-          "Satış yapan bir sitede sepet, kartla ödeme, stok, varyant, kupon, sipariş ve kargo takibi gibi parçalar devreye girer. Her biri hem yazılım hem deneme süresi ister; bu yüzden e-ticaret sitesi, benzer büyüklükteki bir tanıtım sitesinden genellikle daha pahalıdır. Bizde e-ticaret sitesi ₺65.000 +KDV.",
+          "Satış yapan bir sitede sepet, kartla ödeme, stok, varyant, kupon, sipariş ve kargo takibi gibi parçalar devreye girer. Her biri hem yazılım hem deneme süresi ister; bu yüzden e-ticaret sitesi, benzer büyüklükteki bir tanıtım sitesinden genellikle daha pahalıdır. Bizde e-ticaret sitesi ₺65.000 +KDV; satışa başlamadan önce gereken kayıtlar [e-ticaret rehberinde](/rehber/e-ticaret-sitesi-kurmak-icin-gerekenler).",
           "Ürün sayısı da işi değiştirir: on ürünlü bir mağazayla yüzlerce varyantlı bir katalog aynı sürede kurulmaz. Ödeme kuruluşunun her satıştan aldığı komisyon ise sitenin değil satışın gideridir; bütçenizi yaparken onu ayrıca düşünün.",
-          "Muhasebe programına, ERP'ye ya da pazaryerine bağlantı, randevu ya da üretim takibi gibi işlevler işletmeden işletmeye değişir ve genellikle ayrı fiyatlanır. [Özel yazılım ve otomasyon](/hizmetler/ozel-yazilim) işlerinde ihtiyacı dinledikten sonra yazılı teklif veririz; mobil uygulama da böyle fiyatlanır.",
+          "Muhasebe programına, ERP'ye ya da pazaryerine bağlantı, randevu ya da üretim takibi gibi işlevler işletmeden işletmeye değişir ve genellikle ayrı fiyatlanır. [Özel yazılım ve otomasyon](/hizmetler/ozel-yazilim) işlerinde ihtiyacı dinledikten sonra yazılı teklif veririz; [mobil uygulama](/rehber/mobil-uygulama-yaptirmak) da böyle fiyatlanır.",
         ],
       },
       {
@@ -333,9 +348,10 @@ export const REHBER: RehberYazisi[] = [
     baslik: "Tek sayfa site mi, çok sayfalı kurumsal site mi?",
     seoBasligi: "Tek Sayfa Site mi, Kurumsal Site mi?",
     aciklama:
-      "Tek sayfa site mi, çok sayfalı kurumsal site mi? Hangi işletmeye hangisi uyar, Google açısından fark ne, sonradan büyütmek mümkün mü? Karar ölçütleri.",
+      "Hangi işletmeye tek sayfa, hangisine çok sayfalı site uyar; Google açısından fark ne, sonradan büyütmek mümkün mü? Karar ölçütleri ve sorular.",
     ozet: "İkisi de işletmenizi anlatır, ama farklı ihtiyaçlara cevap verir. Hangi durumda hangisini seçeceğinizi, Google açısından farkı ve sonradan büyütmeyi anlatıyoruz.",
     tarih: "2026-10-26",
+    guncelleme: "2026-12-17",
     okumaDakika: 4,
     ilgiliHizmet: "kurumsal-site",
     bolumler: [
@@ -388,7 +404,7 @@ export const REHBER: RehberYazisi[] = [
       {
         baslik: "Karar verirken sorun",
         paragraflar: [
-          "Bütçe ve zaman da hesaba girer. Tek sayfa site, bütçesi sınırlı ya da hemen yayına girmesi gereken bir işletme için iyi bir başlangıçtır; çok sayfalı site daha çok emek ve daha çok içerik ister.",
+          "Bütçe ve zaman da hesaba girer. Tek sayfa site, bütçesi sınırlı ya da hemen yayına girmesi gereken bir işletme için iyi bir başlangıçtır; çok sayfalı site daha çok emek ve daha çok içerik ister. Fiyatı belirleyen kalemleri [web sitesi fiyatları yazısında](/rehber/web-sitesi-fiyatlari-neye-gore-degisir) sıraladık.",
           "Bunun dışında şu soruların cevabı seçimi büyük ölçüde belirler:",
         ],
         maddeler: [
@@ -425,6 +441,203 @@ export const REHBER: RehberYazisi[] = [
         soru: "Çok sayfalı site daha mı uzun sürede hazır olur?",
         cevap:
           "Genellikle evet, çünkü her sayfa ayrı tasarlanır ve ayrı içerik ister. Kesin süre kapsama göre değişir; görüşmeden sonra yazılı bir takvim veririz.",
+      },
+    ],
+  },
+  {
+    adres: "mobil-uygulama-yaptirmak",
+    baslik: "Mobil uygulama yaptırmadan önce bilinmesi gerekenler",
+    seoBasligi: "Mobil Uygulama Yaptırmak: Süreç ve Maliyet",
+    aciklama:
+      "Uygulama mı site mi, iPhone ve Android için tek kod, mağaza hesapları ve ücretleri, Google Play'in test şartı, abonelik ve fiyatı belirleyen kalemler.",
+    ozet: "Uygulamaya gerçekten ihtiyacınız var mı, mağaza hesapları kimin adına açılır, yayından önce hangi şartlar var ve fiyatı ne belirler: yaptırmadan önce bilmeniz gerekenler.",
+    tarih: "2026-12-17",
+    okumaDakika: 6,
+    ilgiliHizmet: "mobil-uygulama",
+    bolumler: [
+      {
+        baslik: "Önce karar: uygulama mı, site mi?",
+        paragraflar: [
+          "Mobil uygulama, App Store ya da Google Play'den indirilip telefona kurulan yazılımdır. Mobil uyumlu bir site ise her telefonun tarayıcısında açılır ve kurulum istemez. İkisi de telefonda çalışır; aralarındaki fark, telefonun hangi yeteneklerini kullanabildikleri ve kullanıcıya nasıl ulaştıklarıdır.",
+          "Ziyaretçinin sizi bir kez bulup ürünlerinize bakması, teklif istemesi ya da sipariş vermesi yetiyorsa iyi bir site çoğu zaman yeterlidir; mağazadan indirme adımı da araya girmez. Uygulama, kullanıcının size tekrar tekrar döndüğü işlerde anlam kazanır. Şu durumlarda uygulama doğru seçimdir:",
+        ],
+        maddeler: [
+          "Kullanıcıya anlık bildirim göndermek (randevu hatırlatması, sipariş durumu, kampanya)",
+          "İnternet yokken de çalışmak ve bağlantı gelince eşitlemek",
+          "Kamerayı, konumu ya da telefonun diğer donanımlarını sık kullanmak",
+          "Uygulama içi abonelik ya da ücretli özellik satmak",
+          "Üyelerin her gün açtığı bir sadakat, takip ya da içerik uygulaması",
+        ],
+      },
+      {
+        baslik: "iPhone ve Android: iki uygulama mı, tek kod mu?",
+        paragraflar: [
+          "iPhone'larda iOS, diğer telefonların çoğunda Android çalışır ve iki sistemin mağazası ayrıdır. Eskiden iki sistem için iki ayrı uygulama yazmak gerekirdi; bugün yaygın yöntem, tek kod tabanıyla iki sisteme birden uygulama çıkarmaktır. Böylece iki mağazaya aynı sürüm gider, bir özellik bir kez yazılır, güncellemeler birlikte çıkar.",
+          "Biz de uygulamaları böyle yazarız. Kamera, konum, bildirim ve uygulama içi satın alma gibi telefon özellikleri tek kod tabanında da kullanılır. Bütçe sınırlıysa önce tek mağazada yayınlayıp diğerini sonra eklemek de mümkündür.",
+        ],
+      },
+      {
+        baslik: "Mağaza hesapları ve ücretleri",
+        paragraflar: [
+          "Uygulamanın mağazada kimin adıyla göründüğü önemlidir. Apple ve Google geliştirici hesapları işletmeniz adına açılmalı, uygulama sizin hesabınızda yayınlanmalıdır. Böylece çalıştığınız yazılım firmasını değiştirseniz de uygulama ve kullanıcılarınız sizde kalır.",
+          "Apple Developer Program'ın yıllık ücreti 99 ABD dolarıdır. Google Play geliştirici hesabı için 25 ABD doları tek seferlik kayıt ücreti ödenir. Bu ücretleri doğrudan mağazalara siz ödersiniz; yazılım firmasına ödenen ücretin parçası değildir.",
+          "Her uygulama yayından önce mağazanın incelemesinden geçer. Gizlilik bilgileri, ekran görüntüleri, uygulamanın ne yaptığını anlatan açıklama ve üyelik gerektiren uygulamalarda inceleme için bir deneme hesabı hazır olmadan başvuru eksik kalır.",
+        ],
+      },
+      {
+        baslik: "Google Play'in kapalı test şartı",
+        paragraflar: [
+          "Google Play'de 13 Kasım 2023'ten sonra açılan kişisel geliştirici hesaplarında uygulama herkese açılmadan önce kapalı bir testten geçmelidir: yayın izni istendiğinde en az 12 test kullanıcısı, önceki 14 gün boyunca kesintisiz olarak teste katılmış olmalıdır.",
+          "Kişisel hesapla yayın yapacaksanız takvimde bu iki haftaya yer açın ve test kullanıcılarını (çalışanlarınız, yakın müşterileriniz) baştan belirleyin. Test sırasında çıkan hatalar da yayından önce düzeltilmiş olur.",
+        ],
+      },
+      {
+        baslik: "Uygulama içi satış ve abonelik",
+        paragraflar: [
+          "Uygulamada dijital bir özellik ya da içerik satacaksanız (premium üyelik, aylık abonelik, kilitli içerik gibi) mağazanın kendi ödeme sistemini kullanmanız gerekir; ödeme App Store ya da Google Play üzerinden alınır ve mağaza bu satıştan pay keser. Uygulama dışında tüketilen fiziksel ürün ya da hizmet satışında ise mağazanın ödeme sistemi değil, kendi ödeme altyapınız kullanılır.",
+          "Ücretsiz ve premium planları ayırmak, deneme süresi tanımlamak ve aboneliği yenilemek mağazanın sisteminde yapılır. [PatiSkor](/isler), App Store'dan ücretsiz indirilip Premium aboneliğe geçilen bir uygulama olarak bu düzenin bir örneğidir.",
+        ],
+      },
+      {
+        baslik: "Fiyatı ne belirler?",
+        paragraflar: [
+          "Mobil uygulamanın fiyatı da web sitesinde olduğu gibi kapsamdan gelir. Teklif isterken şunları anlatırsanız birbiriyle karşılaştırılabilir fiyatlar alırsınız:",
+        ],
+        maddeler: [
+          "Kaç ekran olacak, kullanıcı uygulamada neler yapacak?",
+          "Üyelik ve giriş nasıl olacak (telefon, e-posta, Apple, Google)?",
+          "Bildirim, harita, kamera, ödeme ya da abonelik gerekiyor mu?",
+          "Arkasında içerik ya da sipariş yöneteceğiniz bir panel olacak mı?",
+          "Mevcut sitenize, programınıza ya da başka bir sisteme bağlanacak mı?",
+          "Yayından sonra güncellemeleri kim yapacak?",
+        ],
+      },
+      {
+        baslik: "Yayından sonra",
+        paragraflar: [
+          "Uygulama yayına girince iş bitmez. Apple ve Google her yıl işletim sistemlerinin yeni sürümünü çıkarır. Google Play, yeni uygulamaların ve güncellemelerin güncel bir Android sürümünü hedeflemesini ister; uzun süre güncellenmeyen uygulamalar, yeni Android sürümlü telefonlardaki yeni kullanıcılara artık gösterilmez.",
+          "Çökme ve kullanım raporlarına bakmak, kullanıcı yorumlarını izlemek ve yeni özellikleri planlamak bu dönemin işidir. Yaptırdığınız firmanın yayından sonraki güncellemeleri nasıl üstlendiğini baştan sorun.",
+          "Mobil uygulamada sabit paket fiyatı vermiyoruz; ihtiyacı dinledikten sonra yazılı fiyat veririz. Neler yaptığımızı ve canlı bir örneği [mobil uygulama sayfamızda](/hizmetler/mobil-uygulama) görebilir, fikrinizi [iletişim sayfasından](/iletisim) yazabilirsiniz. Çoğu işletme için iyi bir siteyle başlamak da bir seçenektir; [web sitesi fiyatları yazısı](/rehber/web-sitesi-fiyatlari-neye-gore-degisir) bu kararı kolaylaştırır.",
+        ],
+      },
+    ],
+    sss: [
+      {
+        soru: "Uygulama yaptırmak için şirketim olması gerekir mi?",
+        cevap:
+          "Mağazalarda kişisel hesapla da yayın yapılabilir; ama uygulama bu durumda kişi adınıza görünür ve Google Play'de yeni kişisel hesaplar için 14 günlük kapalı test şartı vardır. İşletmeniz adına yayın için işletme hesabı açılır, başvuruda şirket bilgileri istenir.",
+      },
+      {
+        soru: "Uygulamayı önce yalnız iPhone'da çıkarabilir miyim?",
+        cevap:
+          "Evet. Tek kod tabanıyla yazılan uygulama önce bir mağazada yayınlanıp diğerine sonra gönderilebilir; ikinci mağaza için uygulamayı baştan yazmak gerekmez.",
+      },
+      {
+        soru: "Mağaza ücretleri yazılım fiyatına dahil mi?",
+        cevap:
+          "Hayır. Apple'ın yıllık 99 ABD doları ve Google Play'in tek seferlik 25 ABD doları ücretini mağazalara doğrudan siz ödersiniz; hesaplar sizin adınıza açıldığı için ödeme de sizin hesabınızdan yapılır.",
+      },
+    ],
+  },
+  {
+    adres: "ozel-yazilim-yaptirmak",
+    baslik: "Özel yazılım yaptırmak: ne zaman gerekir, nasıl başlanır?",
+    seoBasligi: "Özel Yazılım Yaptırmak: Ne Zaman Gerekir?",
+    aciklama:
+      "Hazır program yetmediğinde: otomasyona uygun işler, mevcut programlara bağlanma, başlamadan önce hazırlanacaklar ve yazılı teklifte olması gerekenler.",
+    ozet: "Hazır programın yetmediği, programlar arasında elle taşınan işler için yazılan yazılım: hangi işler otomasyona uygun, nasıl başlanır, teklifte neye bakılır.",
+    tarih: "2026-12-17",
+    okumaDakika: 5,
+    ilgiliHizmet: "ozel-yazilim",
+    bolumler: [
+      {
+        baslik: "Özel yazılım nedir?",
+        paragraflar: [
+          "Özel yazılım, bir işletmenin kendi iş akışına göre yazılan yazılımdır. Muhasebe, e-ticaret ya da stok programı gibi hazır programlar birçok işletmenin ortak ihtiyacını karşılar; özel yazılım ise sizin işinize özgü kalan kısmı üstlenir.",
+          "Bu çoğu zaman sıfırdan büyük bir sistem kurmak anlamına gelmez. İhtiyaç genellikle zaten kullanılan programları birbirine bağlamak ve elle yapılan tekrar eden işleri kendiliğinden yürütmektir: sipariş gelince stok düşsün, fatura kesilsin, kargo etiketi çıksın, müşteriye haber gitsin, gün sonunda rapor e-postanıza gelsin.",
+        ],
+      },
+      {
+        baslik: "Hazır program mı, özel yazılım mı?",
+        paragraflar: [
+          "Hazır program işinizin büyük kısmını görüyorsa onu bırakmanız gerekmez; özel yazılım genellikle onun yerine değil yanına kurulur. Hazır programın yapamadığı bir adım, iki program arasında elle taşınan bilgi ya da her hafta yeniden doldurulan bir tablo, özel yazılım için iyi bir başlangıç noktasıdır.",
+          "Şu işaretler özel yazılımın işinize yarayabileceğini gösterir:",
+        ],
+        maddeler: [
+          "Aynı bilgiyi her gün bir programdan alıp başka bir programa elle yazıyorsunuz",
+          "Siparişleri, randevuları ya da iş emirlerini tabloyla ya da defterle takip ediyorsunuz",
+          "Müşteriye sipariş, kargo ya da randevu bilgisini tek tek mesajla gönderiyorsunuz",
+          "Gün sonu ya da hafta sonu raporunu elle hazırlıyorsunuz",
+          "Pazaryeri ile kendi siteniz arasında stoku elle eşitliyorsunuz",
+          "Atölyede hangi işin hangi aşamada olduğunu sormadan bilemiyorsunuz",
+        ],
+      },
+      {
+        baslik: "Mevcut programlara nasıl bağlanılır?",
+        paragraflar: [
+          "Bir programa bağlanmanın en düzgün yolu, programın dışa açık bağlantısıdır (API). Birçok e-ticaret altyapısı, pazaryeri, kargo firması, e-fatura sağlayıcısı ve muhasebe programı böyle bir bağlantı sunar; yazılım bilgiyi bu bağlantı üzerinden kendisi alır ve gönderir.",
+          "Programınızın böyle bir bağlantısı yoksa çoğu zaman yine bir yol vardır: dışa aktarılan Excel ya da CSV dosyaları düzenli olarak okunabilir, ortak bir klasör ya da e-posta kutusu izlenebilir. Bu yöntemler anlık değildir ama elle yazmaktan iyidir. Hangi yolun mümkün olduğu, işe başlamadan önce programlarınıza bakılarak belirlenir.",
+        ],
+      },
+      {
+        baslik: "Başlamadan önce hazırlayın",
+        paragraflar: [
+          "İlk görüşmeyi verimli kılan, işin bugün nasıl yapıldığını anlatabilmektir. Kusursuz bir tarif gerekmez; şunları not etmeniz yeter:",
+        ],
+        maddeler: [
+          "Kullandığınız programlar ve tablolar, adlarıyla",
+          "Elle yapılan işler: kim, ne sıklıkla, ne kadar sürede yapıyor?",
+          "Bir işin baştan sona adımları (ör. sipariş geldiğinde neler oluyor?)",
+          "Günde ya da ayda kaç sipariş, randevu ya da iş emri var?",
+          "Kimler kullanacak, telefondan mı bilgisayardan mı?",
+          "Sonunda hangi raporu görmek istiyorsunuz?",
+        ],
+      },
+      {
+        baslik: "Kişisel veriler ve güvenlik",
+        paragraflar: [
+          "Yazılım müşteri adı, telefon ya da adres gibi kişisel verileri işleyecekse KVKK'nın aydınlatma yükümlülüğü sizin için de geçerlidir: hangi veriyi hangi amaçla işlediğinizi ve kimlere aktardığınızı ilgili kişilere bildirmeniz gerekir.",
+          "Verilerin nerede tutulacağı, kimlerin hangi bilgiye erişebileceği ve yedeklerin nasıl alınacağı da işin başında konuşulmalıdır. Sonradan eklenen güvenlik, baştan planlanandan hem zor hem pahalıdır.",
+        ],
+      },
+      {
+        baslik: "Fiyat ve yazılı teklif",
+        paragraflar: [
+          "Özel yazılımın fiyatı, kurulacak akışların sayısına ve bağlanacak sistemlere göre değişir; birkaç bildirim akışı ile muhasebe ve pazaryeri bağlantısı aynı iş değildir. Bu yüzden ihtiyacı dinlemeden sabit fiyat vermiyoruz; görüşmeden ve sistemlerinize baktıktan sonra yazılı fiyat veririz.",
+          "Hangi firmayla çalışırsanız çalışın, teklifte şunlar yazılı olsun:",
+        ],
+        maddeler: [
+          "Kurulacak akışlar ve her birinin ne yapacağı",
+          "Bağlanılacak programlar ve bağlantının yolu (API ya da dosya)",
+          "Yazılımın ve verilerin nerede çalışacağı, sunucu ücretinin kime ait olduğu",
+          "Kaynak kodun ve verilerin kimde kalacağı",
+          "Yayından sonra hata düzeltme ve değişikliklerin nasıl ücretlendirileceği",
+          "Teslim takvimi ve deneme süreci",
+        ],
+      },
+      {
+        baslik: "Nereden başlamalı?",
+        paragraflar: [
+          "En çok zaman alan ya da en sık hata çıkan işle başlamak genellikle en hızlı faydayı verir. İlk akış çalışmaya başlayınca hem ne kazandığınızı görürsünüz hem de sıradaki akışa daha kolay karar verirsiniz.",
+          "Örnek bir akışı ve kapsamı [özel yazılım sayfamızda](/hizmetler/ozel-yazilim) görebilirsiniz. Kendi sitenizden satışa hazırlanıyorsanız [e-ticaret rehberi](/rehber/e-ticaret-sitesi-kurmak-icin-gerekenler) satıştan önce gerekenleri sıralıyor; mağazadan indirilen bir uygulama düşünüyorsanız [mobil uygulama yazımıza](/rehber/mobil-uygulama-yaptirmak) bakın. İhtiyacınızı [iletişim sayfasından](/iletisim) yazabilirsiniz.",
+        ],
+      },
+    ],
+    sss: [
+      {
+        soru: "Özel yazılım ne kadar sürede hazır olur?",
+        cevap:
+          "Kapsama göre değişir: tek bir bildirim akışı ile birkaç sistemi birbirine bağlayan bir yapı aynı sürede bitmez. Akışlar genellikle tek tek kurulur ve denenir. Görüşmeden sonra yazılı bir takvim veririz.",
+      },
+      {
+        soru: "Kullandığım programın API'si yoksa ne olur?",
+        cevap:
+          "Çoğu zaman yine bir yol bulunur: programın dışa aktardığı Excel ya da CSV dosyaları düzenli olarak okunabilir. Bu yöntem anlık değildir ama elle yazmanın yerini tutar. Hangi yolun mümkün olduğunu programınıza bakarak söyleriz.",
+      },
+      {
+        soru: "Özel yazılım yalnız büyük şirketler için mi?",
+        cevap:
+          "Hayır. Küçük bir işletmede her iş günü yarım saat süren elle bir iş, yılda yüz saati aşar. Küçük işletmelerde özel yazılım çoğu zaman büyük bir sistem değil, tek bir tekrar eden işi kendiliğinden yürüten bir akıştır.",
       },
     ],
   },
