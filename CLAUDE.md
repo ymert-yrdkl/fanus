@@ -177,7 +177,8 @@ yeniden kurulur (`SayfaEtkileri`). Fiyat ve paketler `src/site/icerik.ts` › PA
   perde kalkana (`fanus:acildi`) kadar gizli ve duraklatılmış; giriş animasyonu bir saniyede biter, hale nefesi ve
   kıvılcımlar 5 sn sonra başlar (Speed Index sürekli değişen pikselleri sayar). Aynı derlemede işaretli/işaretsiz
   yerel Lighthouse: telefon 63/63, masaüstü 91-93/92-93 (yerel telefon tahmini canlıdan düşük; LCP öğesi aynı giriş
-  paragrafı, CLS 0, birleşmeyen animasyon yok).
+  paragrafı, CLS 0, birleşmeyen animasyon yok). YAYINDA (24 Aralık, 2286551); canlı Google PageSpeed (tek koşu):
+  telefon ve masaüstü 100/100/100/100 (telefon hızı önceki koşularda 94-97 arası oynuyordu). IndexNow gönderildi.
 - Türkiye geneli SEO (17 Aralık 2026, Yusuf: "Düzce geçmesine gerek yok, tüm Türkiye'ye hitap ediyoruz"; kontrol
   listesi AgriciDaniel/claude-seo'dan, plan ve gerekçe `docs/seo.md`): "Düzce" sitenin hiçbir yerinde yok (başlık,
   açıklama, altbilgi, giriş satırı, SSS, referans şehirleri, llms.txt, yapılandırılmış veri: adres yalnız ülke,
