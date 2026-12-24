@@ -31,7 +31,14 @@ const yapilandirilmisVeri = {
           url: r.adres,
           description: r.ozet,
           genre: r.tur,
-          ...(r.uygulama ? { operatingSystem: "iOS", applicationCategory: "LifestyleApplication" } : {}),
+          // Uygulama App Store'da ücretsiz iner (Premium abonelik uygulama içinde): fiyat 0 "ücretsiz" demektir
+          ...(r.uygulama
+            ? {
+                operatingSystem: "iOS",
+                applicationCategory: "LifestyleApplication",
+                offers: { "@type": "Offer", price: "0", priceCurrency: "TRY" },
+              }
+            : {}),
         },
       })),
     },

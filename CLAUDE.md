@@ -182,6 +182,16 @@ yeniden kurulur (`SayfaEtkileri`). Fiyat ve paketler `src/site/icerik.ts` › PA
   Düzeltme: Google Play geliştirici ücreti yıllık değil tek seferlik (25 USD). Şehir sayfası açılmaz (kapı sayfası).
   YAYINDA (17 Aralık, e350e77); IndexNow gönderildi, Search Console'da ana sayfa ve iki yeni yazı için dizine ekleme
   istendi (softfanus hesabı ayrı Chrome profilinde; diğer profillerdeki hesapların mülke erişimi yok).
+- SEO sistemi denetimi (24 Aralık 2026, Yusuf: "denetle, eksiklerini çıkart, planlayıp hayata geçir"): ortak sistem
+  `C:\Users\yusuf\Projeler\seo-sistemi` (skill "seo"; sektör hizmet/ajans, `--tur kurumsal`), kayıtlar `seo/`
+  (tanışma formu, işaretli kontrol listesi, ölçüm tablosu, `raporlar/`). Yapılanlar: `src/app/favicon.ico` (Google
+  SVG simge göstermiyor), işlerde MobileApplication'a fiyat (0), iletişim sayfasına "Teklif nasıl ilerler?", SSS'nin
+  ilk sorusu açık, rehber yazılarına metin içinden en az 3 bağlantı. Yusuf'un kararları: telefon şimdilik yok, KVKK
+  sayfası şimdilik yok, fiyatlar "+KDV" kalır (Ticari Reklam Yönetmeliği m.13 yoruma açık). **fanussoft.com'da MX
+  kaydı yok: merhaba@fanussoft.com'a giden teklifler ulaşmıyor** (Yusuf şimdilik değiştirmedi). İşletme Profili:
+  sistem kuralına göre yalnız internetten çalışan işletme açamaz; 26 Ekim'de açılan doğrulanmamış profil
+  sürdürülmez. http → https 302 (Coolify vekili, Ahmet). Kural: SEO değişiklikleri tek pakette, sonra bir ay
+  dokunulmaz; sonraki paket en erken 24 Ocak 2027.
 - Saklanan iş: dinamik QR/NFC hizmeti (`/hizmetler/dinamik-qr`, 1 Kasım 2026 oturumu, hiç yayına alınmadı) git
   stash'te: `git stash list` › "dinamik-qr hizmeti". 17 Aralık SEO turuyla aynı dosyalara dokunuyor (icerik.ts, seo.ts,
   hizmet sayfaları, CLAUDE.md, docs/seo.md); geri alınırken çakışmalar elle çözülür.

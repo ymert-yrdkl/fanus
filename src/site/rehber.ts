@@ -214,7 +214,7 @@ export const REHBER: RehberYazisi[] = [
           "QR menü, fiyat listesi yükümlülüğünü tek başına ortadan kaldırmaz. Fiyat Etiketi Yönetmeliği'ne göre lokanta, restoran, kafe ve pastanelerde fiyat listesi işyerinin giriş kapısının önüne ve masaların üstüne, kolayca görülüp okunacak şekilde konulmalıdır.",
           "Ekim 2025'teki değişiklikle masalardaki fiyat listelerinin karekodla da gösterilebileceği yönetmeliğe eklendi; ancak müşteri isterse fiyat listesini ayrıca vermeniz zorunlu. Bu yüzden basılı listeyi elinizin altında tutun ve fiyat değiştirdiğinizde onu da güncelleyin.",
           "Sunduğunuz bütün ürünler listede yer almalı ve fiyatlar vergiler dahil yazılmalı. Ocak 2026 değişikliğiyle servis, masa ya da kuver ücreti adı altında ek ödeme de istenemiyor. Kurallar son yıllarda birkaç kez değiştiği için güncel hâlini il ticaret müdürlüğünüzden ya da danışmanınızdan teyit edin.",
-          "Bizim [QR menü hizmetimizde](/hizmetler/qr-menu) masalar için baskıya hazır kodlar, işletmenizin logosu ve renkleriyle gelir. Fiyat ₺9.999 +KDV'den başlar; çok şubeli, çok dilli ya da masadan sipariş alan menülerde kapsama göre artar. Menünüzü [iletişim sayfamızdan](/iletisim) gönderirseniz kapsamı birlikte belirleriz.",
+          "Bizim [QR menü hizmetimizde](/hizmetler/qr-menu) masalar için baskıya hazır kodlar, işletmenizin logosu ve renkleriyle gelir. Fiyat ₺9.999 +KDV'den başlar; çok şubeli, çok dilli ya da masadan sipariş alan menülerde kapsama göre artar. Menünüzü [iletişim sayfamızdan](/iletisim) gönderirseniz kapsamı birlikte belirleriz. Menünün yanında işletmeniz için kısa bir tanıtım sitesi de düşünüyorsanız [tek sayfa mı, kurumsal site mi yazısı](/rehber/tek-sayfa-mi-kurumsal-site-mi) seçimi kolaylaştırır.",
         ],
       },
     ],
@@ -270,7 +270,7 @@ export const REHBER: RehberYazisi[] = [
         paragraflar: [
           "Satış yapan bir sitede sepet, kartla ödeme, stok, varyant, kupon, sipariş ve kargo takibi gibi parçalar devreye girer. Her biri hem yazılım hem deneme süresi ister; bu yüzden e-ticaret sitesi, benzer büyüklükteki bir tanıtım sitesinden genellikle daha pahalıdır. Bizde e-ticaret sitesi ₺65.000 +KDV; satışa başlamadan önce gereken kayıtlar [e-ticaret rehberinde](/rehber/e-ticaret-sitesi-kurmak-icin-gerekenler).",
           "Ürün sayısı da işi değiştirir: on ürünlü bir mağazayla yüzlerce varyantlı bir katalog aynı sürede kurulmaz. Ödeme kuruluşunun her satıştan aldığı komisyon ise sitenin değil satışın gideridir; bütçenizi yaparken onu ayrıca düşünün.",
-          "Muhasebe programına, ERP'ye ya da pazaryerine bağlantı, randevu ya da üretim takibi gibi işlevler işletmeden işletmeye değişir ve genellikle ayrı fiyatlanır. [Özel yazılım ve otomasyon](/hizmetler/ozel-yazilim) işlerinde ihtiyacı dinledikten sonra yazılı teklif veririz; [mobil uygulama](/rehber/mobil-uygulama-yaptirmak) da böyle fiyatlanır.",
+          "Muhasebe programına, ERP'ye ya da pazaryerine bağlantı, randevu ya da üretim takibi gibi işlevler işletmeden işletmeye değişir ve genellikle ayrı fiyatlanır; bunların ne zaman gerektiğini [özel yazılım yazısı](/rehber/ozel-yazilim-yaptirmak) anlatıyor. [Özel yazılım ve otomasyon](/hizmetler/ozel-yazilim) işlerinde ihtiyacı dinledikten sonra yazılı teklif veririz; [mobil uygulama](/rehber/mobil-uygulama-yaptirmak) da böyle fiyatlanır.",
         ],
       },
       {
@@ -372,7 +372,7 @@ export const REHBER: RehberYazisi[] = [
         maddeler: [
           "Yeni açılan ve kendini kısaca tanıtmak isteyen işletmeler",
           "Bir ya da birkaç hizmet sunan esnaf ve ustalar",
-          "Kafe, pastane, kuaför gibi mahalle işletmeleri",
+          "Kafe, pastane, kuaför gibi mahalle işletmeleri (kafede menü için [QR menü](/rehber/qr-menu-nedir-nasil-calisir) ayrıca kurulur)",
           "Randevuyla ya da telefonla çalışan, ziyaretçiden asıl olarak arama bekleyen işletmeler",
           "Bir ürün, etkinlik ya da kampanya için ayrı tanıtım sayfası",
         ],
@@ -459,7 +459,7 @@ export const REHBER: RehberYazisi[] = [
         baslik: "Önce karar: uygulama mı, site mi?",
         paragraflar: [
           "Mobil uygulama, App Store ya da Google Play'den indirilip telefona kurulan yazılımdır. Mobil uyumlu bir site ise her telefonun tarayıcısında açılır ve kurulum istemez. İkisi de telefonda çalışır; aralarındaki fark, telefonun hangi yeteneklerini kullanabildikleri ve kullanıcıya nasıl ulaştıklarıdır.",
-          "Ziyaretçinin sizi bir kez bulup ürünlerinize bakması, teklif istemesi ya da sipariş vermesi yetiyorsa iyi bir site çoğu zaman yeterlidir; mağazadan indirme adımı da araya girmez. Uygulama, kullanıcının size tekrar tekrar döndüğü işlerde anlam kazanır. Şu durumlarda uygulama doğru seçimdir:",
+          "Ziyaretçinin sizi bir kez bulup ürünlerinize bakması, teklif istemesi ya da sipariş vermesi yetiyorsa iyi bir site çoğu zaman yeterlidir; mağazadan indirme adımı da araya girmez. Restoranda menü göstermek için de uygulama gerekmez: [QR menü](/rehber/qr-menu-nedir-nasil-calisir) telefonun tarayıcısında açılır. Uygulama, kullanıcının size tekrar tekrar döndüğü işlerde anlam kazanır. Şu durumlarda uygulama doğru seçimdir:",
         ],
         maddeler: [
           "Kullanıcıya anlık bildirim göndermek (randevu hatırlatması, sipariş durumu, kampanya)",
@@ -494,7 +494,7 @@ export const REHBER: RehberYazisi[] = [
       {
         baslik: "Uygulama içi satış ve abonelik",
         paragraflar: [
-          "Uygulamada dijital bir özellik ya da içerik satacaksanız (premium üyelik, aylık abonelik, kilitli içerik gibi) mağazanın kendi ödeme sistemini kullanmanız gerekir; ödeme App Store ya da Google Play üzerinden alınır ve mağaza bu satıştan pay keser. Uygulama dışında tüketilen fiziksel ürün ya da hizmet satışında ise mağazanın ödeme sistemi değil, kendi ödeme altyapınız kullanılır.",
+          "Uygulamada dijital bir özellik ya da içerik satacaksanız (premium üyelik, aylık abonelik, kilitli içerik gibi) mağazanın kendi ödeme sistemini kullanmanız gerekir; ödeme App Store ya da Google Play üzerinden alınır ve mağaza bu satıştan pay keser. Uygulama dışında tüketilen fiziksel ürün ya da hizmet satışında ise mağazanın ödeme sistemi değil, kendi ödeme altyapınız kullanılır; sanal POS başvurusunu [e-ticaret rehberi](/rehber/e-ticaret-sitesi-kurmak-icin-gerekenler) anlatıyor.",
           "Ücretsiz ve premium planları ayırmak, deneme süresi tanımlamak ve aboneliği yenilemek mağazanın sisteminde yapılır. [PatiSkor](/isler), App Store'dan ücretsiz indirilip Premium aboneliğe geçilen bir uygulama olarak bu düzenin bir örneğidir.",
         ],
       },
@@ -517,7 +517,7 @@ export const REHBER: RehberYazisi[] = [
         paragraflar: [
           "Uygulama yayına girince iş bitmez. Apple ve Google her yıl işletim sistemlerinin yeni sürümünü çıkarır. Google Play, yeni uygulamaların ve güncellemelerin güncel bir Android sürümünü hedeflemesini ister; uzun süre güncellenmeyen uygulamalar, yeni Android sürümlü telefonlardaki yeni kullanıcılara artık gösterilmez.",
           "Çökme ve kullanım raporlarına bakmak, kullanıcı yorumlarını izlemek ve yeni özellikleri planlamak bu dönemin işidir. Yaptırdığınız firmanın yayından sonraki güncellemeleri nasıl üstlendiğini baştan sorun.",
-          "Mobil uygulamada sabit paket fiyatı vermiyoruz; ihtiyacı dinledikten sonra yazılı fiyat veririz. Neler yaptığımızı ve canlı bir örneği [mobil uygulama sayfamızda](/hizmetler/mobil-uygulama) görebilir, fikrinizi [iletişim sayfasından](/iletisim) yazabilirsiniz. Çoğu işletme için iyi bir siteyle başlamak da bir seçenektir; [web sitesi fiyatları yazısı](/rehber/web-sitesi-fiyatlari-neye-gore-degisir) bu kararı kolaylaştırır.",
+          "Mobil uygulamada sabit paket fiyatı vermiyoruz; ihtiyacı dinledikten sonra yazılı fiyat veririz. Neler yaptığımızı ve canlı bir örneği [mobil uygulama sayfamızda](/hizmetler/mobil-uygulama) görebilir, fikrinizi [iletişim sayfasından](/iletisim) yazabilirsiniz. Çoğu işletme için iyi bir siteyle başlamak da bir seçenektir; [web sitesi fiyatları](/rehber/web-sitesi-fiyatlari-neye-gore-degisir) ve [tek sayfa mı, kurumsal site mi](/rehber/tek-sayfa-mi-kurumsal-site-mi) yazıları bu kararı kolaylaştırır. Uygulama mevcut programlarınıza bağlanacaksa [özel yazılım yazısı](/rehber/ozel-yazilim-yaptirmak) bu bağlantıların nasıl kurulduğunu anlatıyor.",
         ],
       },
     ],

@@ -10,8 +10,11 @@ Sıralamayı teknik taraftan sonra en çok üç şey belirler: başka sitelerden
 düzenli yeni içerik, sitenin yaşı. Alan adı Ekim 2026'da alındı; ülke genelindeki rekabetçi aramalarda yükselmek
 aylar sürer.
 
-Kontrol listesinin kaynağı: [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) (GitHub'daki
-claude-code-skill konusunun en çok kullanılan SEO skill'i; 17 Aralık 2026'da yalnız okundu, kurulmadı).
+**SEO sistemi** (24 Aralık 2026'dan beri): `C:\Users\yusuf\Projeler\seo-sistemi` (bütün projelerin ortak SEO rehberi,
+sektör ve mevzuat dosyaları, denetim aracı). fanussoft'un sektörü hizmet/ajans, denetim türü `kurumsal`. Kayıtlar
+(tanışma formu, kontrol listesi, ölçüm tablosu, denetim raporları) [seo/](../seo/OKU.md) klasöründe. İlk kontrol
+listesi 17 Aralık'ta [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo)'dan alınmıştı (yalnız
+okundu).
 
 ## Anahtar kelime planı
 
@@ -65,8 +68,8 @@ Kurallar:
 - **Yapılandırılmış veri** (schema.org, `src/site/seo.ts`): her sayfada işletme (ProfessionalService: ad, logo,
   adres yalnız ülke, hizmet bölgesi Türkiye `HIZMET_BOLGESI`, fiyat aralığı, hizmet kataloğu) ve web sitesi; her
   sayfanın kendi düğümü; kırıntı yolu; hizmet sayfalarında Service + fiyatlı Offer + SSS (FAQPage); rehberde
-  Article. Google SSS zengin sonuçlarını 2023'ten beri yalnız devlet ve sağlık sitelerinde gösteriyor; FAQPage
-  verisi yine kalır (yapay zekâ aramaları ve anlam için), yeni sayfaya yalnız bunun için eklenmez. HowTo kullanılmaz.
+  Article; işlerde WebSite ve MobileApplication (ücretsiz uygulamada fiyat 0). SSS zengin sonucu 7 Mayıs 2026'da
+  tamamen kalktı: eski FAQPage verisi zarar vermez, kalır; yeni sayfaya bunun için eklenmez. HowTo kullanılmaz.
   Kendi sitemizde yorum ya da puan verisi (Review, AggregateRating) yazılmaz.
 - **Site haritası** `/sitemap.xml`: her sayfa, içeriğinin son değiştiği gün (`seo.ts` › `SAYFALARIN_GUNCELLENMESI`;
   rehber yazılarında kendi tarihleri), sayfadaki görseller. Derleme tarihi yazılmaz: Google lastmod'u ancak doğruysa
@@ -74,9 +77,12 @@ Kurallar:
   güncelleyin.**
 - **robots.txt**: her arayıcıya açık (yapay zekâ arayıcıları dahil), site haritası adresi.
 - **/llms.txt**: yapay zekâ aramaları için sitenin düz metin özeti; `src/app/llms.txt/route.ts`, bilgiler src/site'tan.
-  Google bu dosyayı kullanmaz; yapay zekâ arayıcıları için düşük maliyetli bir ek.
+  Google'a göre yapay zekâ aramaları için gerekmez (seo-sistemi bölüm 11); zararı yok, kalır, emek harcanmaz.
 - **Arama motoru ayarları**: büyük görsel önizlemesi, sınırsız alıntı, dil `tr`, logo `/logo.png` (512), Apple
-  simgesi, `manifest.webmanifest`; HSTS; hreflang tr-TR ve x-default.
+  simgesi, `manifest.webmanifest`; HSTS; hreflang tr-TR ve x-default. Site simgesi `src/app/favicon.ico` (16-96 px;
+  Google arama sonucunda SVG simge göstermiyor) ve `icon.svg`.
+- **İç bağlantı**: her rehber yazısına başka yazılardan metnin içinden en az 3 bağlantı (24 Aralık 2026); yeni yazı
+  eklenince eski yazılardan da ona bağlantı verilir.
 - **IndexNow**: `public/<anahtar>.txt` ve `npm run indexnow` (Bing, Yandex, Seznam, Naver).
 - **Doğrulama etiketleri**: `src/site/ayarlar.ts` › `dogrulama` (Google, Bing, Yandex). Boşken yazılmaz.
 - **Hız**: ana sayfada 3B sahne yok (17 Aralık 2026); yazı tipleri kendi sunucumuzdan ve küçültülmüş; GSAP
@@ -87,10 +93,12 @@ Kurallar:
 1. **Hakkımızda sayfası**: kim olduğumuz, deneyim, çalışma şekli, gerçek adla imza (en az 400 kelime). Google'ın
    güven ölçütlerinde (E-E-A-T) en ağır eksik bu; rehber yazılarına da yazar olarak bağlanır (Person verisi). Yusuf'un
    bilgisi gerekir.
-2. **Gizlilik ve KVKK sayfası**: teklif formu kişisel veri topluyor; sayfa güven sinyalidir. Veri sorumlusunun unvanı
-   ve adresi gerekir.
-3. **İş hikâyeleri**: her referans için ayrı sayfa (müşteri, ihtiyaç, ne yapıldı, sonuç). Yalnız müşterinin
-   onayladığı gerçek sonuçlar; uydurma sayı yok.
+2. **Gizlilik ve KVKK sayfası**: güven sinyali ve denetim bulgusu. Sitede çerez ve analitik yok, form sunucuya veri
+   göndermiyor; aydınlatma metninde veri sorumlusunun adı ya da unvanı ve adresi gerekir. 24 Aralık: Yusuf "şimdilik
+   açma" dedi.
+3. **Proje sayfaları** (hizmet/ajans sektöründe en güçlü kanıt): her referans için ayrı sayfa: sorun, yapılan iş,
+   süre, ölçülmüş sonuç, müşterinin izinli sözü, canlı bağlantı. İlk üç: dijitalbaskimerkezim, ayyildizrobotics,
+   emrepide. Yalnız müşterinin onayladığı gerçek sonuçlar; uydurma sayı yok. Yusuf'un bilgisi gerekir.
 4. **Rehbere düzenli yazı**: ayda bir-iki. Adaylar (otomatik tamamlamadan): "e ticaret sitesi kurmak maliyeti",
    "qr menü nasıl yapılır", "kurumsal web sitesi nasıl olmalı", "mobil uygulama yaptırma ücreti", "web sitesi kurmak
    ne kadar sürer". Her yazı bir hizmet sayfasına ve iki kardeş yazıya bağlanır.
@@ -103,16 +111,23 @@ Kurallar:
 2. **Bing Webmaster Tools**: bing.com/webmasters › Search Console'dan içe aktar (tek tık). Copilot ve
    ChatGPT'nin arama özelliği Bing'in dizininden de yararlanır. **Yandex Webmaster**: webmaster.yandex.com › site ekle › meta etiketi kodunu
    `dogrulama.yandex`'e yaz.
-3. **Bağlantılar ve anılmalar** (ülke genelinde en etkili adım): müşteri sitelerinde tek bir "Tasarım ve yazılım:
-   fanussoft" bağlantısı (müşterinin onayıyla; her sayfanın altbilgisinde değil, tek sayfada, marka adıyla), sektör
-   rehberleri ve listeler, LinkedIn / YouTube / GitHub'da aynı ad ve fanussoft.com bağlantısı.
-4. **Yorumlar**: müşterilerden Google'da yorum. Seçmeden herkesten istenir, her yoruma cevap verilir.
-5. **Google İşletme Profili**: ziyaret edilecek ofis olmadığı için yalnız hizmet bölgesi işletmesi olabilir; Google
-   hizmet bölgesinin işletmenin bulunduğu yerden yaklaşık iki saatlik yolu geçmemesini istiyor, bütün Türkiye
-   seçilmez. Profil yalnız harita aramalarına
-   yarar; ülke genelindeki aramalar yukarıdaki adımlarla gelir. Doğrulama yüz yüze hizmet ve belge isteyebilir.
+3. **Bağlantılar ve anılmalar** (ülke genelinde en etkili adım; 24 Aralık'ta adımız hiçbir dış sayfada geçmiyor,
+   "fanussoft" araması benzer adlı yabancı firmalara çıkıyor): müşteri sitelerinde yalnız firma adıyla "fanussoft"
+   bağlantısı, `rel="nofollow"`, müşterinin onayıyla (anahtar kelimeli "web tasarım" bağlantısı konmaz); LinkedIn /
+   YouTube / GitHub'da aynı ad ve fanussoft.com bağlantısı; haber değeri olan bir iş olursa yerel basın. Tanıtım
+   yazısı satın alınmaz (Google'da ihlal, Türk hukukunda örtülü reklam).
+4. **Yorumlar**: İşletme Profili olmadığı için Google yorumu toplanamaz. Müşterinin izinli sözü proje sayfasında
+   yazılır, yıldız olarak işaretlenmez (Ticari Reklam Yönetmeliği m.28/B).
+5. **Google İşletme Profili**: yalnız internetten çalışan işletme profil açamaz (seo-sistemi bölüm 10); fanussoft'un
+   ofisi ve yüz yüze hizmeti yok, iş uzaktan. 26 Ekim'de açılan doğrulanmamış profil (bölgesi Türkiye + Düzce)
+   sürdürülmez. Profil yalnız harita aramalarına yarardı; ülke genelindeki aramalar yukarıdaki adımlarla gelir.
 6. **Telefon ve sosyal hesap**: `ayarlar.ts` › `telefon`, `whatsapp`, `instagram` dolunca hem sitede görünür hem
-   yapılandırılmış veriye (telephone, sameAs) girer. Ad her yerde aynı yazılır: "fanussoft".
+   yapılandırılmış veriye (telephone, sameAs) girer. Ad her yerde aynı yazılır: "fanussoft". 24 Aralık: şimdilik
+   numara yok.
+7. **E-posta kutusu** (en acil): fanussoft.com'un MX kaydı yok, merhaba@fanussoft.com'a giden teklifler ulaşmıyor.
+   İHS ya da başka bir serviste kutu açılmalı (ya da `ayarlar.ts` › `eposta` çalışan bir adresle değiştirilmeli).
+8. **Coolify'da http → https yönlendirmesi** 302 (geçici); 301/308 olmalı. Sunucu vekilinin ayarı, Ahmet'in onayıyla.
+   HSTS açık olduğu için etkisi küçük.
 
 ## Her yayından sonra
 

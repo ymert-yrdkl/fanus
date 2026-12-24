@@ -35,7 +35,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     { yol: "/fiyatlar", tarih: t, gorseller: [] },
     { yol: "/isler", tarih: t, gorseller: referansGorselleri(butunIsler) },
-    { yol: "/iletisim", tarih: t, gorseller: [] },
+    // İletişim sayfasına "Teklif nasıl ilerler?" bölümü eklendi
+    { yol: "/iletisim", tarih: "2026-12-24", gorseller: [] },
     { yol: "/rehber", tarih: rehberTarihi, gorseller: [] },
     ...REHBER.map((y) => ({ yol: `/rehber/${y.adres}`, tarih: y.guncelleme ?? y.tarih, gorseller: [] as string[] })),
   ];
