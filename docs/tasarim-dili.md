@@ -21,6 +21,12 @@ gölgelendiriciyle çizilen gövde (beyaz-mavi çekirdek, mavi gövde, mor uçla
 hızlı türbülans), kâğıda mavi leke bırakan ışıltı ve hale, yükselen kıvılcımlar. Rüzgârla tepesi bükülür, cam kalkınca
 savrulur. Gövde ve ışıltı cam üstüne çizilir (kırılma geçişinde kenarlar testere dişi oluyordu). Eski fener "falcı
 fanusu", parçalı cam ve turuncu alev bırakıldı.
+Ana sayfa girişinde 3B yok (17 Aralık 2026); yerine büyük **ışık işareti** (24 Aralık 2026, `IsikIsareti.tsx`):
+`[ · ]`'nin kendisi, SVG + CSS, WebGL ve görsel yok, yalnız transform ve saydamlık. Perde kalkınca yanar (halka atar,
+alev bir kez parlayıp noktaya iner, cam duvarlar iki yandan gelir), birkaç saniye sonra hale nefes alır ve kıvılcımlar
+yükselir. Fareyle üstüne gelince jet alevi açılır (hale alevi sarar), tıklayınca ışık halkası atar; fare hızla geçince
+rüzgâr: alev eğilir, cam duvarlar ışığı korumak için içe kapanır. Telefonda dokununca alev 2,4 sn yanar. Rüzgâr imleci
+izlemez, yalnız hızına tepki verir. İletişim sayfasındaki 3B fanus yerinde.
 
 ## Neden bu sistem
 

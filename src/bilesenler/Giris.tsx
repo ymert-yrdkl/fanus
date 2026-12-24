@@ -6,9 +6,11 @@ import { ArrowUpRight, ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { GENIS, HAREKET_ACIK, useHareket } from "@/hareket/gsap";
 import { REFERANSLAR } from "@/site/icerik";
 import { dugmeSinifi } from "./dugme";
+import IsikIsareti from "./IsikIsareti";
 
 /**
- * Giriş: afiş gibi büyük başlık, kısa metin ve düğmeler. Altta ince çizgiyle ayrılmış "şu an yayında" satırı.
+ * Giriş: afiş gibi büyük başlık, kısa metin ve düğmeler; sağda (telefonda düğmelerin altında) büyük işaret [ · ]
+ * (IsikIsareti). Altta ince çizgiyle ayrılmış "şu an yayında" satırı.
  * H1'in küçük ilk satırı aranan kelimeyi taşır (iç sayfalardaki SayfaBasi › ustBaslik gibi); büyük satır slogan.
  */
 export default function Giris() {
@@ -71,9 +73,9 @@ export default function Giris() {
       ref={kok}
       id="ust"
       aria-labelledby="giris-baslik"
-      className="relative z-10 flex min-h-svh flex-col px-4 pt-[calc(var(--ust-yukseklik)+1.5rem)] sm:px-6 md:min-h-dvh md:pt-[calc(var(--ust-yukseklik)+3rem)] lg:px-10"
+      className="relative z-10 flex min-h-svh flex-col overflow-x-clip px-4 pt-[calc(var(--ust-yukseklik)+1.5rem)] sm:px-6 md:min-h-dvh md:pt-[calc(var(--ust-yukseklik)+3rem)] lg:px-10"
     >
-      <div data-giris-icerik className="mx-auto flex w-full max-w-[90rem] flex-1 flex-col md:justify-center">
+      <div data-giris-icerik className="relative mx-auto flex w-full max-w-[90rem] flex-1 flex-col md:justify-center">
         <h1 id="giris-baslik">
           <span data-giris className="etiket flex items-center gap-3">
             <span className="h-px w-8 bg-cizgi-guclu" aria-hidden="true" />
@@ -110,6 +112,10 @@ export default function Giris() {
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
+        </div>
+        {/* Masaüstünde başlığın sağında, dikeyde ortada; telefonda düğmelerle alt şerit arasındaki boşlukta */}
+        <div className="flex items-center justify-center py-10 max-md:flex-1 md:absolute md:top-1/2 md:right-[4%] md:-translate-y-1/2 md:py-0">
+          <IsikIsareti />
         </div>
       </div>
 

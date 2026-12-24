@@ -171,6 +171,13 @@ yeniden kurulur (`SayfaEtkileri`). Fiyat ve paketler `src/site/icerik.ts` › PA
   rüzgâr ipucu yok (bölüm 430vh). İletişim sayfasındaki fanus (`FanusSahnesi poz="son"`) yerinde; `poz="akis"`,
   telefon posteri (`public/fanus-telefon.webp`, `npm run poster`) artık kullanılmıyor. Paylaşım görseli fanussuz
   yeniden çekildi.
+- Girişte ışık işareti (24 Aralık 2026, Yusuf: "yerine düşük yer kaplayan, PageSpeed'i düşürmeyecek havalı bir şey"):
+  başlığın sağında (telefonda düğmelerin altında) büyük `[ · ]`, `src/bilesenler/IsikIsareti.tsx` + `globals.css` ›
+  `.isaret` (SVG + CSS, WebGL/görsel yok, yalnız transform/opacity; ayrıntı `docs/tasarim-dili.md`). Masaüstünde
+  perde kalkana (`fanus:acildi`) kadar gizli ve duraklatılmış; giriş animasyonu bir saniyede biter, hale nefesi ve
+  kıvılcımlar 5 sn sonra başlar (Speed Index sürekli değişen pikselleri sayar). Aynı derlemede işaretli/işaretsiz
+  yerel Lighthouse: telefon 63/63, masaüstü 91-93/92-93 (yerel telefon tahmini canlıdan düşük; LCP öğesi aynı giriş
+  paragrafı, CLS 0, birleşmeyen animasyon yok).
 - Türkiye geneli SEO (17 Aralık 2026, Yusuf: "Düzce geçmesine gerek yok, tüm Türkiye'ye hitap ediyoruz"; kontrol
   listesi AgriciDaniel/claude-seo'dan, plan ve gerekçe `docs/seo.md`): "Düzce" sitenin hiçbir yerinde yok (başlık,
   açıklama, altbilgi, giriş satırı, SSS, referans şehirleri, llms.txt, yapılandırılmış veri: adres yalnız ülke,
