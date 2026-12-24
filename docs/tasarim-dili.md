@@ -23,10 +23,12 @@ savrulur. Gövde ve ışıltı cam üstüne çizilir (kırılma geçişinde kena
 fanusu", parçalı cam ve turuncu alev bırakıldı.
 Ana sayfa girişinde 3B yok (17 Aralık 2026); yerine büyük **ışık işareti** (24 Aralık 2026, `IsikIsareti.tsx`):
 `[ · ]`'nin kendisi, SVG + CSS, WebGL ve görsel yok, yalnız transform ve saydamlık. Perde kalkınca yanar (halka atar,
-alev bir kez parlayıp noktaya iner, cam duvarlar iki yandan gelir), birkaç saniye sonra hale nefes alır ve kıvılcımlar
-yükselir. Fareyle üstüne gelince jet alevi açılır (hale alevi sarar), tıklayınca ışık halkası atar; fare hızla geçince
-rüzgâr: alev eğilir, cam duvarlar ışığı korumak için içe kapanır. Telefonda dokununca alev 2,4 sn yanar. Rüzgâr imleci
-izlemez, yalnız hızına tepki verir. İletişim sayfasındaki 3B fanus yerinde.
+masaüstünde ateş bir an parlar, cam duvarlar iki yandan gelir), birkaç saniye sonra hale nefes alır ve kıvılcımlar
+yükselir. Fareyle üstüne gelince, telefonda dokununca (2,4 sn) **ateş** yanar (`ates.ts`): küçük 2B tuvalde yukarı akan
+gürültüyle kıvrılan, dilleri kopan gerçek ateş; kenarı mor, gövdesi mavi, tabanı beyaz-mavi. İlk hâli düz bir SVG
+damlaydı, Yusuf beğenmedi ("alevi ateş yap"): düz, ikon gibi alev çizilmez. Tıklayınca ışık halkası atar; fare hızla
+geçince rüzgâr: ateş savrulur, cam duvarlar ışığı korumak için içe kapanır. Rüzgâr imleci izlemez, yalnız hızına tepki
+verir. İletişim sayfasındaki 3B fanus yerinde.
 
 ## Neden bu sistem
 

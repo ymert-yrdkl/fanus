@@ -1,15 +1,16 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { atesKur } from "./ates";
 
 /*
   Girişin büyük işareti [ · ] (24 Aralık 2026; ana sayfadaki 3B fanusun yerine). İki köşeli parantez fanusun cam
   duvarları, ortadaki nokta içindeki mavi alevin ışığı (Logo.tsx ile aynı oranlar).
 
-  Yük: WebGL yok, görsel dosya yok. Çizim SVG ve CSS; bütün hareketler transform ve saydamlık (ekran kartında döner,
-  ana iş parçacığını meşgul etmez). JavaScript yalnız şunları yapar: açılış perdesi kalkınca işareti yakar, fareyle
-  üstüne gelince (telefonda dokununca) alevi büyütür, tıklayınca ışık halkası atar, fare hızlı geçince rüzgâr
-  estirir. Hareket azaltma tercihinde ve JavaScript yokken işaret durağandır (bütün hareket `.hareket` altında).
+  Yük: WebGL yok, görsel dosya yok. İşaret SVG ve CSS; hareketleri transform ve saydamlık (ekran kartında döner, ana
+  iş parçacığını meşgul etmez). Ateş küçük bir 2B tuval (ates.ts), yalnız yanarken çalışır. JavaScript şunları yapar:
+  açılış perdesi kalkınca işareti yakar, fareyle üstüne gelince (telefonda dokununca) ateşi harlar, tıklayınca ışık
+  halkası atar, fare hızlı geçince rüzgâr estirir. Hareket azaltma tercihinde ve JavaScript yokken işaret durağandır (bütün hareket `.hareket` altında).
 
   Ölçü: 1 em = parantezin 1 birimi (Logo.tsx'teki 32'lik kutuda). İşaret 18 x 22 em; yazı boyu globals.css'te.
 */
@@ -36,38 +37,6 @@ function Parantez({ yon }: { yon: "sol" | "sag" }) {
   );
 }
 
-/** Jet alevi: alttan beyaza yakın çekirdek, mavi gövde, mor uç; eksende üç şok elması. */
-function Alev() {
-  return (
-    <svg viewBox="0 0 40 120" className="size-full">
-      <defs>
-        <linearGradient id="isaret-alev-dis" x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0" stopColor="var(--color-isik-koyu)" />
-          <stop offset="0.5" stopColor="var(--color-isik-koyu)" />
-          <stop offset="0.8" stopColor="var(--color-isik)" stopOpacity="0.8" />
-          <stop offset="1" stopColor="var(--color-isik)" stopOpacity="0" />
-        </linearGradient>
-        <linearGradient id="isaret-alev-ic" x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0" stopColor="#eef3ff" />
-          <stop offset="0.55" stopColor="#a9c4ff" />
-          <stop offset="1" stopColor="#a9c4ff" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <path
-        d="M20 0C26 28 36 50 36 76C36 96 29 110 20 110C11 110 4 96 4 76C4 50 14 28 20 0Z"
-        fill="url(#isaret-alev-dis)"
-      />
-      <path
-        d="M20 28C22 48 27 64 27 83C27 97 24 106 20 106C16 106 13 97 13 83C13 64 18 48 20 28Z"
-        fill="url(#isaret-alev-ic)"
-      />
-      {[60, 76, 90].map((y) => (
-        <path key={y} d={`M20 ${y - 4}L22 ${y}L20 ${y + 4}L18 ${y}Z`} fill="#eef3ff" opacity={0.85} />
-      ))}
-    </svg>
-  );
-}
-
 export default function IsikIsareti() {
   const kok = useRef<HTMLDivElement>(null);
 
@@ -75,9 +44,18 @@ export default function IsikIsareti() {
     const isaret = kok.current!;
     const html = document.documentElement;
     const hareketAcik = html.classList.contains("hareket");
+    const ates = atesKur(isaret.querySelector("canvas")!);
+    let sondurmeSayaci = 0;
 
-    // 1) Yanma: masaüstünde açılış perdesi kalkınca (perde yoksa hemen). Telefonda CSS beklemeden yakar.
-    const yak = () => isaret.classList.add("yandi");
+    // 1) Yanma: masaüstünde açılış perdesi kalkınca (perde yoksa hemen), ateş de kısa bir an parlar. Telefonda CSS
+    //    beklemeden yakar; ateş dokununca gelir (sayfa açılırken ek iş olmasın).
+    const yak = () => {
+      if (isaret.classList.contains("yandi")) return;
+      isaret.classList.add("yandi");
+      if (!hareketAcik || !window.matchMedia("(min-width: 768px)").matches) return;
+      ates.yak();
+      sondurmeSayaci = window.setTimeout(ates.sondur, 550);
+    };
     if (window.__fanusAcildi || !hareketAcik) yak();
     else window.addEventListener("fanus:acildi", yak, { once: true });
     const emniyet = window.setTimeout(yak, 6000);
@@ -85,13 +63,21 @@ export default function IsikIsareti() {
     const temizlikler: (() => void)[] = [
       () => window.removeEventListener("fanus:acildi", yak),
       () => window.clearTimeout(emniyet),
+      () => window.clearTimeout(sondurmeSayaci),
+      () => ates.temizle(),
     ];
     if (!hareketAcik) return () => temizlikler.forEach((t) => t());
 
-    // 2) Alev: fareyle üstüne gelince büyür; telefonda dokununca bir süre yanar
-    let sondurmeSayaci = 0;
-    const harla = () => isaret.classList.add("harli");
-    const sondur = () => isaret.classList.remove("harli");
+    // 2) Ateş: fareyle üstüne gelince harlanır; telefonda dokununca bir süre yanar
+    const harla = () => {
+      window.clearTimeout(sondurmeSayaci);
+      isaret.classList.add("harli");
+      ates.yak();
+    };
+    const sondur = () => {
+      isaret.classList.remove("harli");
+      ates.sondur();
+    };
     const girdi = (e: PointerEvent) => e.pointerType === "mouse" && harla();
     const cikti = (e: PointerEvent) => e.pointerType === "mouse" && sondur();
     const halka = isaret.querySelector<HTMLElement>(".isaret-halka")!;
@@ -106,7 +92,6 @@ export default function IsikIsareti() {
       );
       if (e.pointerType !== "mouse") {
         harla();
-        window.clearTimeout(sondurmeSayaci);
         sondurmeSayaci = window.setTimeout(sondur, 2400);
       }
     };
@@ -117,30 +102,28 @@ export default function IsikIsareti() {
       isaret.removeEventListener("pointerenter", girdi);
       isaret.removeEventListener("pointerleave", cikti);
       isaret.removeEventListener("pointerdown", tiklandi);
-      window.clearTimeout(sondurmeSayaci);
     });
 
-    // 3) Rüzgâr: yalnız fareli cihazda. Fare girişte hızlı geçince alev rüzgârla eğilir, cam (parantezler) ışığı
+    // 3) Rüzgâr: yalnız fareli cihazda. Fare girişte hızlı geçince ateş rüzgârla savrulur, cam (parantezler) ışığı
     //    korumak için içeri kapanır, sonra durulur. Kare döngüsü yalnız hareket varken döner.
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
       return () => temizlikler.forEach((t) => t());
     }
     const bolum = isaret.closest("section") ?? isaret;
-    const alev = isaret.querySelector<HTMLElement>("[data-ruzgar-alev]")!;
     const isik = isaret.querySelector<HTMLElement>("[data-ruzgar-isik]")!;
     const sol = isaret.querySelector<HTMLElement>('[data-ruzgar-parantez="sol"]')!;
     const sag = isaret.querySelector<HTMLElement>('[data-ruzgar-parantez="sag"]')!;
     let sonX = 0;
     let sonZaman = 0;
     let hedef = 0; // rüzgârın gücü ve yönü (-1 sol, 1 sağ)
-    let egim = 0; // alevin o anki eğimi, hedefe yaylanarak yaklaşır
+    let egim = 0; // o anki esinti, hedefe yaylanarak yaklaşır
     let kare = 0;
 
     const ciz = () => {
       egim += (hedef - egim) * 0.12;
       hedef *= 0.9;
       const kapanma = Math.min(Math.abs(egim), 1) * 0.7;
-      alev.style.transform = `rotate(${egim * 16}deg)`;
+      ates.ruzgarVer(egim);
       isik.style.transform = `translateX(${egim * 0.45}em)`;
       sol.style.transform = `translateX(${kapanma}em)`;
       sag.style.transform = `translateX(${-kapanma}em)`;
@@ -148,7 +131,8 @@ export default function IsikIsareti() {
         kare = requestAnimationFrame(ciz);
       } else {
         kare = 0;
-        for (const oge of [alev, isik, sol, sag]) oge.style.transform = "";
+        ates.ruzgarVer(0);
+        for (const oge of [isik, sol, sag]) oge.style.transform = "";
       }
     };
     const fareGecti = (e: PointerEvent) => {
@@ -177,13 +161,6 @@ export default function IsikIsareti() {
       <div className="isaret-parilti" />
       <Parantez yon="sol" />
       <Parantez yon="sag" />
-      <div data-ruzgar-alev className="isaret-alev">
-        <div className="isaret-alev-durum">
-          <div className="isaret-alev-titre">
-            <Alev />
-          </div>
-        </div>
-      </div>
       <div data-ruzgar-isik className="isaret-isik">
         <div className="isaret-hale-durum">
           <div className="isaret-hale" />
@@ -194,6 +171,7 @@ export default function IsikIsareti() {
         <span className="isaret-kivilcim" />
         <span className="isaret-kivilcim" />
       </div>
+      <canvas className="isaret-ates" />
     </div>
   );
 }

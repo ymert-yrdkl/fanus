@@ -592,10 +592,10 @@ details.sss summary::-webkit-details-marker {
 /*
   Girişin büyük işareti [ · ] (IsikIsareti.tsx; 24 Aralık 2026, ana sayfadaki 3B fanusun yerine). 1 em = işaretin
   1 birimi; kutu 18 x 22 em. Durağan hâli logonun aynısı; bütün hareket `.hareket` altında ve yalnız transform ile
-  saydamlık. Sıra: ışık yanar (halka atar, alev bir kez parlayıp noktaya iner), cam duvarlar iki yandan kapanır;
+  saydamlık. Sıra: ışık yanar (halka atar, masaüstünde ateş bir an parlar), cam duvarlar iki yandan kapanır;
   hepsi bir saniyede biter. Hale nefesi ve kıvılcımlar birkaç saniye sonra başlar: sayfa açılırken ekran durulsun
-  (hız ölçümündeki Speed Index sürekli değişen pikselleri sayar). `.harli`: fare üstündeyken ya da dokununca jet
-  alevi yanar.
+  (hız ölçümündeki Speed Index sürekli değişen pikselleri sayar). `.harli`: fare üstündeyken ya da dokununca
+  ateş yanar.
 */
 .isaret {
   position: relative;
@@ -651,27 +651,14 @@ details.sss summary::-webkit-details-marker {
   width: 100%;
   height: 100%;
 }
-/* Alev çekirdeğin ortasından yükselir: tabanı (yüksekliğin %91,7'si) ışık noktasının merkezinde */
-.isaret-alev {
+/* Ateş (ates.ts): tabanı ışık noktasının merkezinde (tuvalin üstünden 14,67 em); rüzgârda savrulacağı kadar geniş */
+.isaret-ates {
   position: absolute;
-  left: 6em;
+  left: 2em;
   top: -3.67em;
-  width: 6em;
-  height: 16em;
-  transform-origin: 50% 91.7%;
-}
-.isaret-alev-durum,
-.isaret-alev-titre {
-  width: 100%;
-  height: 100%;
-  transform-origin: 50% 91.7%;
-}
-.isaret-alev-durum {
-  opacity: 0;
-  transform: scale(0.5, 0.2);
-  transition:
-    opacity 0.5s var(--ease-yay),
-    transform 0.6s var(--ease-yay);
+  width: 14em;
+  height: 18em;
+  pointer-events: none;
 }
 .isaret-isik {
   position: absolute;
@@ -734,9 +721,6 @@ details.sss summary::-webkit-details-marker {
 .hareket .isaret .isaret-halka {
   animation: isaret-halka 1s cubic-bezier(0.2, 1, 0.3, 1) backwards;
 }
-.hareket .isaret .isaret-alev-durum {
-  animation: isaret-parla 1.1s 0.1s cubic-bezier(0.4, 0, 0.2, 1) backwards;
-}
 .hareket .isaret .isaret-parantez-sol .isaret-parantez-cizim {
   animation: isaret-sol-gel 0.9s 0.15s var(--ease-yay) backwards;
 }
@@ -774,15 +758,7 @@ details.sss summary::-webkit-details-marker {
   }
 }
 
-/* Jet alevi: fare üstündeyken ya da dokununca */
-.hareket .isaret.harli .isaret-alev-durum {
-  opacity: 1;
-  transform: none;
-}
-.hareket .isaret.harli .isaret-alev-titre {
-  animation: isaret-titre 0.12s ease-in-out infinite alternate;
-}
-/* Hale alevi sarar: yukarı kayıp dikine uzar; nokta alevin sıcak tabanına döner */
+/* Ateş harlıyken (fare üstünde ya da dokununca) hale ateşi sarar: yukarı kayıp dikine uzar; cam duvarlar açılır */
 .hareket .isaret.harli .isaret-hale-durum {
   transform: translateY(-2.6em) scale(1.3, 1.9);
 }
@@ -820,24 +796,6 @@ details.sss summary::-webkit-details-marker {
     opacity: 0;
   }
 }
-@keyframes isaret-parla {
-  0% {
-    opacity: 0;
-    transform: scale(0.5, 0.2);
-  }
-  30% {
-    opacity: 1;
-    transform: scale(1, 1.05);
-  }
-  70% {
-    opacity: 1;
-    transform: scale(0.95, 0.9);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(0.5, 0.2);
-  }
-}
 /* Cam duvarlar saydamlaşmadan yalnız kayar: ekranın renk dağılımı değişmez (Speed Index renklere bakar, konuma
    değil), sayfa daha ilk karede tamamlanmış sayılır */
 @keyframes isaret-sol-gel {
@@ -871,10 +829,5 @@ details.sss summary::-webkit-details-marker {
   100% {
     opacity: 0;
     transform: translate(var(--kx), -9.5em) scale(0.35);
-  }
-}
-@keyframes isaret-titre {
-  to {
-    transform: scale(0.97, 1.035);
   }
 }
