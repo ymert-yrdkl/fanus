@@ -1,6 +1,6 @@
 # SEO denetimi: fanussoft.com
 
-2026-12-24 13:26 · site türü: kurumsal · kimlik: Googlebot (telefon)
+2026-12-24 13:47 · site türü: kurumsal · kimlik: Googlebot (telefon)
 
 | Ölçü | Değer |
 |---|---|
@@ -9,11 +9,15 @@
 | noindex | 0 |
 | Site haritasında | 17 |
 | Parametreli adres (süzgeç, sıralama) | 6 |
-| Yanıt süresi | ortanca 63 ms, yavaş %10 228 ms |
+| Yanıt süresi | ortanca 85 ms, yavaş %10 270 ms |
 | Sayfa metni | ortanca 726 kelime |
 | Yapısal veri | ProfessionalService 17, ImageObject 17, PostalAddress 17, Country 17, OfferCatalog 17, Offer 17, Service 17, WebSite 17, ListItem 16, BreadcrumbList 15, WebPage 13, FAQPage 11, Question 11, Answer 11 |
 
-## Önemli (3)
+## Önceki denetime göre (2026-12-24 13:26)
+
+- **Biten:** Yapısal veride zorunlu alan eksik (1), Çok az metinli sayfa (1)
+
+## Önemli (2)
 
 ### Bu tür sitede beklenen bir şey bulunamadı · 2
 
@@ -27,20 +31,6 @@ Araç bağlantılara ve yapısal veriye bakarak arar; yanılabilir. **Çözüm:*
 302 ve 307 "geçici" demektir. **Çözüm:** 301 ya da 308 kullan.
 
 - `http://fanussoft.com/`: 302 → 200
-
-### Yapısal veride zorunlu alan eksik · 1
-
-Zengin sonuç çıkmaz. **Çözüm:** Eksik alanı sayfada görünen gerçek bilgiyle doldur.
-
-- `/isler`: MobileApplication: offers
-
-## Küçük (1)
-
-### Çok az metinli sayfa · 1
-
-Kelime sayısı ölçüt değildir; ama sayfa soruyu cevaplamıyor olabilir. **Çözüm:** Arayanın sorusunu cevapla ya da sayfayı birleştir.
-
-- `/iletisim`: 76 kelime
 
 ## Bilgi (1)
 

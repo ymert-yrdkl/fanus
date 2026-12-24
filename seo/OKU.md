@@ -3,12 +3,12 @@
 SEO işleri `C:\Users\yusuf\Projeler\seo-sistemi` sistemiyle yürür (sektör: hizmet/ajans, denetim türü `kurumsal`).
 Plan ve gerekçeler [docs/seo.md](../docs/seo.md); bu klasör sistemin istediği kayıtları tutar.
 
-| Dosya                                    | Ne                                                                         |
-| ---------------------------------------- | -------------------------------------------------------------------------- |
-| [tanisma-formu.md](tanisma-formu.md)     | İşin ve hesapların durumu; boş satırlar Yusuf'a sorulacak                  |
-| [kontrol-listesi.md](kontrol-listesi.md) | Sistemin kontrol listesi, fanussoft için işaretli                          |
-| [olcum-tablosu.md](olcum-tablosu.md)     | Haftalık ölçüm ve değişiklik günlüğü                                       |
-| `raporlar/`                              | Denetim raporları (md + json); aylık denetim bir öncekiyle karşılaştırılır |
+| Dosya                                    | Ne                                                                                                      |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| [tanisma-formu.md](tanisma-formu.md)     | İşin ve hesapların durumu; boş satırlar Yusuf'a sorulacak                                               |
+| [kontrol-listesi.md](kontrol-listesi.md) | Sistemin kontrol listesi, fanussoft için işaretli                                                       |
+| [olcum-tablosu.md](olcum-tablosu.md)     | Haftalık ölçüm ve değişiklik günlüğü                                                                    |
+| `raporlar/`                              | Denetim raporları (md + json); `-once` paketten önceki hâl; aylık denetim bir öncekiyle karşılaştırılır |
 
 Aylık denetim (fanus klasöründen):
 

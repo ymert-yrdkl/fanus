@@ -1,7 +1,7 @@
 {
  "ozet": {
   "site": "https://fanussoft.com",
-  "tarih": "2026-12-24 13:26",
+  "tarih": "2026-12-24 13:47",
   "tur": "kurumsal",
   "kimlik": "Googlebot (telefon)",
   "okunan": 23,
@@ -11,8 +11,8 @@
   "noindex": 0,
   "haritada": 17,
   "parametreliAdres": 6,
-  "yanitOrtancaMs": 63,
-  "yanit90Ms": 228,
+  "yanitOrtancaMs": 85,
+  "yanit90Ms": 270,
   "kelimeOrtanca": 726,
   "sema": {
    "ProfessionalService": 17,
@@ -67,34 +67,6 @@
     {
      "url": "http://fanussoft.com/",
      "ayrinti": "302 → 200"
-    }
-   ]
-  },
-  {
-   "kod": "sema-eksik",
-   "onem": "onemli",
-   "ad": "Yapısal veride zorunlu alan eksik",
-   "neden": "Zengin sonuç çıkmaz.",
-   "cozum": "Eksik alanı sayfada görünen gerçek bilgiyle doldur.",
-   "adet": 1,
-   "yerler": [
-    {
-     "url": "/isler",
-     "ayrinti": "MobileApplication: offers"
-    }
-   ]
-  },
-  {
-   "kod": "ince",
-   "onem": "kucuk",
-   "ad": "Çok az metinli sayfa",
-   "neden": "Kelime sayısı ölçüt değildir; ama sayfa soruyu cevaplamıyor olabilir.",
-   "cozum": "Arayanın sorusunu cevapla ya da sayfayı birleştir.",
-   "adet": 1,
-   "yerler": [
-    {
-     "url": "/iletisim",
-     "ayrinti": "76 kelime"
     }
    ]
   },
@@ -166,7 +138,7 @@
    "tik": 0,
    "gelen": 22,
    "govdeGelen": 22,
-   "ms": 143,
+   "ms": 125,
    "gorsel": 11,
    "sema": [
     "ProfessionalService",
@@ -194,7 +166,7 @@
    "tik": 1,
    "gelen": 22,
    "govdeGelen": 22,
-   "ms": 240,
+   "ms": 277,
    "gorsel": 0,
    "sema": [
     "ProfessionalService",
@@ -222,7 +194,7 @@
    "tik": 1,
    "gelen": 22,
    "govdeGelen": 22,
-   "ms": 268,
+   "ms": 270,
    "gorsel": 4,
    "sema": [
     "ProfessionalService",
@@ -254,7 +226,7 @@
    "tik": 1,
    "gelen": 22,
    "govdeGelen": 22,
-   "ms": 228,
+   "ms": 260,
    "gorsel": 2,
    "sema": [
     "ProfessionalService",
@@ -286,7 +258,7 @@
    "tik": 1,
    "gelen": 22,
    "govdeGelen": 22,
-   "ms": 67,
+   "ms": 109,
    "gorsel": 4,
    "sema": [
     "ProfessionalService",
@@ -318,7 +290,7 @@
    "tik": 1,
    "gelen": 22,
    "govdeGelen": 22,
-   "ms": 73,
+   "ms": 81,
    "gorsel": 0,
    "sema": [
     "ProfessionalService",
@@ -349,7 +321,7 @@
    "tik": 1,
    "gelen": 22,
    "govdeGelen": 22,
-   "ms": 63,
+   "ms": 89,
    "gorsel": 3,
    "sema": [
     "ProfessionalService",
@@ -380,7 +352,7 @@
    "tik": 1,
    "gelen": 22,
    "govdeGelen": 22,
-   "ms": 67,
+   "ms": 104,
    "gorsel": 0,
    "sema": [
     "ProfessionalService",
@@ -409,7 +381,7 @@
    "tik": 1,
    "gelen": 22,
    "govdeGelen": 22,
-   "ms": 59,
+   "ms": 67,
    "gorsel": 11,
    "sema": [
     "ProfessionalService",
@@ -434,12 +406,12 @@
    "baslik": "İletişim ve Teklif Al | fanussoft",
    "aciklama": "Web sitesi, e-ticaret, QR menü, mobil uygulama ya da özel yazılım için teklif alın: ne istediğinizi seçin, mesajınız hazırlansın, e-postayla gönderin.",
    "h1": "Teklif ve iletişimSıradaki fanus sizin olsun.",
-   "kelime": 76,
-   "ozgun": 83,
+   "kelime": 160,
+   "ozgun": 168,
    "tik": 1,
    "gelen": 22,
    "govdeGelen": 22,
-   "ms": 63,
+   "ms": 65,
    "gorsel": 0,
    "sema": [
     "ProfessionalService",
@@ -465,7 +437,7 @@
    "tik": 1,
    "gelen": 22,
    "govdeGelen": 22,
-   "ms": 61,
+   "ms": 80,
    "gorsel": 0,
    "sema": [
     "ProfessionalService",
@@ -494,7 +466,7 @@
    "tik": 2,
    "gelen": 7,
    "govdeGelen": 7,
-   "ms": 65,
+   "ms": 89,
    "gorsel": 0,
    "sema": [
     "ProfessionalService",
@@ -521,12 +493,12 @@
    "baslik": "QR Menü Nedir, Nasıl Çalışır? | fanussoft",
    "aciklama": "Müşteri masadaki kodu okutur, menü telefonda açılır. Fiyat güncelleme, çok dil, kodun masaya yerleşimi ve Fiyat Etiketi Yönetmeliği'nin kuralları.",
    "h1": "QR menü nedir, nasıl çalışır?",
-   "kelime": 902,
-   "ozgun": 870,
+   "kelime": 921,
+   "ozgun": 889,
    "tik": 2,
    "gelen": 7,
    "govdeGelen": 7,
-   "ms": 61,
+   "ms": 86,
    "gorsel": 0,
    "sema": [
     "ProfessionalService",
@@ -553,12 +525,12 @@
    "baslik": "Web Sitesi Fiyatları Neye Göre Değişir? | fanussoft",
    "aciklama": "Sayfa sayısı, yönetim paneli, e-ticaret, tasarım, içerik, çok dil ve yıllık giderler fiyatı nasıl belirler; teklifleri karşılaştırırken sorulacaklar.",
    "h1": "Web sitesi fiyatları neye göre değişir?",
-   "kelime": 919,
-   "ozgun": 891,
+   "kelime": 927,
+   "ozgun": 899,
    "tik": 2,
-   "gelen": 7,
-   "govdeGelen": 7,
-   "ms": 67,
+   "gelen": 14,
+   "govdeGelen": 14,
+   "ms": 80,
    "gorsel": 0,
    "sema": [
     "ProfessionalService",
@@ -585,12 +557,12 @@
    "baslik": "Tek Sayfa Site mi, Kurumsal Site mi? | fanussoft",
    "aciklama": "Hangi işletmeye tek sayfa, hangisine çok sayfalı site uyar; Google açısından fark ne, sonradan büyütmek mümkün mü? Karar ölçütleri ve sorular.",
    "h1": "Tek sayfa site mi, çok sayfalı kurumsal site mi?",
-   "kelime": 897,
-   "ozgun": 856,
+   "kelime": 904,
+   "ozgun": 863,
    "tik": 2,
    "gelen": 7,
    "govdeGelen": 7,
-   "ms": 60,
+   "ms": 75,
    "gorsel": 0,
    "sema": [
     "ProfessionalService",
@@ -617,12 +589,12 @@
    "baslik": "Mobil Uygulama Yaptırmak: Süreç ve Maliyet | fanussoft",
    "aciklama": "Uygulama mı site mi, iPhone ve Android için tek kod, mağaza hesapları ve ücretleri, Google Play'in test şartı, abonelik ve fiyatı belirleyen kalemler.",
    "h1": "Mobil uygulama yaptırmadan önce bilinmesi gerekenler",
-   "kelime": 868,
-   "ozgun": 836,
+   "kelime": 905,
+   "ozgun": 874,
    "tik": 2,
    "gelen": 7,
    "govdeGelen": 7,
-   "ms": 70,
+   "ms": 85,
    "gorsel": 0,
    "sema": [
     "ProfessionalService",
@@ -654,7 +626,7 @@
    "tik": 2,
    "gelen": 7,
    "govdeGelen": 7,
-   "ms": 58,
+   "ms": 97,
    "gorsel": 0,
    "sema": [
     "ProfessionalService",
@@ -681,11 +653,11 @@
    "baslik": "İletişim ve Teklif Al | fanussoft",
    "aciklama": "Web sitesi, e-ticaret, QR menü, mobil uygulama ya da özel yazılım için teklif alın: ne istediğinizi seçin, mesajınız hazırlansın, e-postayla gönderin.",
    "h1": "Teklif ve iletişimSıradaki fanus sizin olsun.",
-   "kelime": 76,
+   "kelime": 160,
    "tik": 2,
    "gelen": 2,
    "govdeGelen": 2,
-   "ms": 57,
+   "ms": 66,
    "gorsel": 0,
    "sema": [
     "ProfessionalService",
@@ -706,11 +678,11 @@
    "baslik": "İletişim ve Teklif Al | fanussoft",
    "aciklama": "Web sitesi, e-ticaret, QR menü, mobil uygulama ya da özel yazılım için teklif alın: ne istediğinizi seçin, mesajınız hazırlansın, e-postayla gönderin.",
    "h1": "Teklif ve iletişimSıradaki fanus sizin olsun.",
-   "kelime": 76,
+   "kelime": 160,
    "tik": 2,
    "gelen": 2,
    "govdeGelen": 2,
-   "ms": 61,
+   "ms": 59,
    "gorsel": 0,
    "sema": [
     "ProfessionalService",
@@ -731,11 +703,11 @@
    "baslik": "İletişim ve Teklif Al | fanussoft",
    "aciklama": "Web sitesi, e-ticaret, QR menü, mobil uygulama ya da özel yazılım için teklif alın: ne istediğinizi seçin, mesajınız hazırlansın, e-postayla gönderin.",
    "h1": "Teklif ve iletişimSıradaki fanus sizin olsun.",
-   "kelime": 76,
+   "kelime": 160,
    "tik": 2,
    "gelen": 2,
    "govdeGelen": 2,
-   "ms": 64,
+   "ms": 65,
    "gorsel": 0,
    "sema": [
     "ProfessionalService",
@@ -756,11 +728,11 @@
    "baslik": "İletişim ve Teklif Al | fanussoft",
    "aciklama": "Web sitesi, e-ticaret, QR menü, mobil uygulama ya da özel yazılım için teklif alın: ne istediğinizi seçin, mesajınız hazırlansın, e-postayla gönderin.",
    "h1": "Teklif ve iletişimSıradaki fanus sizin olsun.",
-   "kelime": 76,
+   "kelime": 160,
    "tik": 2,
    "gelen": 2,
    "govdeGelen": 2,
-   "ms": 57,
+   "ms": 771,
    "gorsel": 0,
    "sema": [
     "ProfessionalService",
@@ -781,11 +753,11 @@
    "baslik": "İletişim ve Teklif Al | fanussoft",
    "aciklama": "Web sitesi, e-ticaret, QR menü, mobil uygulama ya da özel yazılım için teklif alın: ne istediğinizi seçin, mesajınız hazırlansın, e-postayla gönderin.",
    "h1": "Teklif ve iletişimSıradaki fanus sizin olsun.",
-   "kelime": 76,
+   "kelime": 160,
    "tik": 2,
    "gelen": 2,
    "govdeGelen": 2,
-   "ms": 57,
+   "ms": 62,
    "gorsel": 0,
    "sema": [
     "ProfessionalService",
@@ -806,11 +778,11 @@
    "baslik": "İletişim ve Teklif Al | fanussoft",
    "aciklama": "Web sitesi, e-ticaret, QR menü, mobil uygulama ya da özel yazılım için teklif alın: ne istediğinizi seçin, mesajınız hazırlansın, e-postayla gönderin.",
    "h1": "Teklif ve iletişimSıradaki fanus sizin olsun.",
-   "kelime": 76,
+   "kelime": 160,
    "tik": 2,
    "gelen": 2,
    "govdeGelen": 2,
-   "ms": 61,
+   "ms": 65,
    "gorsel": 0,
    "sema": [
     "ProfessionalService",
