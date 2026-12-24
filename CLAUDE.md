@@ -182,6 +182,7 @@ yeniden kurulur (`SayfaEtkileri`). Fiyat ve paketler `src/site/icerik.ts` › PA
   Aynı gün düz alev yerine gerçek ateş (Yusuf: "alevi beğenmedim, ateş yap"): `src/bilesenler/ates.ts`, 140 x 180
   noktalık 2B tuval, yukarı akan gürültü; yalnız yanarken çalışır (karede ~1,2 ms), telefonda dokunana kadar tuval
   kurulmaz. Dönüşümlü yerel Lighthouse, ateşli/önceki sürüm: masaüstü 92-92/91-92, telefon 63/62.
+  YAYINDA (24 Aralık, 14bdd90); canlı PageSpeed (tek koşu) telefon ve masaüstü yine 100/100/100/100.
 - Türkiye geneli SEO (17 Aralık 2026, Yusuf: "Düzce geçmesine gerek yok, tüm Türkiye'ye hitap ediyoruz"; kontrol
   listesi AgriciDaniel/claude-seo'dan, plan ve gerekçe `docs/seo.md`): "Düzce" sitenin hiçbir yerinde yok (başlık,
   açıklama, altbilgi, giriş satırı, SSS, referans şehirleri, llms.txt, yapılandırılmış veri: adres yalnız ülke,
