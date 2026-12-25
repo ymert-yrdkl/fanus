@@ -12,7 +12,7 @@ export default function YenilemeBolumu() {
       <div className="kap bas">
         <h2 id="yenileme-baslik">
           <span className="sb-ust">Yıllık yenileme</span>{" "}
-          <span className="rakam block text-[clamp(4rem,11vw,12.5rem)]">
+          <span className="rakam block text-[clamp(min(4rem,16.5vw),11vw,12.5rem)]">
             {fiyatYaz(YILLIK_YENILEME)}
             <small className="kdv text-[max(0.16em,1rem)]!">{KDV_EKI}</small>
           </span>

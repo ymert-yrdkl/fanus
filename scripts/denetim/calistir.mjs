@@ -4,7 +4,11 @@
 //   npm run denetim                          → http://localhost:3400 (önce: npm run build && npx next start -p 3400)
 //   npm run denetim -- https://fanussoft.com → canlı site (yönlendirmeler de denenir)
 //   npm run denetim -- <adres> --hizli       → yalnız telefon (390) ve masaüstü (1440)
+//   npm run denetim -- <adres> --sayfa=/isler → adında bu geçen sayfalar, senaryosuz
+//   npm run denetim -- <adres> --senaryo      → yalnız etkileşim senaryoları
 //
+// Her sayfa iki kez yüklenir (telefon ve masaüstü), öbür genişliklere yeniden yüklemeden geçilir; üç Chrome aynı anda
+// çalışır.
 // Rapor: .denetim/rapor.md. Hata varsa çıkış kodu 1.
 
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -19,8 +23,17 @@ const argumanlar = process.argv.slice(2);
 const kok = (argumanlar.find((a) => !a.startsWith("--")) ?? "http://localhost:3400").replace(/\/$/, "");
 const hizli = argumanlar.includes("--hizli");
 const canli = new URL(kok).host === new URL(ASIL_ADRES).host;
-const GENISLIKLER = hizli ? [390, 1440] : [320, 390, 768, 1024, 1440];
-const AYNI_ANDA = 2;
+const yalnizSenaryo = argumanlar.includes("--senaryo");
+const sayfaSuzgeci = argumanlar.find((a) => a.startsWith("--sayfa="))?.slice("--sayfa=".length);
+// Her takımda ilk genişlik sayfanın yüklendiği ve baştan sona gezildiği genişliktir
+const EKRANLAR = hizli
+  ? [[390], [1440]]
+  : [
+      [390, 320],
+      [1440, 1920, 1152, 1024, 820, 768],
+    ];
+const GENISLIKLER = EKRANLAR.flat().sort((a, b) => a - b);
+const AYNI_ANDA = 3;
 
 const bulgular = []; // { onem, tur, mesaj, sayfa, genislik }
 const gecenSenaryolar = [];
@@ -71,7 +84,11 @@ if (!/^Sitemap:\s*\S+/im.test(robots))
 if (/Disallow:\s*\/\s*$/im.test(robots))
   bulgular.push({ onem: "hata", tur: "SEO", mesaj: "robots.txt bütün siteyi kapatıyor", sayfa: "/robots.txt" });
 
-const sayfalar = new Set(haritadakiler.length ? haritadakiler : ["/"]);
+const sayfalar = new Set(
+  yalnizSenaryo
+    ? []
+    : (haritadakiler.length ? haritadakiler : ["/"]).filter((y) => !sayfaSuzgeci || y.includes(sayfaSuzgeci)),
+);
 const bulunanBaglantilar = new Set();
 
 // ---- 2. Sayfa denetimi: her işçiye bir Chrome ----
@@ -79,20 +96,16 @@ const tarayicilar = await Promise.all(Array.from({ length: AYNI_ANDA }, () => ta
 try {
   const sayfaIsleri = (yollar) =>
     yollar.flatMap((yol) =>
-      GENISLIKLER.map((genislik) => async (isci) => {
-        const derin = genislik === 390 || genislik === 1440;
+      EKRANLAR.map((genislikler) => async (isci) => {
         const sekme = await tarayicilar[isci].sekmeAc();
         try {
           const sonuc = await sayfayiDenetle(sekme, kok + yol, {
-            genislik,
-            yukseklik: genislik < 768 ? 844 : 900,
-            kaydir: derin,
-            axe: derin,
-            seo: genislik === 1440,
+            genislikler,
+            seo: genislikler[0] === 1440,
             koken: kok,
             asilAdres: ASIL_ADRES,
           });
-          sonuc.bulgular.forEach((b) => bulgular.push({ ...b, sayfa: yol, genislik }));
+          sonuc.bulgular.forEach((b) => bulgular.push({ ...b, sayfa: yol }));
           sonuc.baglantilar.forEach((b) => bulunanBaglantilar.add(b));
         } catch (hata) {
           bulgular.push({
@@ -100,7 +113,7 @@ try {
             tur: "Denetim",
             mesaj: `Sayfa denetlenemedi: ${hata.message}`,
             sayfa: yol,
-            genislik,
+            genislik: genislikler[0],
           });
         } finally {
           await sekme.kapat();
@@ -115,7 +128,7 @@ try {
   const yeniler = [...bulunanBaglantilar]
     .filter((b) => new URL(b).origin === new URL(kok).origin)
     .map(yolu)
-    .filter((y) => !sayfalar.has(y) && !/\.(png|jpe?g|webp|svg|xml|txt|ico)$/.test(y));
+    .filter((y) => !sayfaSuzgeci && !sayfalar.has(y) && !/\.(png|jpe?g|webp|avif|svg|xml|txt|ico)$/.test(y));
   const benzersiz = [...new Set(yeniler)];
   benzersiz.forEach((y) => {
     sayfalar.add(y);
@@ -172,7 +185,11 @@ try {
   );
 
   // ---- 4. Senaryolar ----
-  const senaryolar = canli ? [...SENARYOLAR, yonlendirmeSenaryosu(ASIL_ADRES, DIGER_ADRESLER)] : SENARYOLAR;
+  const senaryolar = sayfaSuzgeci
+    ? []
+    : canli
+      ? [...SENARYOLAR, yonlendirmeSenaryosu(ASIL_ADRES, DIGER_ADRESLER)]
+      : SENARYOLAR;
   await havuz(
     senaryolar.map((senaryo) => async (isci) => {
       const sekme = await tarayicilar[isci].sekmeAc();

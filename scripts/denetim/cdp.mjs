@@ -54,10 +54,11 @@ async function sekmeAc(port) {
   const olayiBekle = (method, zamanAsimi = 30000) =>
     new Promise((coz) => {
       const birak = dinle(method, (params) => {
+        clearTimeout(sayac); // yoksa denetim bittikten sonra program bu süre kadar açık kalıyor
         birak();
         coz(params);
       });
-      setTimeout(() => {
+      const sayac = setTimeout(() => {
         birak();
         coz(null);
       }, zamanAsimi);
@@ -78,12 +79,12 @@ async function sekmeAc(port) {
     await yuklendi;
   };
 
-  /** Ekran boyutu; telefonda dokunmatik ve telefon tarayıcı kimliği de verilir. */
+  /** Ekran boyutu; telefonda dokunmatik, iki kat nokta ve telefon tarayıcı kimliği de verilir. */
   const boyut = async (genislik, yukseklik, telefon = genislik < 768) => {
     await gonder("Emulation.setDeviceMetricsOverride", {
       width: genislik,
       height: yukseklik,
-      deviceScaleFactor: 1,
+      deviceScaleFactor: telefon ? 2 : 1,
       mobile: telefon,
     });
     await gonder("Emulation.setTouchEmulationEnabled", { enabled: telefon, maxTouchPoints: telefon ? 5 : 1 });
@@ -112,17 +113,33 @@ async function sekmeAc(port) {
     await gonder("Input.dispatchMouseEvent", { type: "mouseReleased", x, y, button: "left", clickCount: 1 });
   };
 
-  /** Açılış perdesi kalkana (ya da hareket yoksa hemen) kadar bekler; en çok 10 sn. */
+  /** Sayfa yüklenip React sayfayı canlandırana kadar bekler (düğmeler ancak o zaman çalışır); en çok 10 sn. */
   const hazirBekle = async () => {
-    for (let i = 0; i < 50; i++) {
+    for (let i = 0; i < 100; i++) {
       const hazir = await degerlendir(`(() => {
-        const a = document.querySelector(".acilis");
-        return document.readyState === "complete" && (!a || getComputedStyle(a).display === "none");
+        const menu = document.querySelector("header nav a");
+        return document.readyState === "complete" && !!menu && Object.keys(menu).some((a) => a.startsWith("__react"));
       })()`).catch(() => false);
       if (hazir) break;
-      await bekle(200);
+      await bekle(100);
     }
-    await bekle(600);
+    await bekle(150);
+  };
+
+  /** `ifade` doğru olana kadar bekler; süresi dolarsa false döner (sabit süre beklemek yerine). */
+  const olanaKadar = async (ifade, enCok = 8000) => {
+    const son = Date.now() + enCok;
+    while (Date.now() < son) {
+      if (await degerlendir(ifade).catch(() => false)) return true;
+      await bekle(100);
+    }
+    return false;
+  };
+
+  const tus = async (key, kod, ek = {}) => {
+    const olay = { key, code: ek.code ?? key, windowsVirtualKeyCode: kod, modifiers: ek.shift ? 8 : 0 };
+    await gonder("Input.dispatchKeyEvent", { type: "keyDown", ...olay, ...(ek.text ? { text: ek.text } : {}) });
+    await gonder("Input.dispatchKeyEvent", { type: "keyUp", ...olay });
   };
 
   /** Odaktaki alana metin yazar (gerçek klavye girişi gibi). */
@@ -133,5 +150,5 @@ async function sekmeAc(port) {
     await fetch(`http://127.0.0.1:${port}/json/close/${hedef.id}`).catch(() => undefined);
   };
 
-  return { gonder, dinle, olayiBekle, degerlendir, git, boyut, fareyle, yaz, hazirBekle, kapat };
+  return { gonder, dinle, olayiBekle, degerlendir, git, boyut, fareyle, yaz, tus, hazirBekle, olanaKadar, kapat };
 }

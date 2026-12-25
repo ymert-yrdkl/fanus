@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import type { Referans } from "@/site/icerik";
+import { isYolu } from "@/site/isler";
 import EkranGorseli from "./EkranGorseli";
 
 const kaydir = (yuzde: number) => ({ "--kay": yuzde }) as CSSProperties;
@@ -27,7 +28,7 @@ export default function IsKutusu({
     <article className={`is-kutu is-${bicim} ${className}`}>
       <div className="is-isim">
         <Baslik className="baslik-3">
-          <Link href={`/isler#${is.kod}`} className="kutu-bag">
+          <Link href={isYolu(is.kod)} className="kutu-bag">
             {is.ad}
           </Link>
         </Baslik>
@@ -71,12 +72,18 @@ export default function IsKutusu({
   );
 }
 
-/** Mobil uygulamanın mağazadaki ekranları: geniş ekranda basamaklı üç telefon, dar ekranda yana kayar */
-export function UcEkran({ ekranlar }: { ekranlar: NonNullable<Referans["uygulama"]> }) {
+/** Üç telefon ekranı (mobil uygulama, QR menü): geniş ekranda basamaklı durur, dar ekranda yana kayar */
+export function UcEkran({
+  ekranlar,
+  bicim = "uygulama",
+}: {
+  ekranlar: { yol: string; aciklama: string }[];
+  bicim?: "uygulama" | "menu";
+}) {
   return (
-    <div className="uc-ekran kaydirma-gizli">
+    <div className="uc-ekran kaydirma-gizli" tabIndex={0} role="group" aria-label="Ekran görüntüleri">
       {ekranlar.map((e) => (
-        <EkranGorseli key={e.yol} bicim="uygulama" yol={e.yol} boyut="(min-width: 64rem) 24vw, 60vw" alt={e.aciklama} />
+        <EkranGorseli key={e.yol} bicim={bicim} yol={e.yol} boyut="(min-width: 64rem) 24vw, 60vw" alt={e.aciklama} />
       ))}
     </div>
   );

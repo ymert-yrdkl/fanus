@@ -121,7 +121,11 @@ export default async function HizmetSayfasi({ params }: PageProps<"/hizmetler/[h
       >
         <div className="kap bas pb-10 md:pb-16">
           <h2 id="fiyat-baslik" className="baslik-1 max-w-[9em]">
-            {paketler.length > 1 ? "İki paket, iki fiyat." : paketler[0]!.fiyat === null ? "Fiyat, işinize göre." : "Tek paket, tek fiyat."}
+            {paketler.length > 1
+              ? "İki paket, iki fiyat."
+              : paketler[0]!.fiyat === null
+                ? "Fiyat, işinize göre."
+                : "Tek paket, tek fiyat."}
           </h2>
           <div>
             <p className="on-yazi">Teklifte olmayan bir kalem sonradan faturaya eklenmez.</p>
@@ -152,7 +156,10 @@ export default async function HizmetSayfasi({ params }: PageProps<"/hizmetler/[h
       </section>
 
       <Cagri
-        birinci={{ ad: "Teklif al", adres: paketler.length === 1 ? `/iletisim?paket=${paketler[0]!.kod}` : "/iletisim" }}
+        birinci={{
+          ad: "Teklif al",
+          adres: paketler.length === 1 ? `/iletisim?paket=${paketler[0]!.kod}` : "/iletisim",
+        }}
         ikinci={{ ad: "İşlerimiz", adres: "/isler" }}
         hizmetler={HIZMETLER.filter((d) => d.kod !== h.kod)}
       />

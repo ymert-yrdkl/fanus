@@ -123,7 +123,15 @@ export default function FiyatlarSayfasi() {
         <div className="mt-10 md:mt-16">
           <Tablo
             etiket="Paketlerin karşılaştırması"
-            basliklar={["", paketAdi("tek-sayfa"), paketAdi("kurumsal"), paketAdi("e-ticaret"), paketAdi("qr-menu")]}
+            basliklar={[
+              <span key="konu" className="sr-only">
+                Konu
+              </span>,
+              paketAdi("tek-sayfa"),
+              paketAdi("kurumsal"),
+              paketAdi("e-ticaret"),
+              paketAdi("qr-menu"),
+            ]}
             satirlar={[
               [
                 "Kimin için",

@@ -172,9 +172,9 @@
     top: 1.375rem;
     right: 1.25rem;
   }
+  /* Adı iki satıra bölünen kutunun yanındaki kısa kalmasın: sahne boyu en az budur, gerekirse uzar */
   .is-sahne {
-    flex: none;
-    height: min(116vw, 34rem);
+    flex: 1 0 min(116vw, 34rem);
   }
   .is-masaustu {
     display: none;
@@ -255,7 +255,7 @@
   padding-top: 1.375rem;
 }
 .tahta-fiyat .rakam {
-  font-size: clamp(2.75rem, 4.1vw, 4.75rem);
+  font-size: clamp(min(2.75rem, 12vw), 4.1vw, 4.75rem);
   letter-spacing: -0.05em;
 }
 .tahta-not {

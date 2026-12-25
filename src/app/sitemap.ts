@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { HIZMETLER, REFERANSLAR } from "@/site/icerik";
+import { IS_SAYFALARI } from "@/site/isler";
 import { REHBER } from "@/site/rehber";
 import { SAYFALARIN_GUNCELLENMESI, tamAdres } from "@/site/seo";
 
@@ -37,6 +38,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     { yol: "/fiyatlar", tarih: t, gorseller: [] },
     { yol: "/isler", tarih: t, gorseller: referansGorselleri(butunIsler) },
+    ...IS_SAYFALARI.map((s) => ({
+      yol: `/isler/${s.adres}`,
+      tarih: s.guncelleme ?? s.tarih,
+      gorseller: [
+        ...referansGorselleri([s.kod]),
+        ...s.bolumler.flatMap((b) =>
+          b.ekran === "menu" || b.ekran === "tasarim-araci" ? [] : [tamAdres(`/isler/yakin/${b.ekran}-1440.webp`)],
+        ),
+      ],
+    })),
     // İletişim sayfasına "Teklif nasıl ilerler?" bölümü eklendi
     { yol: "/iletisim", tarih: "2026-12-24", gorseller: [] },
     { yol: "/rehber", tarih: rehberTarihi, gorseller: [] },

@@ -102,7 +102,7 @@ export default function IletisimSayfasi() {
                   <a
                     href={k.adres}
                     {...(k.adres.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
-                    className="baslik-2 text-[min(6.2vw,var(--text-bas-2))] whitespace-nowrap underline decoration-cizgi-guclu decoration-1 underline-offset-[0.18em] hover:decoration-current"
+                    className="baslik-2 ilt-adres underline decoration-cizgi-guclu decoration-1 underline-offset-[0.18em] hover:decoration-current"
                   >
                     {k.deger}
                   </a>

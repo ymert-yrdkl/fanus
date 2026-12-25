@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CaretDown } from "@phosphor-icons/react/dist/ssr";
+import { ArrowUpRight, CaretDown } from "@phosphor-icons/react/dist/ssr";
 import Cagri from "@/bilesenler/Cagri";
 import EnDusukFiyat from "@/bilesenler/EnDusukFiyat";
+import IlgiliIs from "@/bilesenler/IlgiliIs";
 import RehberKarti from "@/bilesenler/RehberKarti";
 import RehberMetni, { Satir } from "@/bilesenler/RehberMetni";
 import SayfaBasi from "@/bilesenler/SayfaBasi";
@@ -63,6 +64,9 @@ export default async function RehberYazisiSayfasi({ params }: PageProps<"/rehber
         mainEntityOfPage: { "@id": `${tamAdres(yol)}#sayfa` },
         image: tamAdres("/opengraph-image.png"),
         about: { "@type": "Service", name: hizmet.ad, url: tamAdres(`/hizmetler/${hizmet.adres}`) },
+        ...(y.kaynaklar
+          ? { citation: y.kaynaklar.liste.map((k) => ({ "@type": "WebPage", name: k.ad, url: k.adres })) }
+          : {}),
       },
       {
         "@type": "FAQPage",
@@ -119,11 +123,9 @@ export default async function RehberYazisiSayfasi({ params }: PageProps<"/rehber
             </summary>
             {icindekiler}
           </details>
-          {y.kisaCevap && (
-            <p className="kisa-cevap">
-              <b>Kısa cevap:</b> <Satir metin={y.kisaCevap} />
-            </p>
-          )}
+          <p className="kisa-cevap">
+            <b>Kısa cevap:</b> <Satir metin={y.kisaCevap} />
+          </p>
           <RehberMetni bolumler={y.bolumler} />
           <section id="sorular" aria-labelledby="sorular-baslik">
             <h2 id="sorular-baslik" className="baslik">
@@ -131,6 +133,27 @@ export default async function RehberYazisiSayfasi({ params }: PageProps<"/rehber
             </h2>
             <Sss sorular={y.sss} />
           </section>
+          {y.kaynaklar && (
+            <section id="kaynaklar" aria-labelledby="kaynaklar-baslik" className="kaynaklar">
+              <h2 id="kaynaklar-baslik" className="baslik-4">
+                Kaynaklar
+              </h2>
+              <p>
+                Son kontrol: {tarihBicimi.format(new Date(y.kaynaklar.kontrol))}. Yazı bilgi vermek içindir, hukuki
+                danışmanlık değildir.
+              </p>
+              <ul>
+                {y.kaynaklar.liste.map((k) => (
+                  <li key={k.adres}>
+                    <a href={k.adres} target="_blank" rel="noopener">
+                      {k.ad}
+                      <ArrowUpRight size={14} weight="bold" aria-hidden="true" className="ml-1 inline" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </article>
         <aside aria-label="İlgili hizmet" className="yazi-yan">
           <div data-zemin="mavi" className="p-6 pb-7">
@@ -150,7 +173,9 @@ export default async function RehberYazisiSayfasi({ params }: PageProps<"/rehber
         </aside>
       </div>
 
-      <section aria-labelledby="diger-yazilar">
+      {y.ilgiliIs && <IlgiliIs kod={y.ilgiliIs} />}
+
+      <section aria-labelledby="diger-yazilar" className={y.ilgiliIs ? "pt-[clamp(4.5rem,8.5vw,9.5rem)]" : ""}>
         <h2 id="diger-yazilar" className="kap baslik-2 pb-8 md:pb-12">
           Sıradaki yazılar
         </h2>

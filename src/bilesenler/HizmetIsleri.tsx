@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { REFERANSLAR, type Hizmet, type HizmetKodu } from "@/site/icerik";
 import { SAHNELER } from "@/site/sahneler";
@@ -9,7 +10,10 @@ import IsKutusu from "./IsKutusu";
 const isBul = (kod: string) => REFERANSLAR.find((r) => r.kod === kod)!;
 
 /** Hizmet sayfasında o hizmetin yayındaki işleri. QR menüde işin kendisi sayfada çalışır. */
-const ISLER: Record<HizmetKodu, { baslik: string; metin: string; icerik: ReactNode }> = {
+const ISLER: Record<
+  HizmetKodu,
+  { baslik: string; metin: string; icerik: ReactNode; bag?: { ad: string; adres: string } }
+> = {
   eticaret: {
     baslik: "Bu işi yapan mağazalar.",
     metin: "İkisi de yayında; ekranlar sitelerin kendisinden.",
@@ -34,6 +38,7 @@ const ISLER: Record<HizmetKodu, { baslik: string; metin: string; icerik: ReactNo
     baslik: "Gerçek menü, şu an burada.",
     metin: "Emre Pide Salonu’nun masalarında okutulan menü. Telefonunuzla okutun ya da sayfada açın.",
     icerik: <CanliMenu />,
+    bag: { ad: "Emre Pide’nin sitesi ve menüsü", adres: "/isler/emre-pide" },
   },
   otomasyon: {
     baslik: "Bir mağazaya eklenen tasarım aracı.",
@@ -43,6 +48,7 @@ const ISLER: Record<HizmetKodu, { baslik: string; metin: string; icerik: ReactNo
         <TasarimAraci />
       </div>
     ),
+    bag: { ad: "Aracın çalıştığı mağazanın tamamı", adres: "/isler/dijital-baski-merkezim" },
   },
   mobil: {
     baslik: "App Store’da yayında.",
@@ -91,14 +97,21 @@ function TasarimAraci() {
 }
 
 export default function HizmetIsleri({ hizmet }: { hizmet: Hizmet }) {
-  const { baslik, metin, icerik } = ISLER[hizmet.kod];
+  const { baslik, metin, icerik, bag } = ISLER[hizmet.kod];
   return (
     <section data-zemin="koyu" aria-labelledby="ornek-baslik" className="pt-[clamp(4.5rem,8.5vw,9.5rem)]">
       <div className="kap bas pb-10 md:pb-16">
         <h2 id="ornek-baslik" className="baslik-1 max-w-[10em]">
           {baslik}
         </h2>
-        <p className="on-yazi">{metin}</p>
+        <div>
+          <p className="on-yazi">{metin}</p>
+          {bag && (
+            <Link href={bag.adres} className="bag mt-3 inline-flex min-h-11 items-center">
+              {bag.ad}
+            </Link>
+          )}
+        </div>
       </div>
       {icerik}
     </section>

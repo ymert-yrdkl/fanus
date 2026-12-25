@@ -321,6 +321,15 @@ strong {
 .ust[data-zemin] {
   background: transparent;
 }
+@media (max-width: 22.4rem) {
+  /* En dar telefonlar (320 piksel): işaret, düğme ve menü yan yana sığsın */
+  .ust .baslik {
+    font-size: 1.3125rem;
+  }
+  .ust .dugme-kucuk {
+    padding-inline: 0.875rem;
+  }
+}
 .ust[data-dolu],
 .ust:has(.ust-acilir:hover),
 .ust:has(.ust-panel:focus-within) {

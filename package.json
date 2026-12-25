@@ -12,6 +12,7 @@
     "ekran": "node scripts/ekran.mjs",
     "referanslar": "node scripts/referans-gorselleri.mjs",
     "gorseller": "node scripts/gorsel-uret.mjs",
+    "yakinlar": "node scripts/yakin-cekim.mjs",
     "sahneler": "node scripts/cam/ciz.mjs",
     "simgeler": "node scripts/simge-uret.mjs",
     "denetim": "node scripts/denetim/calistir.mjs",

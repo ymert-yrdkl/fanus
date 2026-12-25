@@ -4,6 +4,7 @@
 import { SITE } from "@/site/ayarlar";
 import { fiyatYaz, HIZMETLER, PAKETLER, REFERANSLAR, YENILEMEYE_DAHIL, YILLIK_YENILEME } from "@/site/icerik";
 import { MARKA, tamAdres } from "@/site/seo";
+import { IS_SAYFALARI } from "@/site/isler";
 import { REHBER } from "@/site/rehber";
 
 export const dynamic = "force-static";
@@ -32,6 +33,10 @@ export function GET() {
     "## Yayındaki işler",
     "",
     ...REFERANSLAR.map((r) => `- [${r.ad}](${r.adres}) (${r.tur}${r.sehir ? `, ${r.sehir}` : ""}): ${r.ozet}`),
+    "",
+    "## İşlerin ayrıntılı sayfaları",
+    "",
+    ...IS_SAYFALARI.map((s) => `- [${s.seoBasligi}](${tamAdres(`/isler/${s.adres}`)}): ${s.aciklama}`),
     "",
     "## Rehber",
     "",

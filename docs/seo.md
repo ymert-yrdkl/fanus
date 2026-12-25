@@ -20,22 +20,26 @@ okundu).
 
 Her sayfa tek bir arama niyetine bakar; iki sayfa aynı ana kelimeye yarışmaz. Kelimeler Google'ın Türkiye otomatik
 tamamlamasından (17 Aralık 2026). Başlık ve açıklama `src/site/seo.ts` › `sayfaMetasi` ile yazılır; hizmet
-sayfalarınınki `src/site/icerik.ts` › `seoBasligi`, `seoAciklamasi`, rehberinki `src/site/rehber.ts`.
+sayfalarınınki `src/site/icerik.ts` › `seoBasligi`, `seoAciklamasi`, rehberinki `src/site/rehber/<yazı>.ts`, iş
+sayfalarınınki `src/site/isler/<iş>.ts`.
 
-| Sayfa                       | Ana arama                                          | Başlık                                            |
-| --------------------------- | -------------------------------------------------- | ------------------------------------------------- |
-| `/`                         | web sitesi yaptırma                                | Web Sitesi Yaptırma, E-ticaret ve Özel Yazılım    |
-| `/hizmetler`                | web tasarım ve yazılım hizmetleri                  | Web Tasarım ve Yazılım Hizmetleri                 |
-| `/hizmetler/e-ticaret`      | e-ticaret sitesi yaptırma, fiyatları               | E-ticaret Sitesi Yaptırma ve Fiyatı               |
-| `/hizmetler/kurumsal-site`  | kurumsal web sitesi yaptırma, fiyatları, paketleri | Kurumsal Web Sitesi Yaptırma ve Fiyatları         |
-| `/hizmetler/qr-menu`        | qr menü, qr menü fiyatları                         | QR Menü Sistemi ve Fiyatları: Restoran ve Kafe    |
-| `/hizmetler/ozel-yazilim`   | yazılım yaptırmak, özel yazılım, otomasyon         | Özel Yazılım Yaptırma ve İş Otomasyonu            |
-| `/hizmetler/mobil-uygulama` | mobil uygulama yaptırma                            | Mobil Uygulama Yaptırma: iOS ve Android           |
-| `/fiyatlar`                 | web sitesi fiyatları (yıl)                         | Web Sitesi Fiyatları (yıl): Kurumsal ve E-ticaret |
-| `/isler`                    | web sitesi örnekleri, referanslar                  | Web Sitesi Örnekleri ve Referanslar               |
-| `/rehber`                   | web sitesi, e-ticaret ve yazılım rehberi           | Web Sitesi, E-ticaret ve Yazılım Rehberi          |
-| `/rehber/<yazı>`            | bilgi arayan sorular ("ne kadar", "neler gerekir") | yazının kendi başlığı                             |
-| `/iletisim`                 | teklif                                             | İletişim ve Teklif Al                             |
+| Sayfa                           | Ana arama                                          | Başlık                                            |
+| ------------------------------- | -------------------------------------------------- | ------------------------------------------------- |
+| `/`                             | web sitesi yaptırma                                | Web Sitesi Yaptırma, E-ticaret ve Özel Yazılım    |
+| `/hizmetler`                    | web tasarım ve yazılım hizmetleri                  | Web Tasarım ve Yazılım Hizmetleri                 |
+| `/hizmetler/e-ticaret`          | e-ticaret sitesi yaptırma, fiyatları               | E-ticaret Sitesi Yaptırma ve Fiyatı               |
+| `/hizmetler/kurumsal-site`      | kurumsal web sitesi yaptırma, fiyatları, paketleri | Kurumsal Web Sitesi Yaptırma ve Fiyatları         |
+| `/hizmetler/qr-menu`            | qr menü, qr menü fiyatları                         | QR Menü Sistemi ve Fiyatları: Restoran ve Kafe    |
+| `/hizmetler/ozel-yazilim`       | yazılım yaptırmak, özel yazılım, otomasyon         | Özel Yazılım Yaptırma ve İş Otomasyonu            |
+| `/hizmetler/mobil-uygulama`     | mobil uygulama yaptırma                            | Mobil Uygulama Yaptırma: iOS ve Android           |
+| `/fiyatlar`                     | web sitesi fiyatları (yıl)                         | Web Sitesi Fiyatları (yıl): Kurumsal ve E-ticaret |
+| `/isler`                        | web sitesi örnekleri, referanslar                  | Web Sitesi Örnekleri ve Referanslar               |
+| `/rehber`                       | web sitesi, e-ticaret ve yazılım rehberi           | Web Sitesi, E-ticaret ve Yazılım Rehberi          |
+| `/isler/ayyildiz-robotics`      | üretici firma sitesi, parça kataloğu örneği        | Üretici Firma Sitesi Örneği: Ayyıldız Robotics    |
+| `/isler/dijital-baski-merkezim` | e-ticaret sitesi örneği                            | E-ticaret Sitesi Örneği: Dijital Baskı Merkezim   |
+| `/isler/emre-pide`              | restoran web sitesi, QR menü örneği                | Restoran Web Sitesi ve QR Menü Örneği: Emre Pide  |
+| `/rehber/<yazı>`                | bilgi arayan sorular ("ne kadar", "neler gerekir") | yazının kendi başlığı                             |
+| `/iletisim`                     | teklif                                             | İletişim ve Teklif Al                             |
 
 Kurallar:
 
@@ -53,15 +57,20 @@ Kurallar:
 
 - **H1'de anahtar kelime**: her sayfada H1'in küçük ilk satırı aranan kelime, büyük satırı slogan. İç sayfalarda
   `SayfaBasi` › `ustBaslik` (hizmetlerde `icerik.ts` › `ustBaslik`); ana sayfada (17 Aralık 2026) "Web sitesi,
-  e-ticaret ve özel yazılım · Türkiye'nin her yerine" (`Giris.tsx`).
+  e-ticaret ve özel yazılım · Türkiye'nin her yerine" (`AnaSahne.tsx`).
 - **Hizmet sayfalarında kısa tanım** (17 Aralık 2026, `icerik.ts` › `nedir`): sayfa başının hemen altında "E-ticaret
   sitesi nedir, kimler yaptırmalı?" gibi bir soru ve ilk cümlesinde cevap veren iki paragraf. Google ve yapay zekâ
   aramaları sayfanın başındaki, kendi başına anlaşılan bu tür bölümleri alıntılar. Her hizmette 5 soru-cevap;
   bölüm başlıklarında hizmetin adı ("Kurumsal web sitesi fiyatları.").
-- **Rehber** (`/rehber`, `src/site/rehber.ts`): 6 yazı (e-ticaret, QR menü, web sitesi fiyatları, tek sayfa mı
-  kurumsal mı, mobil uygulama, özel yazılım). Her hizmetin en az bir yazısı var; yazılar hizmet sayfasına ve
-  birbirine metin içinden bağlanır. Article verisi rehbere bağlı (`isPartOf`), değişen yazının `guncelleme` tarihi
-  hem sayfada hem yapılandırılmış veride. Yasal ve mağaza bilgileri resmi kaynaklı (kaynaklar dosyanın başında).
+- **Rehber** (`/rehber`, `src/site/rehber/`, her yazı ayrı dosya): 11 yazı. 25 Aralık 2026'da beşi eklendi (QR menü
+  zorunlu mu, e-ticaret sitesi maliyeti, üretici firma sitesi, yaptırırken dikkat edilecekler, site yenileme), altı
+  eskisi güçlendirildi: her yazı başlıktaki soruya cevap veren "Kısa cevap" kutusuyla açılır, tablo ve gerçek
+  işlerden ekran görüntüsü taşır, sonunda bir hizmete ve bir işe bağlanır. Yasal bilgiler resmî kaynaklı; kaynak
+  listesi ve "son kontrol" günü sayfada görünür, yapılandırılmış veride `citation`. Article verisi rehbere bağlı
+  (`isPartOf`), değişen yazının `guncelleme` tarihi hem sayfada hem veride.
+- **İş sayfaları** (25 Aralık 2026, `/isler/<iş>`, `src/site/isler/`): üç yayındaki işin nasıl çalıştığı, sitenin kendi
+  ekranlarıyla. Yalnız sitede görünen şey yazılır; ziyaret, satış ya da süre gibi ölçülmemiş sonuç yazılmaz. "Bu
+  sitede olan / sizin sitenizde" tablosu standart paketi özel işten ayırır. Article verisi, `about` müşterinin sitesi.
 - **Adres**: "Özel yazılım ve otomasyon" sayfası `/hizmetler/ozel-yazilim` (eski `/hizmetler/web-otomasyonu` kalıcı
   yönlenir, `next.config.ts`).
 - **Başlık, açıklama, kanonik adres, paylaşım etiketleri** her sayfada ayrı (Next bu alanları birleştirmiyor).
@@ -85,8 +94,8 @@ Kurallar:
   eklenince eski yazılardan da ona bağlantı verilir.
 - **IndexNow**: `public/<anahtar>.txt` ve `npm run indexnow` (Bing, Yandex, Seznam, Naver).
 - **Doğrulama etiketleri**: `src/site/ayarlar.ts` › `dogrulama` (Google, Bing, Yandex). Boşken yazılmaz.
-- **Hız**: ana sayfada 3B sahne yok (17 Aralık 2026); yazı tipleri kendi sunucumuzdan ve küçültülmüş; GSAP
-  gerektiğinde yüklenir. Ayrıntı CLAUDE.md'de.
+- **Hız**: sitede animasyon kütüphanesi ve 3B yok (25 Aralık 2026), hareket CSS; yazı tipleri kendi sunucumuzdan ve
+  küçültülmüş; görseller önceden boylanmış AVIF ve WebP. Ayrıntı CLAUDE.md'de.
 
 ## Sıradaki site işleri (bilgi ya da onay gerektirir)
 
@@ -96,12 +105,12 @@ Kurallar:
 2. **Gizlilik ve KVKK sayfası**: güven sinyali ve denetim bulgusu. Sitede çerez ve analitik yok, form sunucuya veri
    göndermiyor; aydınlatma metninde veri sorumlusunun adı ya da unvanı ve adresi gerekir. 24 Aralık: Yusuf "şimdilik
    açma" dedi.
-3. **Proje sayfaları** (hizmet/ajans sektöründe en güçlü kanıt): her referans için ayrı sayfa: sorun, yapılan iş,
-   süre, ölçülmüş sonuç, müşterinin izinli sözü, canlı bağlantı. İlk üç: dijitalbaskimerkezim, ayyildizrobotics,
-   emrepide. Yalnız müşterinin onayladığı gerçek sonuçlar; uydurma sayı yok. Yusuf'un bilgisi gerekir.
-4. **Rehbere düzenli yazı**: ayda bir-iki. Adaylar (otomatik tamamlamadan): "e ticaret sitesi kurmak maliyeti",
-   "qr menü nasıl yapılır", "kurumsal web sitesi nasıl olmalı", "mobil uygulama yaptırma ücreti", "web sitesi kurmak
-   ne kadar sürer". Her yazı bir hizmet sayfasına ve iki kardeş yazıya bağlanır.
+3. **Proje sayfalarının eksikleri**: üç sayfa yazıldı (25 Aralık 2026). İşin ne kadar sürdüğü, ölçülmüş sonuç ve
+   müşterinin izinli sözü Yusuf'un bilgisini bekliyor; gelince ilgili `src/site/isler/<iş>.ts` dosyasına eklenir.
+   Yalnız müşterinin onayladığı gerçek bilgi yazılır. Yeni işler (Düzpor, İspir Cafe, Zensori Home…) izinle eklenir.
+4. **Rehbere düzenli yazı**: ayda bir. Adaylar (otomatik tamamlamadan): "mobil uygulama yaptırma ücreti", "web sitesi
+   kurmak ne kadar sürer". Yeni yazı ancak eskilerin cevaplamadığı bir soru varsa açılır; bir hizmet sayfasına ve iki
+   kardeş yazıya bağlanır.
 
 ## Yusuf'un yapacakları (hesap gerektirir; önem sırasıyla)
 

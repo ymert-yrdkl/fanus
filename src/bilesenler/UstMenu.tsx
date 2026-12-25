@@ -70,7 +70,13 @@ export default function UstMenu({ hizmetler, pencere }: { hizmetler: ReactNode; 
                   onPointerDown={(olay) => {
                     if ((olay.target as Element).closest("a")) setPanelKapali(true);
                   }}
-                  onPointerLeave={() => setPanelKapali(false)}
+                  onPointerLeave={(olay) => {
+                    // Sayfa geçişi sürerken tarayıcı yerinde duran fareyi de "çıktı" sayar: gerçekten çıktıysa açılsın
+                    const r = olay.currentTarget.getBoundingClientRect();
+                    const yanda = olay.clientX < r.left || olay.clientX > r.right;
+                    const altta = olay.clientY < r.top || olay.clientY > r.bottom;
+                    if (yanda || altta) setPanelKapali(false);
+                  }}
                 >
                   <Link href={b.adres} aria-current={etkin(b.adres) ? "page" : undefined} className="ust-bag">
                     {b.ad}

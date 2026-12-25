@@ -8,6 +8,7 @@ import { UcEkran } from "@/bilesenler/IsKutusu";
 import SayfaBasi from "@/bilesenler/SayfaBasi";
 import { dugmeSinifi } from "@/bilesenler/dugme";
 import { HIZMETLER, REFERANSLAR } from "@/site/icerik";
+import { IS_SAYFALARI } from "@/site/isler";
 import { jsonLd, sayfaMetasi, sayfaVerisi } from "@/site/seo";
 
 const adlar = REFERANSLAR.map((r) => r.ad);
@@ -78,6 +79,7 @@ export default function IslerSayfasi() {
 
       {REFERANSLAR.map((r, i) => {
         const hizmet = HIZMETLER.find((h) => h.kod === r.hizmet)!;
+        const sayfa = IS_SAYFALARI.find((s) => s.kod === r.kod);
         return (
           <article key={r.kod} id={r.kod} aria-labelledby={`is-${r.kod}`} data-zemin={ZEMINLER[i]} className="iss">
             <div className="iss-bilgi">
@@ -105,6 +107,12 @@ export default function IslerSayfasi() {
                   {r.uygulama ? "App Store’da aç" : "Siteyi aç"}
                   <ArrowUpRight size={18} weight="bold" aria-hidden="true" />
                 </a>
+                {sayfa && (
+                  <Link href={`/isler/${sayfa.adres}`} className={dugmeSinifi.cerceve}>
+                    <span className="sr-only">{r.ad}: </span>
+                    Nasıl çalışıyor?
+                  </Link>
+                )}
                 <Link href={`/hizmetler/${hizmet.adres}`} className="bag inline-flex min-h-11 items-center">
                   {hizmet.ad} hizmeti
                 </Link>

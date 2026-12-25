@@ -8,6 +8,7 @@ const BICIMLER = {
   uygulama: { boylar: [390, 616], en: 616, boy: 1334 },
   arac: { boylar: [720, 1440], en: 1440, boy: 1160 },
   aracTelefon: { boylar: [390, 780], en: 780, boy: 1688 },
+  menu: { boylar: [390, 780], en: 780, boy: 1640 },
 } as const;
 
 /** Bir referansın ekran görüntüsü: sitenin masaüstü ya da telefon hâli, mobil uygulamanın mağaza ekranı. */

@@ -76,12 +76,7 @@ export const PAKETLER: Paket[] = [
     ],
     disinda: {
       baslik: "Bu pakette yok",
-      maddeler: [
-        "Yönetim paneli: içeriği biz güncelleriz",
-        "Birden çok sayfa",
-        "Blog ve haber bölümü",
-        "İkinci dil",
-      ],
+      maddeler: ["Yönetim paneli: içeriği biz güncelleriz", "Birden çok sayfa", "Blog ve haber bölümü", "İkinci dil"],
     },
   },
   {
