@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
-import CagriBandi from "@/bilesenler/CagriBandi";
-import RehberMetni from "@/bilesenler/RehberMetni";
+import { CaretDown } from "@phosphor-icons/react/dist/ssr";
+import Cagri from "@/bilesenler/Cagri";
+import EnDusukFiyat from "@/bilesenler/EnDusukFiyat";
+import RehberKarti from "@/bilesenler/RehberKarti";
+import RehberMetni, { Satir } from "@/bilesenler/RehberMetni";
 import SayfaBasi from "@/bilesenler/SayfaBasi";
 import Sss from "@/bilesenler/Sss";
 import { dugmeSinifi } from "@/bilesenler/dugme";
-import { hizmetBul, hizmetFiyatEtiketi } from "@/site/icerik";
+import { hizmetBul } from "@/site/icerik";
 import { REHBER, rehberBul } from "@/site/rehber";
 import { ISLETME, jsonLd, sayfaMetasi, sayfaVerisi, tamAdres } from "@/site/seo";
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return REHBER.map((y) => ({ yazi: y.adres }));
@@ -32,9 +36,13 @@ export default async function RehberYazisiSayfasi({ params }: PageProps<"/rehber
   const { yazi } = await params;
   const y = rehberBul(yazi);
   if (!y) notFound();
-  const hizmet = hizmetBul(y.ilgiliHizmet);
+  const hizmet = hizmetBul(y.ilgiliHizmet)!;
   const yol = `/rehber/${y.adres}`;
-  const digerleri = REHBER.filter((d) => d.adres !== y.adres);
+  const tarih = y.guncelleme ?? y.tarih;
+  // Önce aynı hizmetin yazıları, sonra listedeki öbürleri
+  const digerleri = REHBER.filter((d) => d.adres !== y.adres)
+    .sort((a, b) => Number(b.ilgiliHizmet === y.ilgiliHizmet) - Number(a.ilgiliHizmet === y.ilgiliHizmet))
+    .slice(0, 3);
 
   const yapilandirilmisVeri = {
     "@context": "https://schema.org",
@@ -46,7 +54,7 @@ export default async function RehberYazisiSayfasi({ params }: PageProps<"/rehber
         headline: y.baslik,
         description: y.aciklama,
         datePublished: y.tarih,
-        dateModified: y.guncelleme ?? y.tarih,
+        dateModified: tarih,
         // Rehberin parçası (yazılar rehber sayfasından ve birbirinden bağlantı alır)
         isPartOf: { "@id": `${tamAdres("/rehber")}#sayfa` },
         inLanguage: "tr-TR",
@@ -54,9 +62,7 @@ export default async function RehberYazisiSayfasi({ params }: PageProps<"/rehber
         publisher: ISLETME,
         mainEntityOfPage: { "@id": `${tamAdres(yol)}#sayfa` },
         image: tamAdres("/opengraph-image.png"),
-        ...(hizmet
-          ? { about: { "@type": "Service", name: hizmet.ad, url: tamAdres(`/hizmetler/${hizmet.adres}`) } }
-          : {}),
+        about: { "@type": "Service", name: hizmet.ad, url: tamAdres(`/hizmetler/${hizmet.adres}`) },
       },
       {
         "@type": "FAQPage",
@@ -69,82 +75,94 @@ export default async function RehberYazisiSayfasi({ params }: PageProps<"/rehber
     ],
   };
 
+  const icindekiler = (
+    <ol>
+      {y.bolumler.map((b, i) => (
+        <li key={b.baslik}>
+          <a href={`#bolum-${i + 1}`}>{b.baslik}</a>
+        </li>
+      ))}
+      <li>
+        <a href="#sorular">Sorular</a>
+      </li>
+    </ol>
+  );
+
   return (
-    <main id="icerik" data-zemin="acik">
+    <main id="icerik" key={y.adres}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(yapilandirilmisVeri) }} />
       <SayfaBasi
         iz={[{ ad: "Rehber", adres: "/rehber" }, { ad: y.baslik }]}
         baslik={y.baslik}
         uzunBaslik
-        metin={y.ozet}
-      >
-        <p className="etiket">
-          <time dateTime={y.tarih}>{tarihBicimi.format(new Date(y.tarih))}</time>
-          {y.guncelleme && (
-            <>
-              {" "}
-              · güncellendi <time dateTime={y.guncelleme}>{tarihBicimi.format(new Date(y.guncelleme))}</time>
-            </>
-          )}{" "}
-          · {y.okumaDakika} dakikalık okuma
-        </p>
-      </SayfaBasi>
+        metin={
+          <>
+            {y.ozet}
+            <span className="mt-4 block text-[0.9375rem]">
+              {y.guncelleme ? "Güncelleme" : "Yayın"}:{" "}
+              <time dateTime={tarih}>{tarihBicimi.format(new Date(tarih))}</time>, {y.okumaDakika} dakikada okunur
+            </span>
+          </>
+        }
+      />
 
-      <article className="relative z-10 bg-gece px-4 pb-16 sm:px-6 md:pb-24 lg:px-10">
-        <div className="mx-auto grid max-w-[90rem] gap-12 border-t border-cizgi-guclu pt-10 md:grid-cols-12 md:gap-8 md:pt-14">
-          <div className="md:col-span-8 lg:col-span-7">
-            <RehberMetni bolumler={y.bolumler} />
-          </div>
-          {hizmet && (
-            <aside aria-label="İlgili hizmet" className="md:col-span-4 lg:col-span-4 lg:col-start-9">
-              <div className="rounded-[1.25rem] border border-cizgi-guclu bg-gece-2 p-6 md:sticky md:top-[calc(var(--ust-yukseklik)+1.5rem)]">
-                <p className="etiket">İlgili hizmet</p>
-                <p className="ara-baslik mt-4">{hizmet.ad}</p>
-                <p className="mt-3 leading-relaxed text-soluk">{hizmet.baslik}</p>
-                <p className="rakam mt-5 border-t border-cizgi-guclu pt-4">{hizmetFiyatEtiketi(hizmet.adres)}</p>
-                <div className="mt-5 flex flex-wrap gap-3">
-                  <Link href={`/hizmetler/${hizmet.adres}`} className={`${dugmeSinifi.alev} min-h-11 px-5`}>
-                    Ayrıntılar
-                  </Link>
-                  <Link href="/iletisim" className={`${dugmeSinifi.cerceve} min-h-11 px-5`}>
-                    Teklif al
-                  </Link>
-                </div>
-              </div>
-            </aside>
+      <div className="kap bolum yazi">
+        <nav aria-label="Bu yazıda" className="icindekiler yazi-yan max-xl:hidden">
+          <p className="pb-3 font-semibold">Bu yazıda</p>
+          {icindekiler}
+        </nav>
+        <article className="yazi-govde">
+          <details className="icindekiler icindekiler-kutu xl:hidden">
+            <summary>
+              Bu yazıda
+              <CaretDown size={18} weight="bold" aria-hidden="true" />
+            </summary>
+            {icindekiler}
+          </details>
+          {y.kisaCevap && (
+            <p className="kisa-cevap">
+              <b>Kısa cevap:</b> <Satir metin={y.kisaCevap} />
+            </p>
           )}
-        </div>
-      </article>
+          <RehberMetni bolumler={y.bolumler} />
+          <section id="sorular" aria-labelledby="sorular-baslik">
+            <h2 id="sorular-baslik" className="baslik">
+              Bu yazıyla ilgili sorular
+            </h2>
+            <Sss sorular={y.sss} />
+          </section>
+        </article>
+        <aside aria-label="İlgili hizmet" className="yazi-yan">
+          <div data-zemin="mavi" className="p-6 pb-7">
+            <p className="font-semibold text-soluk">İlgili hizmet</p>
+            <p className="baslik-3 mt-2">{hizmet.ad}</p>
+            <p className="mt-3 text-soluk">{hizmet.baslik}</p>
+            <EnDusukFiyat adres={hizmet.adres} className="mt-6 block text-(length:--text-bas-3)" />
+            <div className="mt-6 grid gap-3">
+              <Link href={`/hizmetler/${hizmet.adres}`} className={dugmeSinifi.dolu}>
+                Hizmetin ayrıntıları
+              </Link>
+              <Link href="/iletisim" className={dugmeSinifi.cerceve}>
+                Teklif al
+              </Link>
+            </div>
+          </div>
+        </aside>
+      </div>
 
-      <Sss sorular={y.sss} baslik="Bu yazıyla ilgili sorular." />
-
-      <section aria-labelledby="diger-yazilar" className="relative z-10 bg-gece px-4 pb-16 sm:px-6 md:pb-24 lg:px-10">
-        <div className="mx-auto max-w-[90rem] border-t border-cizgi-guclu pt-8">
-          <h2 id="diger-yazilar" className="etiket">
-            Diğer yazılar
-          </h2>
-          <ul className="mt-6 grid gap-4 md:grid-cols-3">
-            {digerleri.map((d) => (
-              <li key={d.adres}>
-                <Link
-                  href={`/rehber/${d.adres}`}
-                  className="group flex h-full items-start justify-between gap-4 rounded-[1.25rem] border border-cizgi-guclu bg-gece-2 p-5 transition-colors hover:border-vurgu"
-                >
-                  <span className="font-semibold leading-snug">{d.baslik}</span>
-                  <ArrowUpRight
-                    size={18}
-                    weight="bold"
-                    aria-hidden="true"
-                    className="mt-0.5 shrink-0 transition-transform duration-500 ease-yay group-hover:rotate-45"
-                  />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <section aria-labelledby="diger-yazilar">
+        <h2 id="diger-yazilar" className="kap baslik-2 pb-8 md:pb-12">
+          Sıradaki yazılar
+        </h2>
+        <ul className="grid lg:grid-cols-3">
+          {digerleri.map((d, i) => (
+            <li key={d.adres}>
+              <RehberKarti yazi={d} buyuk zemin={(["mavi", undefined, "koyu"] as const)[i]} />
+            </li>
+          ))}
+        </ul>
       </section>
-
-      <CagriBandi />
+      <Cagri />
     </main>
   );
 }

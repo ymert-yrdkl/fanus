@@ -1,176 +1,105 @@
-"use client";
-
-import { useRef } from "react";
 import Link from "next/link";
 import { ArrowUp, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
-import { HAREKET_ACIK, useHareket } from "@/hareket/gsap";
-import { kaydir } from "@/hareket/kaydirma";
 import { SITE } from "@/site/ayarlar";
 import { HIZMETLER, REFERANSLAR } from "@/site/icerik";
 import { Logo } from "./Logo";
 
-const SAYFA_BAGLANTILARI = [
+const SAYFALAR = [
   { ad: "Ana sayfa", adres: "/" },
   { ad: "Hizmetler", adres: "/hizmetler" },
-  { ad: "İşler", adres: "/isler" },
+  { ad: "İşlerimiz", adres: "/isler" },
   { ad: "Fiyatlar", adres: "/fiyatlar" },
   { ad: "Rehber", adres: "/rehber" },
   { ad: "İletişim", adres: "/iletisim" },
 ];
 
+const BAG = "inline-flex min-h-10 items-center gap-1.5 text-soluk transition-colors duration-200 hover:text-yazi";
+
+/** Altbilgi: gece zemin. Bütün sayfalarda aynı, sunucuda hazırlanır. */
 export default function Alt() {
-  const kok = useRef<HTMLElement>(null);
-
-  // Dev kelime markası: harfler çizgiden dolguya, soldan sağa ışıyarak dolar
-  useHareket(
-    ({ gsap }) => {
-      const mm = gsap.matchMedia();
-      mm.add(HAREKET_ACIK, () => {
-        gsap.fromTo(
-          "[data-harf-dolu]",
-          { clipPath: "inset(100% 0% 0% 0%)" },
-          {
-            clipPath: "inset(0% 0% 0% 0%)",
-            ease: "none",
-            stagger: 0.12,
-            scrollTrigger: { trigger: "[data-kelime-markasi]", start: "top 95%", end: "bottom bottom", scrub: 1 },
-          },
-        );
-      });
-    },
-    { scope: kok },
-  );
-
   return (
-    <footer
-      ref={kok}
-      data-zemin="acik"
-      className="relative z-10 overflow-hidden border-t border-cizgi bg-gece px-4 pt-20 pb-8 sm:px-6 lg:px-10"
-    >
-      <div className="mx-auto grid max-w-[90rem] gap-12 sm:grid-cols-2 lg:grid-cols-12">
-        <div className="lg:col-span-3">
+    <footer data-zemin="koyu" className="kap relative border-t border-cizgi pt-16 pb-8 md:pt-20">
+      <div className="grid gap-x-8 gap-y-12 max-md:grid-cols-2 md:grid-cols-6 lg:grid-cols-12">
+        <div className="max-md:col-span-2 md:col-span-6 lg:col-span-4">
           <Logo />
-          <p className="mt-5 max-w-[22rem] leading-relaxed text-soluk">
-            Yazılım stüdyosu: web tasarım, e-ticaret, QR ve NFC sistemleri, mobil uygulama, özel yazılım ve otomasyon;
-            Türkiye&apos;nin her yerine. Işığınızı koruyan cam.
+          <p className="mt-5 max-w-[26em] text-soluk">
+            Web tasarım, e-ticaret, QR ve NFC sistemleri, mobil uygulama, özel yazılım ve otomasyon. Türkiye’nin her
+            yerine.
           </p>
+          <a href={`mailto:${SITE.eposta}`} className="bag mt-5 inline-flex min-h-11 items-center">
+            {SITE.eposta}
+          </a>
+          {SITE.telefon && (
+            <a href={`tel:${SITE.telefon.replace(/\s/g, "")}`} className="bag ml-6 inline-flex min-h-11 items-center">
+              {SITE.telefon}
+            </a>
+          )}
+          {SITE.instagram && (
+            <a
+              href={`https://www.instagram.com/${SITE.instagram}/`}
+              target="_blank"
+              rel="noopener"
+              className="bag ml-6 inline-flex min-h-11 items-center"
+            >
+              Instagram
+            </a>
+          )}
         </div>
-        <nav aria-label="Sayfa" className="lg:col-span-2">
-          <p className="etiket">Sayfa</p>
-          <ul className="mt-4 grid gap-1">
-            {SAYFA_BAGLANTILARI.map((b) => (
-              <li key={b.adres}>
-                <Link
-                  href={b.adres}
-                  className="inline-flex min-h-10 items-center text-krem/85 transition-colors hover:text-vurgu"
-                >
-                  {b.ad}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <nav aria-label="Hizmetler" className="lg:col-span-3">
-          <p className="etiket">Hizmetler</p>
-          <ul className="mt-4 grid gap-1">
+        <nav aria-label="Hizmetler" className="max-md:col-span-2 md:col-span-2 lg:col-span-3">
+          <p className="font-semibold">Hizmetler</p>
+          <ul className="mt-2 max-md:columns-2">
             {HIZMETLER.map((h) => (
-              <li key={h.adres}>
-                <Link
-                  href={`/hizmetler/${h.adres}`}
-                  className="inline-flex min-h-10 items-center text-krem/85 transition-colors hover:text-vurgu"
-                >
-                  {h.ad}
+              <li key={h.kod}>
+                <Link href={`/hizmetler/${h.adres}`} className={BAG}>
+                  {h.kisaAd}
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
-        <div className="lg:col-span-2">
-          <p className="etiket">İşler</p>
-          <ul className="mt-4 grid gap-1">
+        <nav aria-label="Sayfalar" className="md:col-span-2">
+          <p className="font-semibold">Sayfalar</p>
+          <ul className="mt-2">
+            {SAYFALAR.map((s) => (
+              <li key={s.adres}>
+                <Link href={s.adres} className={BAG}>
+                  {s.ad}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="md:col-span-2 lg:col-span-3">
+          <p className="font-semibold">Yayındaki işler</p>
+          <ul className="mt-2">
             {REFERANSLAR.map((r) => (
               <li key={r.kod}>
                 <a
                   href={r.adres}
                   target="_blank"
                   rel="noopener"
-                  className="group inline-flex min-h-10 items-center gap-1.5 text-krem/85 transition-colors hover:text-vurgu"
+                  className="inline-block py-[0.46875rem] leading-snug text-soluk transition-colors duration-200 hover:text-yazi"
                 >
-                  {r.gosterim ?? r.alanAdi}
-                  <ArrowUpRight
-                    size={14}
-                    aria-hidden="true"
-                    className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  />
+                  {/* Ok, adın son sözcüğünden ayrılıp alt satıra düşmez */}
+                  {r.ad.split(" ").slice(0, -1).join(" ")}{" "}
+                  <span className="whitespace-nowrap">
+                    {r.ad.split(" ").at(-1)}
+                    <ArrowUpRight size={14} weight="bold" aria-hidden="true" className="ml-1.5 inline" />
+                  </span>
                 </a>
               </li>
             ))}
           </ul>
         </div>
-        <div className="lg:col-span-2">
-          <p className="etiket">İletişim</p>
-          <ul className="mt-4 grid gap-1">
-            <li>
-              <a
-                href={`mailto:${SITE.eposta}`}
-                className="inline-flex min-h-10 items-center text-krem/85 transition-colors hover:text-vurgu"
-              >
-                {SITE.eposta}
-              </a>
-            </li>
-            {SITE.telefon && (
-              <li>
-                <a
-                  href={`tel:${SITE.telefon.replace(/\s/g, "")}`}
-                  className="inline-flex min-h-10 items-center text-krem/85 transition-colors hover:text-vurgu"
-                >
-                  {SITE.telefon}
-                </a>
-              </li>
-            )}
-            {SITE.instagram && (
-              <li>
-                <a
-                  href={`https://www.instagram.com/${SITE.instagram}/`}
-                  target="_blank"
-                  rel="noopener"
-                  className="inline-flex min-h-10 items-center text-krem/85 transition-colors hover:text-vurgu"
-                >
-                  Instagram: @{SITE.instagram}
-                </a>
-              </li>
-            )}
-          </ul>
-        </div>
       </div>
 
-      {/* "soft" soluk: logodaki yazımla aynı */}
-      <div
-        data-kelime-markasi
-        aria-hidden="true"
-        className="mx-auto mt-20 flex max-w-[90rem] justify-center font-baslik text-[clamp(3.5rem,16.5vw,15.5rem)] leading-[0.82] font-semibold tracking-[-0.06em] select-none"
-      >
-        {"fanussoft".split("").map((harf, i) => (
-          <span key={i} className="relative inline-block">
-            <span className="cizgi-yazi">{harf}</span>
-            <span data-harf-dolu className={`absolute inset-0 ${i < 5 ? "text-krem" : "text-soluk"}`}>
-              {harf}
-            </span>
-          </span>
-        ))}
-      </div>
-
-      <div className="mx-auto mt-10 flex max-w-[90rem] flex-col gap-4 border-t border-cizgi pt-6 text-sm text-soluk sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-14 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-cizgi pt-6 text-[0.9375rem] text-silik">
         <p>© 2026 fanussoft</p>
         <p>Bu site çerez kullanmaz, ziyaretinizi izlemez.</p>
-        <button
-          type="button"
-          onClick={() => kaydir(document.body)}
-          className="inline-flex min-h-11 items-center gap-2 self-start transition-colors hover:text-krem sm:self-auto"
-        >
+        <a href="#basla" className="inline-flex min-h-11 items-center gap-2 transition-colors hover:text-yazi">
           Başa dön
-          <ArrowUp size={14} aria-hidden="true" />
-        </button>
+          <ArrowUp size={15} weight="bold" aria-hidden="true" />
+        </a>
       </div>
     </footer>
   );

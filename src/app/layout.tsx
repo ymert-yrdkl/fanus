@@ -1,16 +1,17 @@
+import { ViewTransition } from "react";
 import type { Metadata, Viewport } from "next";
-import Acilis from "@/bilesenler/Acilis";
 import Alt from "@/bilesenler/Alt";
 import { IsletmeAdiSaglayici } from "@/bilesenler/IsletmeAdi";
 import UstMenu from "@/bilesenler/UstMenu";
-import GecisYoneticisi from "@/hareket/GecisYoneticisi";
-import PuruzsuzKaydirma from "@/hareket/PuruzsuzKaydirma";
-import SayfaEtkileri from "@/hareket/SayfaEtkileri";
+import { HizmetPaneli, MenuPenceresi } from "@/bilesenler/UstMenuIcerik";
 import { SITE } from "@/site/ayarlar";
 import { YAZI_TIPI_DOSYALARI } from "@/site/yazitipleri";
 import { cekirdekVeri, jsonLd, MARKA } from "@/site/seo";
 import "./yazitipleri.css";
 import "./globals.css";
+import "./sahne.css";
+import "./bolumler.css";
+import "./sayfalar.css";
 
 // Yazı tipleri kendi sunucumuzdan, küçültülmüş (scripts/yazitipi-uret.py › src/app/yazitipleri.css)
 
@@ -39,27 +40,20 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f4f3ee",
+  themeColor: "#02040a",
   colorScheme: "light",
 };
 
-// Boyamadan önce çalışır: hareket azaltma tercihi yoksa `hareket` sınıfı eklenir (animasyon ön durumları
-// yalnız bu sınıfla gizlenir). Hareket altyapısı 6 sn içinde kurulmazsa sınıf kaldırılır, içerik görünür kalır.
-const HAREKET_BETIGI = `(function(){var d=document.documentElement;try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('hareket');if(sessionStorage.getItem('fanus-acildi'))d.classList.add('tekrar');setTimeout(function(){if(!window.__fanusHazir)d.classList.remove('hareket')},6000)}catch(e){}})();`;
-
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="tr" suppressHydrationWarning>
+    <html lang="tr" id="basla">
       <head>
-        {/* Yazı tipleri ilk çizimde gerekli (başlık, gövde, etiket, logo; Türkçe harfler ayrı küçük dosyada) */}
+        {/* Yazı tipleri ilk çizimde gerekli: başlık ve iki kalınlıkta metin */}
         {YAZI_TIPI_DOSYALARI.map((dosya) => (
           <link key={dosya} rel="preload" href={dosya} as="font" type="font/woff2" crossOrigin="anonymous" />
         ))}
-        {/* Boyamadan önce çalışmalı: next/script beforeInteractive bunu geciktirir. Geliştirme modunda React
-            "script etiketi" uyarısı verir; yalnız geliştirmede görünür, zararsızdır. */}
-        <script dangerouslySetInnerHTML={{ __html: HAREKET_BETIGI }} />
       </head>
-      <body className="tane">
+      <body>
         {/* İşletme ve site: bütün sayfalarda aynı çekirdek (sayfalar kendi düğümlerini ekler) */}
         <script
           type="application/ld+json"
@@ -68,15 +62,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#icerik" className="atla">
           İçeriğe geç
         </a>
-        <PuruzsuzKaydirma />
-        <Acilis />
         <IsletmeAdiSaglayici>
-          <UstMenu />
-          {children}
+          <UstMenu hizmetler={<HizmetPaneli />} pencere={<MenuPenceresi />} />
+          {/* Sayfa değişince tarayıcının kendi geçişi (globals.css › sayfa-gecisi) */}
+          <ViewTransition default="sayfa-gecisi">{children}</ViewTransition>
           <Alt />
         </IsletmeAdiSaglayici>
-        <GecisYoneticisi />
-        <SayfaEtkileri />
       </body>
     </html>
   );

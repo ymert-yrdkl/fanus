@@ -11,20 +11,19 @@
     "format": "prettier --write .",
     "ekran": "node scripts/ekran.mjs",
     "referanslar": "node scripts/referans-gorselleri.mjs",
+    "gorseller": "node scripts/gorsel-uret.mjs",
+    "sahneler": "node scripts/cam/ciz.mjs",
+    "simgeler": "node scripts/simge-uret.mjs",
     "denetim": "node scripts/denetim/calistir.mjs",
     "denetim:lighthouse": "node scripts/denetim/lighthouse.mjs",
-    "poster": "node scripts/telefon-posteri.mjs",
     "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",
-    "gsap": "^3.15.0",
-    "lenis": "^1.3.26",
     "next": "16.3.8",
     "qrcode": "^1.5.4",
     "react": "19.2.8",
-    "react-dom": "19.2.8",
-    "three": "^0.186.1"
+    "react-dom": "19.2.8"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -32,7 +31,6 @@
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@types/three": "^0.186.0",
     "axe-core": "^4.14.0",
     "eslint": "^9",
     "eslint-config-next": "16.3.8",

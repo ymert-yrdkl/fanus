@@ -13,6 +13,8 @@ export type Hizmet = {
   /** Sayfa adresi: /hizmetler/<adres> */
   adres: HizmetAdresi;
   ad: string;
+  /** Dar yerlerde (karo, menü) */
+  kisaAd: string;
   baslik: string;
   metin: string;
   /** Hizmetler sayfasındaki kısa liste */
@@ -51,6 +53,8 @@ export type Paket = {
   yenileme: number | null;
   ozet: string;
   maddeler: string[];
+  /** Pakette olmayanlar ya da fiyatı artıranlar: müşteri sonradan öğrenmesin */
+  disinda?: { baslik: string; maddeler: string[] };
 };
 
 export const PAKETLER: Paket[] = [
@@ -70,6 +74,15 @@ export const PAKETLER: Paket[] = [
       "Temel SEO, site haritası ve paylaşım görseli",
       "SSL sertifikası (https)",
     ],
+    disinda: {
+      baslik: "Bu pakette yok",
+      maddeler: [
+        "Yönetim paneli: içeriği biz güncelleriz",
+        "Birden çok sayfa",
+        "Blog ve haber bölümü",
+        "İkinci dil",
+      ],
+    },
   },
   {
     kod: "kurumsal",
@@ -89,6 +102,7 @@ export const PAKETLER: Paket[] = [
       "WhatsApp, harita ve sosyal medya bağlantıları",
       "SSL sertifikası ve düzenli yedek",
     ],
+    disinda: { baslik: "Bu pakette yok", maddeler: ["Sepet ve online ödeme: e-ticaret paketinde"] },
   },
   {
     kod: "e-ticaret",
@@ -109,6 +123,14 @@ export const PAKETLER: Paket[] = [
       "Ürün sayfalarında SEO ve paylaşım görselleri",
       "Mesafeli satış ve KVKK sayfaları için taslak",
     ],
+    disinda: {
+      baslik: "Fiyata dahil değil",
+      maddeler: [
+        "Ödeme kuruluşunun (iyzico, PayTR) işlem kesintisi",
+        "Üye işyeri hesabı ve ETBİS kaydı: işletmenizin adına açılır",
+        "Pazaryeri ürün ve stok eşitlemesi: istenirse ayrıca kurulur",
+      ],
+    },
   },
   {
     kod: "qr-menu",
@@ -126,8 +148,8 @@ export const PAKETLER: Paket[] = [
       "Masalar için baskıya hazır QR kodlar",
       "Arama ve WhatsApp sipariş düğmeleri",
       "İşletmenizin logosu ve renkleri",
-      "İsterseniz birden çok dil",
     ],
+    disinda: { baslik: "Fiyatı artıranlar", maddeler: ["Birden çok dil", "Birden çok şube", "Masadan sipariş alma"] },
   },
   {
     kod: "otomasyon",
@@ -160,6 +182,10 @@ export const PAKETLER: Paket[] = [
       "Yönetim paneli ve API",
       "Yayından sonra güncelleme ve sürüm takibi",
     ],
+    disinda: {
+      baslik: "Mağazalara ödenen",
+      maddeler: ["Apple geliştirici hesabı: yılda 99 USD", "Google Play geliştirici hesabı: bir kez 25 USD"],
+    },
   },
 ];
 
@@ -208,13 +234,14 @@ export const HIZMETLER: Hizmet[] = [
     kod: "eticaret",
     adres: "e-ticaret",
     ad: "E-ticaret sitesi",
+    kisaAd: "E-ticaret sitesi",
     baslik: "Gece yarısı da satış yapan mağaza.",
     metin:
       "Ürün, sepet, ödeme ve kargo tek yerde. Müşteriniz telefondan birkaç dokunuşla sipariş verir, siz siparişi panelden anında görürsünüz.",
     maddeler: [
       "iyzico ya da PayTR ile kartla ödeme",
       "Varyant, stok ve kampanya yönetimi",
-      "Sipariş, kargo ve fatura takibi",
+      "Sipariş, kargo ve iade takibi",
       "Ürünleri kendiniz eklediğiniz panel",
     ],
     ustBaslik: "E-ticaret sitesi yaptırma",
@@ -284,7 +311,7 @@ export const HIZMETLER: Hizmet[] = [
       },
       {
         soru: "Pazaryerlerinde de satıyorum, ikisi birlikte olur mu?",
-        cevap: "Olur. Trendyol ya da Hepsiburada ile ürün ve stok eşitlemesi web otomasyonu olarak ayrıca kurulabilir.",
+        cevap: "Olur. Trendyol ya da Hepsiburada ile ürün ve stok eşitlemesi özel yazılım işi olarak ayrıca kurulur.",
       },
       {
         soru: "Satışa başlamak için hangi kayıtlar gerekir?",
@@ -301,6 +328,7 @@ export const HIZMETLER: Hizmet[] = [
     kod: "kurumsal",
     adres: "kurumsal-site",
     ad: "Kurumsal web sitesi",
+    kisaAd: "Kurumsal site",
     baslik: "Firmanızı ilk bakışta doğru anlatan site.",
     metin:
       "Hazır tema yerine size göre çizilen, telefonda hızlı açılan ve Google'da bulunan bir site. Metinleri ve görselleri panelden kendiniz değiştirirsiniz.",
@@ -394,6 +422,7 @@ export const HIZMETLER: Hizmet[] = [
     kod: "qrmenu",
     adres: "qr-menu",
     ad: "QR menü",
+    kisaAd: "QR menü",
     baslik: "Masadaki kod, telefondaki menü.",
     metin:
       "Müşteri masadaki QR kodu okutur, menünüz telefonunda açılır. Fiyatı panelden değiştirirsiniz; menüyü yeniden bastırmanız gerekmez.",
@@ -401,7 +430,7 @@ export const HIZMETLER: Hizmet[] = [
       "Kategoriler, fotoğraflar ve porsiyonlar",
       "Panelden anında fiyat güncelleme",
       "Telefonla ve WhatsApp'tan sipariş",
-      "İsterseniz birden çok dilde",
+      "Birden çok dil (fiyatı artırır)",
     ],
     ustBaslik: "QR menü sistemi",
     sayfaBasligi: "Masadaki kod, telefondaki menü.",
@@ -442,7 +471,7 @@ export const HIZMETLER: Hizmet[] = [
           "Baskıya hazır QR kodlar",
           "İşletmenizin logosu ve renkleri",
           "Arama ve WhatsApp sipariş düğmesi",
-          "İsterseniz birden çok dil",
+          "Birden çok dil (fiyatı artırır)",
         ],
       },
     ],
@@ -479,6 +508,7 @@ export const HIZMETLER: Hizmet[] = [
     kod: "otomasyon",
     adres: "ozel-yazilim",
     ad: "Özel yazılım ve otomasyon",
+    kisaAd: "Özel yazılım",
     baslik: "Tekrar eden işi yazılıma devredin.",
     metin:
       "Sipariş gelince stok düşsün, fatura kesilsin, kargo etiketi çıksın, müşteriye WhatsApp'tan haber gitsin; atölyede iş emri açılsın, rapor kendiliğinden gelsin. Siz yalnız sonucu görün.",
@@ -575,6 +605,7 @@ export const HIZMETLER: Hizmet[] = [
     kod: "mobil",
     adres: "mobil-uygulama",
     ad: "Mobil uygulama",
+    kisaAd: "Mobil uygulama",
     baslik: "Mağazada yayınlanan, cepte duran uygulama.",
     metin:
       "iPhone ve Android için tek kod tabanıyla yazılan, App Store ve Google Play'de yayınlanan uygulama: üyelik, bildirim, harita, kamera, abonelik; arkasında yönetim paneli ve API.",
@@ -664,16 +695,6 @@ export function hizmetBul(adres: string) {
   return HIZMETLER.find((h) => h.adres === adres);
 }
 
-/** Hizmetin en düşük paket fiyatı: "₺9.999 +KDV'den başlayan", "₺65.000 +KDV" ya da "Teklif üzerine". */
-export function hizmetFiyatEtiketi(adres: HizmetAdresi) {
-  const paketler = PAKETLER.filter((p) => p.hizmet === adres);
-  const fiyatlar = paketler.map((p) => p.fiyat).filter((f): f is number => f !== null);
-  if (fiyatlar.length === 0) return "Teklif üzerine";
-  const enDusuk = Math.min(...fiyatlar);
-  const baslangic = paketler.length > 1 || paketler.some((p) => p.baslangic);
-  return baslangic ? `${kdvHaricYaz(enDusuk, true)} başlayan` : kdvHaricYaz(enDusuk);
-}
-
 export type Referans = {
   kod: string;
   ad: string;
@@ -688,16 +709,21 @@ export type Referans = {
   maddeler: string[];
   /** Öne çıkan sayı (sitedeki bilgiden). */
   sayi?: { deger: number; onEk?: string; sonEk?: string; aciklama: string };
-  /** Web sitesi: tarayıcı çerçevesinde kayan masaüstü görüntüsü ve telefon görünümü. */
-  masaustu?: { src: string; genislik: number; yukseklik: number };
-  telefon?: { src: string; genislik: number; yukseklik: number; aciklama: string };
-  /** Mobil uygulama: yan yana telefon ekranları (mağaza görselleri). */
-  uygulama?: { ekranlar: { src: string; genislik: number; yukseklik: number; aciklama: string }[] };
+  /** İşin hangi hizmetten olduğu: karonun zemin rengi ve hizmet sayfasındaki yeri. */
+  hizmet: HizmetKodu;
+  /**
+   * Ekran görüntüleri (public/isler): dosyanın uzantısız ve boysuz yolu, boyları EkranGorseli.tsx bilir. Web sitesinde
+   * masaüstü ve telefon, mobil uygulamada mağazadaki telefon ekranları.
+   */
+  masaustu?: string;
+  telefon?: { yol: string; aciklama: string };
+  uygulama?: { yol: string; aciklama: string }[];
 };
 
 export const REFERANSLAR: Referans[] = [
   {
     kod: "dijitalbaskimerkezim",
+    hizmet: "eticaret",
     ad: "Dijital Baskı Merkezim",
     alanAdi: "dijitalbaskimerkezim.com",
     adres: "https://dijitalbaskimerkezim.com",
@@ -709,17 +735,13 @@ export const REFERANSLAR: Referans[] = [
       "iyzico ve 3D Secure ile ödeme",
       "Kargo takibi ve aynı gün kargo bilgisi",
     ],
-    masaustu: { src: "/isler/dijitalbaskimerkezim-masaustu.webp", genislik: 1440, yukseklik: 5200 },
-    telefon: {
-      src: "/isler/dijitalbaskimerkezim-telefon.webp",
-      genislik: 780,
-      yukseklik: 5200,
-      aciklama: "Dijital Baskı Merkezim'in telefondaki görünümü",
-    },
+    masaustu: "/isler/dijitalbaskimerkezim-masaustu",
+    telefon: { yol: "/isler/dijitalbaskimerkezim-telefon", aciklama: "Dijital Baskı Merkezim'in telefondaki görünümü" },
   },
   {
     // Yusuf'un kendi ürünü ve sitesi (Projeler/nfcqrkartim; 2 Ekim 2026). Alan adı henüz alınmadı, demo adresi yayında.
     kod: "nfcqrkartim",
+    hizmet: "eticaret",
     ad: "NFC QR Kartım",
     alanAdi: "nfcqrkartimcom.ahmcloud.com",
     gosterim: "nfcqrkartim",
@@ -732,38 +754,30 @@ export const REFERANSLAR: Referans[] = [
       "Sipariş takibi, stok ve kargo yönetim paneli",
       "Kod değişmez; yönlendirme panelden güncellenir",
     ],
-    masaustu: { src: "/isler/nfcqrkartim-masaustu.webp", genislik: 1440, yukseklik: 5200 },
-    telefon: {
-      src: "/isler/nfcqrkartim-telefon.webp",
-      genislik: 780,
-      yukseklik: 5200,
-      aciklama: "NFC QR Kartım'ın telefondaki görünümü",
-    },
+    masaustu: "/isler/nfcqrkartim-masaustu",
+    telefon: { yol: "/isler/nfcqrkartim-telefon", aciklama: "NFC QR Kartım'ın telefondaki görünümü" },
   },
   {
     kod: "ayyildizrobotics",
+    hizmet: "kurumsal",
     ad: "Ayyıldız Robotics",
     alanAdi: "ayyildizrobotics.com",
     adres: "https://ayyildizrobotics.com",
     tur: "Kurumsal site ve parça kataloğu",
     ozet: "Membran pres yedek parça ve CNC hassas torna üreticisi için kurumsal site ve ölçü şemalı parça kataloğu. Fiyatlar onaylı firma üyelerine açılır.",
     maddeler: [
-      "336 parça ailesi, ölçü şemasıyla",
+      "335 parça ailesi, ölçü şemasıyla",
       "Varyant tabloları ve kategori gezinmesi",
       "Türkçe, İngilizce ve Almanca",
       "Çizime göre üretim için teklif formu",
     ],
-    sayi: { deger: 3305, aciklama: "varyant katalogda" },
-    masaustu: { src: "/isler/ayyildizrobotics-masaustu.webp", genislik: 1440, yukseklik: 5200 },
-    telefon: {
-      src: "/isler/ayyildizrobotics-telefon.webp",
-      genislik: 780,
-      yukseklik: 5200,
-      aciklama: "Ayyıldız Robotics'in telefondaki görünümü",
-    },
+    sayi: { deger: 3297, aciklama: "varyant katalogda" },
+    masaustu: "/isler/ayyildizrobotics-masaustu",
+    telefon: { yol: "/isler/ayyildizrobotics-telefon", aciklama: "Ayyıldız Robotics'in telefondaki görünümü" },
   },
   {
     kod: "emrepide",
+    hizmet: "qrmenu",
     ad: "Emre Pide Salonu",
     alanAdi: "emrepide.com.tr",
     adres: "https://emrepide.com.tr",
@@ -776,18 +790,14 @@ export const REFERANSLAR: Referans[] = [
       "Blog ve sıkça sorulan sorular",
     ],
     sayi: { deger: 40, sonEk: "+", aciklama: "çeşit ürün menüde" },
-    masaustu: { src: "/isler/emrepide-masaustu.webp", genislik: 1440, yukseklik: 4413 },
-    telefon: {
-      src: "/isler/emrepide-menu-telefon.webp",
-      genislik: 780,
-      yukseklik: 5200,
-      aciklama: "Emre Pide'nin QR menüsü telefonda",
-    },
+    masaustu: "/isler/emrepide-masaustu",
+    telefon: { yol: "/isler/emrepide-menu-telefon", aciklama: "Emre Pide'nin QR menüsü telefonda" },
   },
   {
     // Kaynak: App Store kaydı id6777159876 (22 Ekim 2026): PatiSkor 1.0.2, ücretsiz + Premium abonelik, iOS 15.5+;
     // açıklama ve ekran görüntüleri mağazadan. Ahmet'in (ortak) uygulaması.
     kod: "patiskor",
+    hizmet: "mobil",
     ad: "PatiSkor",
     alanAdi: "apps.apple.com",
     gosterim: "PatiSkor (App Store)",
@@ -800,38 +810,34 @@ export const REFERANSLAR: Referans[] = [
       "Uygulama içi abonelik: aylık ve yıllık",
       "Yakındaki klinikler haritada, tek dokunuşla arama",
     ],
-    uygulama: {
-      ekranlar: [
-        {
-          src: "/isler/patiskor-1.webp",
-          genislik: 750,
-          yukseklik: 1334,
-          aciklama: "PatiSkor ana ekranı: sağlık puanı",
-        },
-        { src: "/isler/patiskor-2.webp", genislik: 750, yukseklik: 1334, aciklama: "PatiSkor sağlık raporu" },
-        { src: "/isler/patiskor-3.webp", genislik: 750, yukseklik: 1334, aciklama: "PatiSkor kilo takibi grafiği" },
-      ],
-    },
+    uygulama: [
+      { yol: "/isler/patiskor-1", aciklama: "PatiSkor ana ekranı: sağlık puanı" },
+      { yol: "/isler/patiskor-2", aciklama: "PatiSkor sağlık raporu" },
+      { yol: "/isler/patiskor-3", aciklama: "PatiSkor kilo takibi grafiği" },
+    ],
   },
 ];
 
 export const SUREC = [
   {
     fiil: "Dinliyoruz",
-    metin:
-      "İşinizi, müşterinizi ve hedefinizi konuşuruz. Görüşmenin sonunda kapsamı ve fiyatı yazılı olarak alırsınız.",
+    metin: "İşinizi, müşterinizi ve hedefinizi konuşuruz.",
+    elinizde: "Yazılı kapsam ve fiyat",
   },
   {
     fiil: "Çiziyoruz",
     metin: "Hazır tema kullanmadan ilk taslağı sizin için çizeriz. Beğenene kadar birlikte düzeltiriz.",
+    elinizde: "Bağlantıyla açtığınız taslak",
   },
   {
     fiil: "Kodluyoruz",
     metin: "Onaylanan tasarım koda dönüşür; telefonda, tablette ve bilgisayarda tek tek denenir.",
+    elinizde: "Kendiniz deneyebildiğiniz çalışan sürüm",
   },
   {
     fiil: "Yayında tutuyoruz",
     metin: "Sunucu, SSL, yedek ve güncellemeler bizde. Bir değişiklik istediğinizde yazmanız yeter.",
+    elinizde: "Yayında olan, bakımı yapılan yazılım",
   },
 ];
 
@@ -849,17 +855,16 @@ export const SSS = [
   {
     soru: "Fiyatlar neye göre belirleniyor?",
     cevap:
-      "Paket fiyatlarımız Fiyatlar sayfasında açıkça yazılı. Paketin dışında kalan bir istek olursa görüşmeden sonra yazılı teklif alırsınız; teklifte olmayan bir kalem sonradan faturaya eklenmez.",
+      "Paket fiyatlarımız sitede açıkça yazılı. Paketin dışında kalan bir istek olursa görüşmeden sonra yazılı teklif alırsınız; teklifte olmayan bir kalem sonradan faturaya eklenmez.",
   },
   {
     soru: "Yıllık yenileme ne demek?",
-    cevap:
-      "Site yayına girdikten sonra her yıl ödenen ücrettir: ₺2.399 +KDV. Sunucu, SSL sertifikası, güvenlik güncellemeleri, yedekleme ve küçük değişiklikler için destek bu ücrete dahildir.",
+    cevap: `Site yayına girdikten sonra her yıl ödenen ücrettir: ${kdvHaricYaz(YILLIK_YENILEME)}. Sunucu, SSL sertifikası, güvenlik güncellemeleri, yedekleme ve küçük değişiklikler için destek bu ücrete dahildir.`,
   },
   {
     soru: "Siteyi kendim güncelleyebilir miyim?",
     cevap:
-      "Evet. Yönetim panelinden metin, görsel, ürün ve fiyatları teknik bilgi gerekmeden değiştirirsiniz. İsterseniz güncellemeleri biz yaparız.",
+      "Tam paket kurumsal sitede, e-ticaret sitesinde ve QR menüde evet: metin, görsel, ürün ve fiyatları yönetim panelinden teknik bilgi gerekmeden değiştirirsiniz. Tek sayfa sitede panel yoktur; içeriği biz güncelleriz, küçük değişiklikler yıllık yenilemeye dahildir.",
   },
   {
     soru: "QR menüdeki fiyatı değiştirince kodu yeniden bastırmak gerekir mi?",

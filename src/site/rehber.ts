@@ -29,13 +29,22 @@
 //   yeni sürümlü cihazlardaki yeni kullanıcılara görünmez): support.google.com/googleplay/android-developer/answer/11926878
 import type { HizmetAdresi } from "./icerik";
 
-export type RehberBolumu = { baslik: string; paragraflar: string[]; maddeler?: string[] };
+export type RehberTablosu = {
+  /** Tablonun adı (ekran okuyucu) */
+  ad: string;
+  basliklar: string[];
+  /** Her satırın ilk hücresi satır başlığıdır */
+  satirlar: string[][];
+};
+export type RehberBolumu = { baslik: string; paragraflar: string[]; maddeler?: string[]; tablo?: RehberTablosu };
 export type RehberYazisi = {
   adres: string;
   baslik: string;
   seoBasligi: string;
   aciklama: string;
   ozet: string;
+  /** Yazının başındaki kutu: başlıktaki soruya iki üç cümlelik cevap */
+  kisaCevap?: string;
   /** ISO tarih: yayın */
   tarih: string;
   /** ISO tarih: gövde metni sonradan değiştiyse (site haritası ve dateModified bunu kullanır) */
@@ -420,7 +429,7 @@ export const REHBER: RehberYazisi[] = [
         baslik: "Seçim ve sonradan büyütmek",
         paragraflar: [
           "Hizmetiniz az, siteniz tek dilliyse ve içerik nadiren değişiyorsa tek sayfa yeterlidir. Hizmetleriniz çoğalıyorsa, birden çok dil ya da düzenli içerik gerekiyorsa çok sayfalı yapıyı seçin.",
-          "Bizim tek sayfa sitemizde hakkımızda, hizmetler, galeri ve iletişim bölümleri, tek dokunuşla arama ve WhatsApp düğmesi, Google Haritalar konumu ve temel SEO bulunur; fiyatı ₺9.999 +KDV. Tam paket kurumsal site ₺45.000 +KDV. Örneğin [Ayyıldız Robotics için yaptığımız site](/isler), ölçü şemalı 336 parça ailesini Türkçe, İngilizce ve Almanca sunuyor; bu içerik tek bir sayfaya sığmazdı.",
+          "Bizim tek sayfa sitemizde hakkımızda, hizmetler, galeri ve iletişim bölümleri, tek dokunuşla arama ve WhatsApp düğmesi, Google Haritalar konumu ve temel SEO bulunur; fiyatı ₺9.999 +KDV. Tam paket kurumsal site ₺45.000 +KDV. Örneğin [Ayyıldız Robotics için yaptığımız site](/isler), ölçü şemalı 335 parça ailesini Türkçe, İngilizce ve Almanca sunuyor; bu içerik tek bir sayfaya sığmazdı.",
           "Bugün tek sayfayla başlamak yarın büyümenize engel değildir. Tek sayfa site, tam pakete geçerken yeni tasarımın temeli olur ve aradaki fark üzerinden ilerleriz. Alan adınız aynı kalır; adresi değişen sayfalar için eski adreslerden yenilerine yönlendirme kurarız, böylece Google'da bulunan sayfalarınız bulunmaya devam eder.",
           "Blog ya da haber bölümü de sonradan eklenebilir; ama baştan planlanırsa menü, tasarım ve adres yapısı ona göre kurulur. İki paketin ayrıntılarını [kurumsal site sayfamızda](/hizmetler/kurumsal-site) karşılaştırabilir, kararsız kaldığınızda [bize yazabilirsiniz](/iletisim).",
         ],

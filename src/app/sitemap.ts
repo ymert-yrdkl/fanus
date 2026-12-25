@@ -6,9 +6,11 @@ import { SAYFALARIN_GUNCELLENMESI, tamAdres } from "@/site/seo";
 /** Bir referansın görselleri (site ekranları ya da mağaza görselleri), tam adresle. */
 function referansGorselleri(kodlar: string[]) {
   return REFERANSLAR.filter((r) => kodlar.includes(r.kod)).flatMap((r) =>
-    [r.masaustu?.src, r.telefon?.src, ...(r.uygulama?.ekranlar.map((e) => e.src) ?? [])]
-      .filter((src): src is string => Boolean(src))
-      .map(tamAdres),
+    [
+      ...(r.masaustu ? [`${r.masaustu}-1440.webp`] : []),
+      ...(r.telefon ? [`${r.telefon.yol}-780.webp`] : []),
+      ...(r.uygulama ?? []).map((e) => `${e.yol}-616.webp`),
+    ].map(tamAdres),
   );
 }
 
@@ -31,7 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...HIZMETLER.map((h) => ({
       yol: `/hizmetler/${h.adres}`,
       tarih: t,
-      gorseller: referansGorselleri(h.referanslar ?? []),
+      gorseller: [tamAdres(`/sahne/${h.kod}-1500.webp`), ...referansGorselleri(h.referanslar ?? [])],
     })),
     { yol: "/fiyatlar", tarih: t, gorseller: [] },
     { yol: "/isler", tarih: t, gorseller: referansGorselleri(butunIsler) },

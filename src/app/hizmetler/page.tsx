@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import AdGirisi from "@/bilesenler/AdGirisi";
-import CagriBandi from "@/bilesenler/CagriBandi";
-import Hizmetler from "@/bilesenler/Hizmetler";
+import Link from "next/link";
+import Cagri from "@/bilesenler/Cagri";
+import EnDusukFiyat from "@/bilesenler/EnDusukFiyat";
+import Gorsel from "@/bilesenler/Gorsel";
 import SayfaBasi from "@/bilesenler/SayfaBasi";
-import Surec from "@/bilesenler/Surec";
-import { qrSvgUret } from "@/site/qr";
-import { jsonLd, sayfaMetasi, sayfaVerisi } from "@/site/seo";
+import { dugmeSinifi } from "@/bilesenler/dugme";
+import { HIZMETLER, SUREC } from "@/site/icerik";
+import { SAHNELER } from "@/site/sahneler";
+import { jsonLd, sayfaMetasi, sayfaVerisi, tamAdres } from "@/site/seo";
 
 const SEO = {
   baslik: "Web Tasarım ve Yazılım Hizmetleri",
@@ -16,27 +18,104 @@ const SEO = {
 
 export const metadata: Metadata = sayfaMetasi(SEO);
 
-export default async function HizmetlerSayfasi() {
-  const qrSvg = await qrSvgUret();
+const yapilandirilmisVeri = {
+  "@context": "https://schema.org",
+  "@graph": [
+    sayfaVerisi({ ...SEO, tur: "CollectionPage" }),
+    {
+      "@type": "ItemList",
+      name: "Hizmetler",
+      itemListElement: HIZMETLER.map((h, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        url: tamAdres(`/hizmetler/${h.adres}`),
+        name: h.ad,
+      })),
+    },
+  ],
+};
+
+export default function HizmetlerSayfasi() {
   return (
-    <main id="icerik" data-zemin="acik">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: jsonLd({ "@context": "https://schema.org", ...sayfaVerisi({ ...SEO, tur: "CollectionPage" }) }),
-        }}
-      />
+    <main id="icerik">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(yapilandirilmisVeri) }} />
       <SayfaBasi
         iz={[{ ad: "Hizmetler" }]}
         ustBaslik="Web tasarım ve yazılım hizmetleri"
         baslik="Beş hizmet, beş canlı örnek."
-        metin="İşletmenizin adını yazın; aşağıdaki örnekler sizin adınızla çalışsın. Her kartın sonunda fiyatı ve ayrıntıları var."
+        metin="Her hizmetin yanındaki fanusta bugün yayında olan bir örnek duruyor. Tabelasına dokunun, kendiniz deneyin."
       >
-        <AdGirisi />
+        <ul className="sb-serit">
+          {HIZMETLER.map((h) => (
+            <li key={h.kod}>
+              <a href={`#${h.adres}`} className="sb-hucre">
+                <b className="baslik-4">{h.kisaAd}</b>
+                <EnDusukFiyat adres={h.adres} />
+              </a>
+            </li>
+          ))}
+        </ul>
       </SayfaBasi>
-      <Hizmetler qrSvg={qrSvg} />
-      <Surec />
-      <CagriBandi />
+
+      <div>
+        {HIZMETLER.map((h, i) => {
+          const sahne = SAHNELER[h.kod];
+          return (
+            <section key={h.kod} id={h.adres} aria-labelledby={`h-${h.kod}`} className="hs">
+              <figure className="hs-gorsel" data-zemin="koyu">
+                <Gorsel
+                  yol={`/sahne/${h.kod}-kare`}
+                  boylar={[750, 1120]}
+                  boyut="(min-width: 64rem) 50vw, 100vw"
+                  alt={sahne.alt}
+                  width={1120}
+                  height={1120}
+                  loading={i === 0 ? "eager" : "lazy"}
+                />
+                <a href={sahne.adres} target="_blank" rel="noopener" className="sahne-tabela">
+                  {sahne.is}
+                </a>
+              </figure>
+              <div className="hs-yazi">
+                <h2 id={`h-${h.kod}`} className="baslik-1">
+                  {h.ad}
+                </h2>
+                <p className="on-yazi mt-6 max-w-[34em]">{h.metin}</p>
+                <ul className="liste mt-8 mb-10">
+                  {h.maddeler.map((m) => (
+                    <li key={m}>{m}</li>
+                  ))}
+                </ul>
+                <div className="hs-eylem">
+                  <EnDusukFiyat adres={h.adres} className="hs-fiyat" />
+                  <Link href={`/hizmetler/${h.adres}`} className={dugmeSinifi.dolu}>
+                    {h.kisaAd} ayrıntıları
+                  </Link>
+                </div>
+              </div>
+            </section>
+          );
+        })}
+      </div>
+
+      <section data-zemin="mavi" aria-labelledby="surec-baslik" className="pt-[clamp(4.5rem,8.5vw,9.5rem)]">
+        <div className="kap bas">
+          <h2 id="surec-baslik" className="baslik-1 max-w-[9em]">
+            Hangisi olursa olsun, dört adım.
+          </h2>
+          <p className="on-yazi">Her adımın sonunda elinizde görebileceğiniz bir şey olur.</p>
+        </div>
+        <ol className="izgara izgara-4 mt-10 md:mt-16">
+          {SUREC.map((a) => (
+            <li key={a.fiil} className="flex flex-col">
+              <h3 className="baslik-3">{a.fiil}</h3>
+              <p className="mt-4 mb-8 text-soluk">{a.metin}</p>
+              <p className="mt-auto font-semibold">{a.elinizde}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <Cagri />
     </main>
   );
 }

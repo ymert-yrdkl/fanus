@@ -1,0 +1,277 @@
+<!doctype html><meta charset="utf-8" /><title>sahne</title>
+<script type="module">
+  // Çevrimdışı ışın izleyici: ışıklı stüdyoda cam fanus, içinde yayındaki sitelerin gerçek ekranları. Tek kare üretir.
+  const p = Object.fromEntries(new URLSearchParams(location.search));
+  const say = (k, v) => Number(p[k] ?? v);
+  const G = say("g", 1100),
+    Y = say("y", 500),
+    ORNEK = say("ornek", 120),
+    KARO = 256,
+    IC = 2,
+    TOHUM = say("tohum", 0);
+  const c = document.createElement("canvas");
+  c.width = G;
+  c.height = Y;
+  document.body.append(c);
+  const gl = c.getContext("webgl2", {
+    antialias: false,
+    preserveDrawingBuffer: true,
+    powerPreference: "high-performance",
+  });
+  gl.getExtension("EXT_color_buffer_float");
+  if (!gl.getExtension("EXT_float_blend")) window.__hata = "float blend yok";
+  const dogru = (v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4),
+    egri = (v) => (v <= 0.0031308 ? v * 12.92 : 1.055 * Math.max(v, 0) ** (1 / 2.4) - 0.055);
+  const lin = (h) => [0, 2, 4].map((i) => dogru(parseInt(h.slice(i, i + 2), 16) / 255));
+  const KOSE = `#version 300 es
+in vec2 a; void main(){ gl_Position=vec4(a,0.,1.); }`;
+  const IZ = `#version 300 es
+precision highp float; precision highp int; layout(location=0) out vec4 c0;
+uniform vec2 boy; uniform uint tohum; uniform vec3 zemin, tabanRenk, gece, ufuk, serit2; uniform float zoom, bakX, bakY, egim, uzak, isikGuc, parla, pencere, yansi, puruz, sondur, tepe;
+uniform sampler2D ekran0, ekran1, ekran2, ekran3; uniform int sahne, aletSay; uniform vec4 govde; // R, yukseklik, omuz, delik
+uniform vec4 aletYer[4], aletBoy[4], aletDon[4]; uniform vec4 parilti; // yatay en, dikey boy, güç, yükseklik
+uniform float tabanBoy, et, camAcik;
+const float PI=3.14159265;
+uint s; uint sonraki(){ s^=s<<13; s^=s>>17; s^=s<<5; return s; }
+float r1(){ return float(sonraki()>>8)/16777216.; }
+uint karistir(uint x){ x=(x^61u)^(x>>16); x*=9u; x^=x>>4; x*=0x27d4eb2du; x^=x>>15; return x; }
+float yuv(vec2 q, vec2 b, float r){ vec2 d=abs(q)-b+r; return length(max(d,0.))+min(max(d.x,d.y),0.)-r; }
+float smax(float a,float b,float k){ float h=max(k-abs(a-b),0.)/k; return max(a,b)+h*h*k*.25; }
+float cam(vec3 q){ if(camAcik<.5) return 50.;
+  float r=length(q.xz), y0=tabanBoy-.02, ust=tabanBoy+govde.y;
+  float d=yuv(vec2(r,q.y-(ust-6.)),vec2(govde.x,6.),govde.z);
+  d=abs(d+et*.5)-et*.5; if(govde.w>0.) d=smax(d,govde.w-r,.05);
+  return smax(d,y0-q.y,.03); }
+float taban(vec3 q){ float r=length(q.xz), R=govde.x+.17;
+  float a=yuv(vec2(r,q.y-(tabanBoy-.045)*.5),vec2(R,(tabanBoy-.045)*.5),.03);
+  float b=yuv(vec2(r,q.y-tabanBoy*.5),vec2(govde.x-et-.05,tabanBoy*.5),.02);
+  return min(a,b); }
+void eksen(int i, out vec3 X, out vec3 Yy, out vec3 Z){ float w=aletDon[i].x, t=aletDon[i].y; X=vec3(cos(w),0.,-sin(w)); vec3 on=vec3(sin(w),0.,cos(w)); Yy=vec3(0.,cos(t),0.)-sin(t)*on; Z=cos(t)*on+vec3(0.,sin(t),0.); }
+vec3 yerel(vec3 q,int i){ vec3 X,Yy,Z; eksen(i,X,Yy,Z); vec4 y=aletYer[i]; vec3 m=vec3(y.x,tabanBoy+y.y,y.z)+Yy*aletBoy[i].y; q-=m; return vec3(dot(q,X),dot(q,Yy),dot(q,Z)); }
+float alet(vec3 u,int i){ vec4 b=aletBoy[i]; float a=yuv(u.xy,b.xy,b.z), k=aletDon[i].z; vec2 w=vec2(a,abs(u.z)-k+.012); return length(max(w,0.))+min(max(w.x,w.y),0.)-.012; }
+float ayak(vec3 u,int i){ vec4 b=aletBoy[i]; vec3 d=abs(u-vec3(0.,-b.y,0.))-vec3(b.x*.42,.03,.12)+.012; return length(max(d,0.))+min(max(d.x,max(d.y,d.z)),0.)-.012; }
+vec2 kati(vec3 q){ vec2 h=vec2(taban(q),1.);
+  for(int i=0;i<aletSay;i++){ vec3 u=yerel(q,i); float t=alet(u,i); if(t<h.x) h=vec2(t,2.+float(i)); t=ayak(u,i); if(t<h.x) h=vec2(t,1.5); }
+  return h; }
+vec3 nCam(vec3 q){ vec2 e=vec2(5e-4,0.); return normalize(vec3(cam(q+e.xyy)-cam(q-e.xyy),cam(q+e.yxy)-cam(q-e.yxy),cam(q+e.yyx)-cam(q-e.yyx))); }
+vec3 nKati(vec3 q){ vec2 e=vec2(5e-4,0.); return normalize(vec3(kati(q+e.xyy).x-kati(q-e.xyy).x,kati(q+e.yxy).x-kati(q-e.yxy).x,kati(q+e.yyx).x-kati(q-e.yyx).x)); }
+float kutu(vec2 a, vec2 m, vec2 b, float yum){ vec2 d=abs(a-m)-b; return 1.-smoothstep(-yum,yum,max(d.x,d.y)); }
+// Kameranın gördüğü fon: yukarısı karanlık, ufukta ışık
+vec3 arka(vec3 d){ float az=atan(d.x,-d.z), yu=asin(clamp(d.y,-1.,1.));
+  if(sahne==0){ float a=exp(-pow(abs(az)/parilti.x,2.)), u=exp(-pow(abs(yu-parilti.w)/parilti.y,1.5)); float dar=exp(-pow(abs(yu)/.035,1.3))*exp(-pow(abs(az)/(parilti.x*.8),2.));
+    return gece+ufuk*(a*u*parilti.z+dar*parilti.z*.55); }
+  if(sahne==1){ float a=exp(-pow(abs(az)/parilti.x,2.)-pow(abs(yu-parilti.w)/parilti.y,2.)); return mix(zemin,ufuk,a*parilti.z); }
+  return mix(zemin,ufuk,smoothstep(.0,.5,yu)); }
+vec3 isiklar(vec3 d){
+  float az=atan(d.x,d.z), yu=asin(clamp(d.y,-1.,1.)), aa=abs(az), arkaAz=PI-aa;
+  float w=(1.-smoothstep(.50,.62,arkaAz))*(1.-smoothstep(.60,.80,yu));
+  vec3 k=vec3(0.), a=arka(d); vec2 h=vec2(az,yu);
+  if(sahne==0){ k=gece*1.4+ufuk*.05;
+    k+=vec3(1.,.985,.96)*pencere*kutu(h,vec2(-1.02,.62),vec2(.20,.50),.02);
+    k+=serit2*pencere*1.1*kutu(h,vec2(1.18,.42),vec2(.055,.66),.015);
+    k+=mix(vec3(1.),serit2,step(0.,az))*pencere*.95*kutu(vec2(arkaAz,yu),vec2(.86,.38),vec2(.10,.62),.03);
+    k+=vec3(.92,.96,1.)*tepe*smoothstep(.92,.985,d.y); }
+  else if(sahne==1){ k=zemin*.62; k*=mix(.20,1.,smoothstep(1.35,1.0,abs(aa-1.45)+.9));
+    k+=vec3(1.)*pencere*kutu(h,vec2(-1.02,.62),vec2(.20,.50),.02); k+=vec3(1.)*pencere*.8*kutu(h,vec2(1.18,.42),vec2(.055,.66),.015);
+    float yan=smoothstep(.62,.72,arkaAz)*(1.-smoothstep(1.15,1.3,arkaAz)); k=mix(k,zemin*.05,yan*.9);
+    k+=vec3(1.)*tepe*smoothstep(.92,.985,d.y); }
+  else { k=vec3(.80,.84,.90)*.75; float yan=smoothstep(.62,.74,arkaAz)*(1.-smoothstep(1.2,1.4,arkaAz))*(1.-smoothstep(.8,1.1,yu)); k=mix(k,vec3(.012),yan);
+    k+=vec3(1.)*pencere*kutu(h,vec2(-1.02,.62),vec2(.20,.50),.02); k+=vec3(1.)*pencere*.5*kutu(h,vec2(1.18,.42),vec2(.055,.66),.015); k+=vec3(1.)*tepe*smoothstep(.92,.985,d.y); }
+  return mix(k,a,w); }
+float fres(float c,float n1,float n2){ float s2=(n1/n2)*(n1/n2)*(1.-c*c); if(s2>=1.) return 1.; float t=sqrt(1.-s2); float a=(n1*c-n2*t)/(n1*c+n2*t), b=(n1*t-n2*c)/(n1*t+n2*c); return .5*(a*a+b*b); }
+vec3 kure(){ float u=r1()*2.-1., f=r1()*2.*PI; return vec3(sqrt(1.-u*u)*cos(f),sqrt(1.-u*u)*sin(f),u); }
+vec3 kos(vec3 n){ return normalize(n+kure()*.9999); }
+vec3 doku(int i, vec2 uv){ float t=aletYer[i].w; vec3 k= t<.5?textureLod(ekran0,uv,0.).rgb: t<1.5?textureLod(ekran1,uv,0.).rgb: t<2.5?textureLod(ekran2,uv,0.).rgb:textureLod(ekran3,uv,0.).rgb; return pow(k,vec3(2.2)); }
+vec3 izle(vec3 o, vec3 d){
+  vec3 g=vec3(1.), top=vec3(0.); bool ic=false, dagildi=false, ilkFon=true;
+  for(int b=0;b<28;b++){
+    float m=0., mal=0.; bool vur=false;
+    if(ic){ for(int i=0;i<110;i++){ float h=-cam(o+d*m); if(h<2e-4&&i>0){vur=true;break;} m+=max(h,3e-4); if(m>8.) break; } if(!vur) break; mal=100.; }
+    else { float yer=d.y<-1e-5?(-o.y/d.y):1e9;
+      for(int i=0;i<190;i++){ vec3 q=o+d*m; vec2 k=kati(q); float h2=cam(q); float h=min(k.x,h2); if(h<2.5e-4){ vur=true; mal=h2<k.x?100.:k.y; break; } m+=h; if(m>min(yer,18.)) break; }
+      if(!vur&&yer<400.){ m=yer; mal=0.; vur=true; }
+      if(!vur){ top+=g*isiklar(d); break; } }
+    vec3 q=o+d*m;
+    if(mal==100.){ vec3 n=nCam(q); if(ic) g*=exp(-m*vec3(.50,.20,.10)); vec3 nn=ic?-n:n; float ci=clamp(dot(-d,nn),0.,1.); float n1=ic?1.5:1., n2=ic?1.:1.5, F=fres(ci,n1,n2);
+      if(r1()<F){ d=reflect(d,nn); o=q+nn*8e-4; }
+      else { vec3 y=refract(d,nn,n1/n2); if(dot(y,y)<.5){ d=reflect(d,nn); o=q+nn*8e-4; } else { d=normalize(y); o=q-nn*8e-4; ic=!ic; } }
+      if(b>6){ float z=clamp(max(g.r,max(g.g,g.b)),.05,1.); if(r1()>z) break; g/=z; } continue; }
+    if(mal==0.){ // zemin: parlak yüzey
+      float ci=clamp(-d.y,0.,1.), F=clamp((.04+.96*pow(1.-ci,5.))*yansi,0.,1.);
+      if(r1()<F){ vec3 n=normalize(vec3(0.,1.,0.)+puruz*kure()*vec3(1.,.0,1.)); d=reflect(d,n); if(d.y<0.) d.y=-d.y; d=normalize(d); }
+      else { g*=zemin*(sahne==0?1.:.92); d=kos(vec3(0.,1.,0.)); dagildi=true; }
+      o=q+vec3(0.,1e-3,0.); }
+    else { vec3 n=nKati(q); float ci=clamp(dot(-d,n),0.,1.), F=.045+.955*pow(1.-ci,5.);
+      if(mal>=2.){ int i=int(mal-1.5); vec3 u=yerel(q,i); vec4 al=aletBoy[i];
+        if(u.z>aletDon[i].z-.006){ if(r1()<F*.8){ d=reflect(d,n); o=q+n*1e-3; continue; }
+          vec2 yr=al.xy-al.w; if(yuv(u.xy,yr,max(al.z-al.w,0.))<0.){ vec2 uv=vec2(u.x/yr.x*.5+.5,.5-u.y/yr.y*.5); top+=g*doku(i,uv)*isikGuc*aletDon[i].w*(dagildi?parla:1.); } else top+=g*.0015; break; }
+        if(r1()<.6){ g*=vec3(.50,.53,.60); d=normalize(reflect(d,n)+.10*kure()); if(dot(d,n)<0.) d=reflect(d,n); } else { g*=.03; d=kos(n); dagildi=true; } o=q+n*1e-3; }
+      else if(mal>1.2){ if(r1()<.7){ g*=vec3(.45,.48,.55); d=normalize(reflect(d,n)+.10*kure()); if(dot(d,n)<0.) d=reflect(d,n); } else { g*=.03; d=kos(n); dagildi=true; } o=q+n*1e-3; }
+      else { if(r1()<F*1.0){ d=normalize(reflect(d,n)+.05*kure()); if(dot(d,n)<0.) d=reflect(d,n); } else { g*=tabanRenk; d=kos(n); dagildi=true; } o=q+n*1e-3; } }
+    if(b>4){ float z=clamp(max(g.r,max(g.g,g.b)),.05,1.); if(r1()>z) break; g/=z; } }
+  return min(top,vec3(dagildi?4.:14.)); }
+void main(){
+  s=karistir(uint(gl_FragCoord.x)+uint(gl_FragCoord.y)*4096u+tohum*26699u)|1u; for(int i=0;i<4;i++) sonraki();
+  vec3 AX=vec3(1.,0.,0.), AZ=vec3(0.,sin(egim),cos(egim)), AY=vec3(0.,cos(egim),-sin(egim)); vec4 a=vec4(0.);
+  for(int i=0;i<${IC};i++){ vec2 px=(gl_FragCoord.xy+vec2(r1(),r1())-boy*.5)/boy.y*zoom; vec3 h=vec3(bakX,bakY,0.), goz=h+AZ*uzak; vec3 d=normalize(-AZ*uzak+AX*px.x+AY*px.y); a+=vec4(izle(goz,d),1.); }
+  c0=a; }`;
+  const derle = (k, f) => {
+    const q = gl.createProgram();
+    for (const [t, s] of [
+      [gl.VERTEX_SHADER, k],
+      [gl.FRAGMENT_SHADER, f],
+    ]) {
+      const h = gl.createShader(t);
+      gl.shaderSource(h, s);
+      gl.compileShader(h);
+      if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(h));
+      gl.attachShader(q, h);
+    }
+    gl.bindAttribLocation(q, 0, "a");
+    gl.linkProgram(q);
+    if (!gl.getProgramParameter(q, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(q));
+    return q;
+  };
+  const doku = (img) => {
+    const t = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    for (const [a, b] of [
+      [gl.TEXTURE_MIN_FILTER, gl.LINEAR],
+      [gl.TEXTURE_MAG_FILTER, gl.LINEAR],
+      [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE],
+      [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE],
+    ])
+      gl.texParameteri(gl.TEXTURE_2D, a, b);
+    return t;
+  };
+  const resim = (y) =>
+    new Promise((c, r) => {
+      const i = new Image();
+      i.onload = () => c(i);
+      i.onerror = () => r(new Error("resim yok " + y));
+      i.src = y;
+    });
+  try {
+    const bos = Object.assign(document.createElement("canvas"), { width: 4, height: 4 });
+    const adlar = (p.ekran ?? "").split(",").filter(Boolean);
+    const dokular = [];
+    for (let i = 0; i < 4; i++)
+      dokular.push(doku(adlar[i] ? await resim("/kaynak/sahne/ekranlar/" + adlar[i] + ".webp") : bos));
+    const iz = derle(KOSE, IZ);
+    const b = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    const fb = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+    const t = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA32F, G, Y);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+    gl.useProgram(iz);
+    const u = (n) => gl.getUniformLocation(iz, n);
+    const f1 = (n, v) => gl.uniform1f(u(n), v),
+      f3 = (n, h) => gl.uniform3fv(u(n), lin(h));
+    gl.viewport(0, 0, G, Y);
+    gl.uniform2f(u("boy"), G, Y);
+    gl.uniform1i(u("sahne"), say("sahne", 0));
+    f3("zemin", p.zemin ?? "0a0f1c");
+    f3("tabanRenk", p.taban ?? "0c0f16");
+    f3("gece", p.gece ?? "05080f");
+    f3("ufuk", p.ufuk ?? "2f6bff");
+    f3("serit2", p.serit ?? "9fc0ff");
+    for (const [k, v] of Object.entries({
+      zoom: 4.7,
+      bakX: 0,
+      bakY: 1.75,
+      uzak: 11,
+      isikGuc: 1,
+      parla: 2.5,
+      pencere: 7,
+      yansi: 1,
+      puruz: 0.05,
+      sondur: 0,
+      tepe: 3,
+      tabanBoy: 0.42,
+      et: 0.055,
+      camAcik: 1,
+    }))
+      f1(k, say(k.toLowerCase(), v));
+    f1("egim", (say("egim", 5) * Math.PI) / 180);
+    gl.uniform4f(u("parilti"), ...(p.parilti ?? "0.5,0.2,0.5,0.03").split(",").map(Number));
+    gl.uniform4f(u("govde"), say("r", 1.72), say("h", 3.25), say("omuz", 1.02), say("delik", 0.24));
+    // alet: [x, alt, z, doku, yarıEn, yarıBoy, köşe, çerçeve, dönüş°, yatma°, kalınlık, ışık]
+    const aletler = JSON.parse(p.alet ?? "[]");
+    gl.uniform1i(u("aletSay"), aletler.length);
+    aletler.forEach((a, i) => {
+      gl.uniform4f(u(`aletYer[${i}]`), a[0], a[1], a[2], a[3]);
+      gl.uniform4f(u(`aletBoy[${i}]`), a[4], a[5], a[6], a[7]);
+      gl.uniform4f(
+        u(`aletDon[${i}]`),
+        ((a[8] ?? 0) * Math.PI) / 180,
+        ((a[9] ?? 0) * Math.PI) / 180,
+        a[10] ?? 0.035,
+        a[11] ?? 1,
+      );
+    });
+    dokular.forEach((d, i) => {
+      gl.activeTexture(gl.TEXTURE0 + i);
+      gl.bindTexture(gl.TEXTURE_2D, d);
+      gl.uniform1i(u("ekran" + i), i);
+    });
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE);
+    gl.enable(gl.SCISSOR_TEST);
+    gl.scissor(0, 0, G, Y);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    const bas = performance.now(),
+      tek = new Float32Array(4),
+      N = Math.ceil(ORNEK / IC);
+    for (let n = 0; n < N; n++) {
+      gl.uniform1ui(u("tohum"), n + 1 + TOHUM * 100000);
+      for (let y = 0; y < Y; y += KARO)
+        for (let x = 0; x < G; x += KARO) {
+          gl.scissor(x, y, KARO, KARO);
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+        }
+      gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.FLOAT, tek);
+      if (n % 6 === 0) {
+        window.__ilerleme = (n / N).toFixed(2);
+        await new Promise((r) => setTimeout(r));
+      }
+    }
+    const A = new Float32Array(G * Y * 4);
+    gl.readPixels(0, 0, G, Y, gl.RGBA, gl.FLOAT, A);
+    // Doğrusal ışık değerleri 16 bit olarak iki PNG'de (yüksek ve düşük bayt): rötuş renk kaybı olmadan Python'da
+    const yaz = (f) => {
+      const im = new ImageData(G, Y),
+        D = im.data;
+      for (let y = 0; y < Y; y++)
+        for (let x = 0; x < G; x++) {
+          const i = ((Y - 1 - y) * G + x) * 4,
+            j = (y * G + x) * 4;
+          for (let k = 0; k < 3; k++) {
+            const v = Math.min(65535, Math.round(Math.sqrt(Math.max(0, A[i + k] / A[i + 3]) / 16) * 65535));
+            D[j + k] = f(v);
+          }
+          D[j + 3] = 255;
+        }
+      const c2 = document.createElement("canvas");
+      c2.width = G;
+      c2.height = Y;
+      c2.getContext("2d").putImageData(im, 0, 0);
+      return c2.toDataURL("image/png");
+    };
+    window.__sonuc = {
+      png: yaz((v) => v >> 8),
+      png2: yaz((v) => v & 255),
+      sn: ((performance.now() - bas) / 1000).toFixed(1),
+      hata: gl.getError(),
+    };
+  } catch (h) {
+    window.__hata = String(h?.message ?? h);
+  }
+</script>

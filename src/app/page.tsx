@@ -1,14 +1,12 @@
-import CagriBandi from "@/bilesenler/CagriBandi";
-import FiyatListesi from "@/bilesenler/FiyatListesi";
-import Giris from "@/bilesenler/Giris";
-import HizmetVitrini from "@/bilesenler/HizmetVitrini";
-import Isler from "@/bilesenler/Isler";
-import Manifesto from "@/bilesenler/Manifesto";
-import Serit from "@/bilesenler/Serit";
+import AnaSahne from "@/bilesenler/AnaSahne";
+import Cagri from "@/bilesenler/Cagri";
+import HizmetTahtasi from "@/bilesenler/HizmetTahtasi";
+import IslerDuvari from "@/bilesenler/IslerDuvari";
+import SorularBolumu from "@/bilesenler/SorularBolumu";
+import SurecSahnesi from "@/bilesenler/SurecSahnesi";
 import type { Metadata } from "next";
 import { SITE } from "@/site/ayarlar";
 import { REFERANSLAR } from "@/site/icerik";
-import { qrSvgUret } from "@/site/qr";
 import { jsonLd, sayfaMetasi, sayfaVerisi } from "@/site/seo";
 
 export const metadata: Metadata = sayfaMetasi({
@@ -18,9 +16,7 @@ export const metadata: Metadata = sayfaMetasi({
   tamBaslik: true,
 });
 
-export default async function AnaSayfa() {
-  const qrSvg = await qrSvgUret();
-
+export default function AnaSayfa() {
   const yapilandirilmisVeri = {
     "@context": "https://schema.org",
     "@graph": [
@@ -42,16 +38,13 @@ export default async function AnaSayfa() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(yapilandirilmisVeri) }} />
-      {/* Ana sayfada 3B fanus yok (17 Aralık 2026, Yusuf: "zayıf duruyor, yerine bir şey istemiyorum").
-          Bütün sayfa kâğıt üstünde; tek koyu blok fiyat tahtası (kendi data-zemin="koyu"su) */}
-      <main id="icerik" data-zemin="acik">
-        <Giris />
-        <Manifesto />
-        <Serit />
-        <HizmetVitrini qrSvg={qrSvg} />
-        <Isler />
-        <FiyatListesi />
-        <CagriBandi />
+      <main id="icerik">
+        <AnaSahne />
+        <IslerDuvari />
+        <HizmetTahtasi />
+        <SurecSahnesi />
+        <SorularBolumu />
+        <Cagri />
       </main>
     </>
   );

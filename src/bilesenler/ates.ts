@@ -1,18 +1,15 @@
 /*
-  İşaretin içindeki ateş (24 Aralık 2026, Yusuf: düz alev yerine ateş). Küçük bir 2B tuvale (140 x 180 nokta) her
-  karede piksel piksel çizilir, CSS büyütür. Yöntem: damla biçimli bir gövdenin "ısısı" hesaplanır; yukarı akan
+  Fanusun içindeki ateş (24 Aralık 2026, Yusuf: düz alev yerine ateş). Küçük bir 2B tuvale her karede piksel piksel
+  çizilir, CSS büyütür. Yöntem: damla biçimli bir gövdenin "ısısı" hesaplanır; yukarı akan
   gürültü gövdeyi kıvırır ve üstünü dillere böler; ısı renge çevrilir (kenar mor, gövde mavi, taban beyaz-mavi).
 
   Yük: WebGL ve görsel yok. Döngü yalnız ateş yanarken döner; kimse dokunmadıysa hiçbir şey çalışmaz.
 */
 
-// Tuval işaretin 14 x 18 em'lik yerini kaplar (globals.css › .isaret-ates); 1 em = 10 nokta
-const NOKTA = 10;
-const EN = 14 * NOKTA;
-const BOY = 18 * NOKTA;
-/** Ateşin tabanı: ışık noktasının merkezi, tuvalin üstünden em olarak. */
+// Tuval 14 x 18 birimdir (fanus.css › .fanus-ates); bir birim `nokta` piksel
+/** Ateşin tabanı: ışık noktasının merkezi, tuvalin üstünden birim olarak. */
 const TABAN = 14.67;
-/** Dillerin ulaştığı en büyük yükseklik (em). */
+/** Dillerin ulaştığı en büyük yükseklik (birim). */
 const YUKSEKLIK = 14.2;
 
 /** Isıya göre renk durakları: [ısı, kırmızı, yeşil, mavi]. */
@@ -60,7 +57,10 @@ function gurultu(x: number, y: number) {
   return a * (1 - fy) + b * fy;
 }
 
-export function atesKur(tuval: HTMLCanvasElement) {
+/** `nokta`: birim başına piksel. 10 → 140 x 180 (karede ~1,2 ms); büyüdükçe keskinleşir, işi karesiyle artar. */
+export function atesKur(tuval: HTMLCanvasElement, nokta = 10) {
+  const EN = 14 * nokta;
+  const BOY = 18 * nokta;
   let c: CanvasRenderingContext2D | null = null;
   let resim: ImageData;
   let renkler: Uint8ClampedArray;
@@ -76,7 +76,7 @@ export function atesKur(tuval: HTMLCanvasElement) {
     veri.fill(0);
     const yukseklik = YUKSEKLIK * (0.25 + 0.75 * guc);
     for (let satir = 0; satir < BOY; satir++) {
-      const y = (TABAN - satir / NOKTA) / yukseklik; // 0 taban, 1 uç
+      const y = (TABAN - satir / nokta) / yukseklik; // 0 taban, 1 uç
       if (y < -0.16 || y > 1) continue;
       const yukari = Math.max(y, 0);
       const genislik = 1.15 * guc * Math.sqrt(Math.min(1, (y + 0.16) / 0.34)) * Math.pow(1 - yukari, 0.38) + 0.001;
@@ -85,7 +85,7 @@ export function atesKur(tuval: HTMLCanvasElement) {
       const ucSonmesi = Math.min(1, (1 - yukari) / 0.2);
       const soguma = yukari * 0.95 + Math.max(0, -y) * 6; // uçta ve ışık noktasının altında soğur
       for (let sutun = 0; sutun < EN; sutun++) {
-        const x = (sutun / NOKTA - 7) / 4 - savrulma;
+        const x = (sutun / nokta - 7) / 4 - savrulma;
         if (Math.abs(x) > genislik + kivrim) continue;
         const n1 = gurultu(x * 1.5 + 11, y * 2.6 + saat * 2.4);
         const n2 = gurultu(x * 3.4 + 37, y * 5 + saat * 4);

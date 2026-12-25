@@ -1,8 +1,9 @@
 import Link from "next/link";
 import type { RehberBolumu } from "@/site/rehber";
+import Tablo from "./Tablo";
 
 /** Metindeki "[bağlantı metni](/yol)" parçalarını site içi bağlantıya çevirir. */
-function Satir({ metin }: { metin: string }) {
+export function Satir({ metin }: { metin: string }) {
   const parcalar = metin.split(/(\[[^\]]+\]\(\/[^)]*\))/g);
   return (
     <>
@@ -10,11 +11,7 @@ function Satir({ metin }: { metin: string }) {
         const eslesme = parca.match(/^\[([^\]]+)\]\((\/[^)]*)\)$/);
         if (!eslesme) return parca;
         return (
-          <Link
-            key={i}
-            href={eslesme[2]!}
-            className="text-vurgu underline decoration-current/35 underline-offset-4 transition-colors hover:decoration-current"
-          >
+          <Link key={i} href={eslesme[2]!}>
             {eslesme[1]}
           </Link>
         );
@@ -23,36 +20,34 @@ function Satir({ metin }: { metin: string }) {
   );
 }
 
-/** Rehber yazısının gövdesi: her bölüm bir H2, paragraflar ve isteğe bağlı madde listesi. */
+/** Rehber yazısının bölümleri: H2, paragraflar, isteğe bağlı madde listesi ve tablo. */
 export default function RehberMetni({ bolumler }: { bolumler: RehberBolumu[] }) {
-  return (
-    <div className="grid gap-12 md:gap-16">
-      {bolumler.map((b, i) => (
-        <section key={b.baslik} aria-labelledby={`bolum-${i}`}>
-          <h2 id={`bolum-${i}`} data-belir className="ara-baslik">
-            {b.baslik}
-          </h2>
-          <div className="mt-5 grid gap-4 text-lg leading-relaxed text-krem">
-            {b.paragraflar.map((p, j) => (
-              <p key={j}>
-                <Satir metin={p} />
-              </p>
-            ))}
-          </div>
-          {b.maddeler && (
-            <ul className="mt-5 grid gap-3 text-lg leading-relaxed text-krem">
-              {b.maddeler.map((m, j) => (
-                <li key={j} className="flex gap-3.5">
-                  <span aria-hidden="true" className="mt-[0.7em] size-1.5 shrink-0 rounded-full bg-vurgu" />
-                  <span>
-                    <Satir metin={m} />
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
+  return bolumler.map((b, i) => (
+    <section key={b.baslik} id={`bolum-${i + 1}`} aria-labelledby={`bolum-${i + 1}-baslik`}>
+      <h2 id={`bolum-${i + 1}-baslik`} className="baslik">
+        {b.baslik}
+      </h2>
+      {b.paragraflar.map((p) => (
+        <p key={p}>
+          <Satir metin={p} />
+        </p>
       ))}
-    </div>
-  );
+      {b.maddeler && (
+        <ul className="liste">
+          {b.maddeler.map((m) => (
+            <li key={m}>
+              <Satir metin={m} />
+            </li>
+          ))}
+        </ul>
+      )}
+      {b.tablo && (
+        <Tablo
+          etiket={b.tablo.ad}
+          basliklar={b.tablo.basliklar}
+          satirlar={b.tablo.satirlar.map((satir) => satir.map((h) => <Satir key={h} metin={h} />))}
+        />
+      )}
+    </section>
+  ));
 }

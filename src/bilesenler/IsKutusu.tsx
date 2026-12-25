@@ -1,0 +1,83 @@
+import type { CSSProperties } from "react";
+import Link from "next/link";
+import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
+import type { Referans } from "@/site/icerik";
+import EkranGorseli from "./EkranGorseli";
+
+const kaydir = (yuzde: number) => ({ "--kay": yuzde }) as CSSProperties;
+
+/**
+ * Yayındaki bir iş: üstte adı ve türü, altında sitenin gerçek ekranı. Ekran, sayfa kaydıkça kutunun içinde de kayar
+ * (bolumler.css › .is-kay). `bicim`: "genis" ve "tam" bilgisayar ekranını, "dar" telefon ekranını, "uc" uygulamanın üç
+ * ekranını gösterir. Yana kayan dar duvarda ilk üçü telefon ekranına döner.
+ */
+export default function IsKutusu({
+  is,
+  bicim,
+  baslikSeviyesi: Baslik = "h3",
+  className = "",
+}: {
+  is: Referans;
+  bicim: "genis" | "tam" | "dar" | "uc";
+  baslikSeviyesi?: "h2" | "h3";
+  className?: string;
+}) {
+  const telefon = is.uygulama?.[0] ?? is.telefon;
+  return (
+    <article className={`is-kutu is-${bicim} ${className}`}>
+      <div className="is-isim">
+        <Baslik className="baslik-3">
+          <Link href={`/isler#${is.kod}`} className="kutu-bag">
+            {is.ad}
+          </Link>
+        </Baslik>
+        <p>{is.tur}</p>
+        <ArrowUpRight size={24} weight="bold" aria-hidden="true" className="is-ok" />
+      </div>
+      <div className="is-sahne">
+        {(bicim === "genis" || bicim === "tam") && is.masaustu && (
+          <div className="is-masaustu is-kay" style={kaydir(bicim === "tam" ? 22 : 32)}>
+            <EkranGorseli
+              bicim="masaustu"
+              yol={is.masaustu}
+              boyut={
+                bicim === "tam"
+                  ? "(min-width: 48rem) 100vw, 1px"
+                  : "(min-width: 64rem) 66vw, (min-width: 48rem) 100vw, 1px"
+              }
+              alt={`${is.ad} sitesinin bilgisayardaki görünümü`}
+            />
+          </div>
+        )}
+        {bicim === "uc" && is.uygulama ? (
+          <UcEkran ekranlar={is.uygulama} />
+        ) : (
+          telefon && (
+            <div className="is-dar-ekran">
+              {/* Uygulamanın ekran görüntüsü tek ekran boyunda: az kayar */}
+              <div className="is-kay" style={kaydir(is.uygulama ? 9 : 26)}>
+                <EkranGorseli
+                  bicim={is.uygulama ? "uygulama" : "telefon"}
+                  yol={telefon.yol}
+                  boyut="(min-width: 64rem) 20vw, 60vw"
+                  alt={telefon.aciklama}
+                />
+              </div>
+            </div>
+          )
+        )}
+      </div>
+    </article>
+  );
+}
+
+/** Mobil uygulamanın mağazadaki ekranları: geniş ekranda basamaklı üç telefon, dar ekranda yana kayar */
+export function UcEkran({ ekranlar }: { ekranlar: NonNullable<Referans["uygulama"]> }) {
+  return (
+    <div className="uc-ekran kaydirma-gizli">
+      {ekranlar.map((e) => (
+        <EkranGorseli key={e.yol} bicim="uygulama" yol={e.yol} boyut="(min-width: 64rem) 24vw, 60vw" alt={e.aciklama} />
+      ))}
+    </div>
+  );
+}

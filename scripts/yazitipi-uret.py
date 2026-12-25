@@ -1,26 +1,16 @@
-# Sitenin yazı tiplerini küçültür: yalnız sitede kullanılan karakterler ve eksen aralıkları kalır.
+# Sitenin yazı tiplerini üretir: tek aile, üç dosya (Pathway Extreme).
 #
 #   python scripts/yazitipi-uret.py        (gerekli: pip install fonttools brotli)
 #
-# Kaynak: kaynak/yazitipi/*.woff2 (Google Fonts'un next/font ile indirdiği latin ve latin-ext dosyaları; SIL OFL).
+# Kaynak: kaynak/yazitipi/pathway-<optik boy>-<kalınlık>.ttf (SIL Open Font License 1.1, lisans metni aynı klasörde
+# OFL.txt).
+#   Fanus Başlık  Pathway Extreme SemiBold'un büyük boy çizimi (120 punto): ince boğumlar, sıkı aralık
+#   Fanus Metin   küçük boy çizimi (14 punto), Regular (400) ve SemiBold (600)
+#
 # Çıktılar (elle düzenlenmez, bu betik yazar):
-#   public/yazitipi/<ad>-<parça>.<özet>.woff2  dosya adında içerik özeti: tarayıcı bir yıl önbellekte tutar,
-#                                             dosya değişince adı da değişir (next.config.ts › headers)
-#   src/app/yazitipleri.css                   @font-face kuralları, yedek yazı tipi ölçüleri, --font-* değişkenleri
-#   src/site/yazitipleri.ts                   açılışta ön yüklenen dosyalar (layout.tsx)
-# Her aile iki dosya: "latin" (ASCII, Latin-1, ı, tipografik işaretler) ve "tr" (Ğ ğ İ Ş ş ₺); CSS ikisini
-# unicode-range ile tek aile gibi birleştirir.
-#
-# Neden (26 Ekim 2026): Google'ın dosyaları bütün eksenleri ve yüzlerce kullanılmayan karakteri taşıyordu (açılışta
-# 269 KB). Telefonda bu baytlar ilk çizimle yarışıyordu (PageSpeed). Şimdi ~104 KB.
-#
-# Eksenler sitedeki kullanıma göre (globals.css ve bileşenler):
-#   Bricolage Grotesque  wght 500-700, wdth 85-100, opsz 96'ya sabit (başlıkların hepsi opsz 96; ekseni aralıkta tutmak
-#                        dosyayı 61 KB'tan 105 KB'a çıkarıyor). Logo ayrı: "bricolage-logo" yalnız f a n u s o t
-#                        harfleri, logonun kendi ayarında (opsz 22, wght 600, wdth 100); logo eskisiyle birebir aynı.
-#   Geist                wght 400-700
-#   Geist Mono           wght 400-600
-# Yeni bir kalınlık, genişlik ya da Latin dışı karakter kullanılırsa aralıklar genişletilip betik yeniden çalıştırılır.
+#   public/yazitipi/<ad>.<özet>.woff2   dosya adında içerik özeti: tarayıcı bir yıl önbellekte tutar
+#   src/app/yazitipleri.css             @font-face kuralları, yedek yazı tipi ölçüleri, --yt-* değişkenleri
+#   src/site/yazitipleri.ts             açılışta ön yüklenen dosyalar (layout.tsx)
 
 import hashlib
 import io
@@ -29,170 +19,132 @@ from pathlib import Path
 
 from fontTools import subset
 from fontTools.ttLib import TTFont
-from fontTools.varLib import instancer
 
 KOK = Path(__file__).resolve().parent.parent
 KAYNAK = KOK / "kaynak" / "yazitipi"
 CIKTI = KOK / "public" / "yazitipi"
 CSS = KOK / "src" / "app" / "yazitipleri.css"
 TS = KOK / "src" / "site" / "yazitipleri.ts"
-YENI_SATIR = "\n"
+SATIR = "\n"
+
+BASLIK = "pathway-120pt-600"
+METIN = [(400, "pathway-14pt-400"), (600, "pathway-14pt-600")]
 
 
 def aralik(bas, son):
     return list(range(bas, son + 1))
 
 
-# latin: ASCII, Latin-1 (Ç Ö Ü ç ö ü â © · ...), ı, Œ œ, tire ve tırnaklar, • …, ‰, ‹ ›, €, ™, ↑ ↓, eksi
-LATIN = (
+# ASCII, Latin-1, Türkçe harfler, tire ve tırnaklar, … • ₺ € ™, oklar, eksi ve çarpı
+KARAKTERLER = (
     aralik(0x20, 0x7E)
     + aralik(0xA0, 0xFF)
-    + [0x131, 0x152, 0x153]
-    + aralik(0x2010, 0x2027)
-    + [0x2030, 0x2039, 0x203A, 0x20AC, 0x2122, 0x2191, 0x2193, 0x2212]
+    + [0x11E, 0x11F, 0x130, 0x131, 0x15E, 0x15F, 0x20BA, 0x20AC, 0x2122]
+    + [0x2010, 0x2011, 0x2012, 0x2013, 0x2018, 0x2019, 0x201A, 0x201C, 0x201D, 0x201E, 0x2022, 0x2026, 0x2032, 0x2033]
+    + [0x2190, 0x2191, 0x2192, 0x2193, 0x2212]
 )
-# tr: Türkçeye özgü ve latin-ext dosyasında duranlar: Ğ ğ İ Ş ş, Türk lirası
-TR = [0x11E, 0x11F, 0x130, 0x15E, 0x15F, 0x20BA]
-
-# (dosya adı, CSS aile adı, eksenler, @font-face tanımı, yedek yazı tipi ölçüleri)
-# Yedek ölçüler next/font'un ürettiğiyle aynı: yazı tipi gelmeden Arial bu oranlarla çizilir, gelince satırlar kaymaz.
-AILELER = [
-    (
-        "bricolage",
-        "Bricolage",
-        {"wght": (500, 700), "wdth": (85, 100), "opsz": 96},
-        ["font-weight: 500 700;", "font-stretch: 85% 100%;"],
-        ["ascent-override: 88.21%;", "descent-override: 25.61%;", "line-gap-override: 0%;", "size-adjust: 105.43%;"],
-    ),
-    (
-        "geist",
-        "Geist",
-        {"wght": (400, 700)},
-        ["font-weight: 400 700;"],
-        ["ascent-override: 95.94%;", "descent-override: 28.16%;", "line-gap-override: 0%;", "size-adjust: 104.76%;"],
-    ),
-    (
-        "geist-mono",
-        "Geist Mono",
-        {"wght": (400, 600)},
-        ["font-weight: 400 600;"],
-        ["ascent-override: 74.67%;", "descent-override: 21.92%;", "line-gap-override: 0%;", "size-adjust: 134.59%;"],
-    ),
-]
+# Başlıkta daha az harf yeter: ASCII, Türkçe harfler, şapkalılar, tırnak ve tireler, · ₺ × (dosya üçte bir küçülür)
+BASLIK_KARAKTERLERI = (
+    aralik(0x20, 0x7E)
+    + [0xA0, 0xB7, 0xD7, 0xC2, 0xC7, 0xCE, 0xD6, 0xDB, 0xDC, 0xE2, 0xE7, 0xE9, 0xEE, 0xF6, 0xFB, 0xFC]
+    + [0x11E, 0x11F, 0x130, 0x131, 0x15E, 0x15F, 0x20BA, 0x2013, 0x2019, 0x201C, 0x201D, 0x2026, 0x2212]
+)
+# Yedek yazı tipi (Arial) ölçüsü için ortalama Türkçe metin
+ORNEK = "Web sitesi, e-ticaret ve özel yazılım. İşinizi yürüten yazılımı kurar, yayında tutarız; fiyatı baştan söyleriz."
 
 
-def unicode_araligi(kodlar):
-    """[0x20, 0x21, ..., 0x7E] -> "U+0020-007E" biçiminde, ardışıkları birleştirerek."""
-    kodlar = sorted(set(kodlar))
-    parcalar = []
-    bas = kodlar[0]
-    for i, kod in enumerate(kodlar):
-        son_mu = i == len(kodlar) - 1
-        if son_mu or kodlar[i + 1] != kod + 1:
-            parcalar.append(f"U+{bas:04X}" + (f"-{kod:04X}" if kod != bas else ""))
-            if not son_mu:
-                bas = kodlar[i + 1]
-    return ", ".join(parcalar)
-
-
-def uret(kaynak, ad, eksenler, karakterler):
-    """Eksenleri daraltır, karakterleri süzer, woff2 olarak içerik özetli adla yazar; dosya yolunu döndürür."""
-    font = TTFont(kaynak)
-    font = instancer.instantiateVariableFont(font, eksenler)
-    # Daraltılmış yazı tipi yeniden okunur: aynı nesnede alt kümeye geçince değişken glif tablosu eski glif adlarını arıyor
-    ara = io.BytesIO()
-    font.save(ara)
-    ara.seek(0)
-    font = TTFont(ara)
+def altkume(font, ozellikler, karakterler=KARAKTERLER):
     secenek = subset.Options()
-    secenek.layout_features = ["*"]  # kerning, bitişik harfler, Türkçe yerel biçimler kalsın
-    secenek.hinting = False  # web'de woff2 için gereksiz
+    secenek.layout_features = ozellikler
+    secenek.hinting = False
+    secenek.glyph_names = True
+    secenek.notdef_outline = True
     secenek.name_IDs = ["*"]
+    secenek.drop_tables += ["DSIG"]
     alt = subset.Subsetter(options=secenek)
     alt.populate(unicodes=karakterler)
     alt.subset(font)
+    ara = io.BytesIO()
+    font.save(ara)
+    ara.seek(0)
+    return TTFont(ara)
+
+
+def yaz(font, ad):
     font.flavor = "woff2"
     ara = io.BytesIO()
     font.save(ara)
     veri = ara.getvalue()
     dosya = CIKTI / f"{ad}.{hashlib.sha256(veri).hexdigest()[:8]}.woff2"
     dosya.write_bytes(veri)
-    return dosya
+    print(f"{dosya.name:36} {len(veri) / 1024:6.1f} KB")
+    return f"/yazitipi/{dosya.name}"
+
+
+def en(font, metin):
+    esleme, olcu, birim = font.getBestCmap(), font["hmtx"], font["head"].unitsPerEm
+    return sum(olcu[esleme[ord(h)]][0] for h in metin if ord(h) in esleme) / birim
+
+
+def yedek(font, aile, arial):
+    """Yazı tipi gelmeden Arial bu oranlarla çizilir; gelince satır boyu ve yüksekliği aynı kalır."""
+    birim = font["head"].unitsPerEm
+    oran = en(font, ORNEK) / en(arial, ORNEK)
+    ust, alt = font["hhea"].ascent / birim / oran, -font["hhea"].descent / birim / oran
+    return [
+        f'font-family: "{aile} Yedek";',
+        'src: local("Arial");',
+        f"ascent-override: {ust * 100:.2f}%;",
+        f"descent-override: {alt * 100:.2f}%;",
+        "line-gap-override: 0%;",
+        f"size-adjust: {oran * 100:.2f}%;",
+    ]
 
 
 def kural(satirlar):
-    return YENI_SATIR.join(["@font-face {"] + [f"  {s}" for s in satirlar] + ["}"])
+    return SATIR.join(["@font-face {"] + [f"  {s}" for s in satirlar] + ["}"])
 
 
 def main():
     CIKTI.mkdir(parents=True, exist_ok=True)
     for eski in CIKTI.glob("*.woff2"):
         eski.unlink()
+    arial = TTFont("C:/Windows/Fonts/arial.ttf")
     kurallar, onyukle = [], []
-    toplam = {"once": 0, "sonra": 0}
 
-    def kaydet(dosya, once=0):
-        boyut = dosya.stat().st_size
-        toplam["once"] += once
-        toplam["sonra"] += boyut
-        print(f"{dosya.name:40} {once or '':>8} -> {boyut:>7} bayt")
-        adres = f"/yazitipi/{dosya.name}"
-        onyukle.append(adres)
-        return adres
-
-    for ad, aile, eksenler, tanim, yedek in AILELER:
-        for parca, kaynak_ad, karakterler in (("latin", "latin", LATIN), ("tr", "latin-ext", TR)):
-            kaynak = KAYNAK / f"{ad}-{kaynak_ad}.woff2"
-            adres = kaydet(uret(kaynak, f"{ad}-{parca}", eksenler, karakterler), kaynak.stat().st_size)
-            kurallar.append(
-                kural(
-                    [f'font-family: "{aile}";', f'src: url("{adres}") format("woff2");']
-                    + tanim
-                    + ["font-display: swap;", f"unicode-range: {unicode_araligi(karakterler)};"]
-                )
-            )
-        kurallar.append(kural([f'font-family: "{aile} Fallback";', 'src: local("Arial");'] + yedek))
-
-    # Logo: "fanussoft" yazısı, 22 px'te optik boy 22 (Logo.tsx › .logo-yazi); sabit tek bir çizim
-    harfler = [ord(c) for c in "fanusot"]
-    adres = kaydet(uret(KAYNAK / "bricolage-latin.woff2", "bricolage-logo", {"opsz": 22, "wght": 600, "wdth": 100}, harfler))
+    ozellikler = ["kern", "tnum", "lnum", "locl", "calt", "liga"]
+    adres = yaz(altkume(TTFont(KAYNAK / f"{BASLIK}.ttf"), ozellikler, BASLIK_KARAKTERLERI), "fanus-baslik")
+    onyukle.append(adres)
     kurallar.append(
-        kural(
-            ['font-family: "Bricolage Logo";', f'src: url("{adres}") format("woff2");', "font-weight: 600;"]
-            + ["font-display: swap;", f"unicode-range: {unicode_araligi(harfler)};"]
-        )
+        kural(['font-family: "Fanus Başlık";', f'src: url("{adres}") format("woff2");', "font-weight: 600;", "font-display: swap;"])
     )
+    kurallar.append(kural(yedek(TTFont(KAYNAK / f"{BASLIK}.ttf"), "Fanus Başlık", arial)))
 
-    degiskenler = YENI_SATIR.join(
-        [
-            ":root {",
-            '  --font-bricolage: "Bricolage", "Bricolage Fallback";',
-            '  --font-geist: "Geist", "Geist Fallback";',
-            '  --font-geist-mono: "Geist Mono", "Geist Mono Fallback";',
-            "}",
-        ]
+    for kalinlik, dosya in METIN:
+        adres = yaz(altkume(TTFont(KAYNAK / f"{dosya}.ttf"), ozellikler), f"fanus-metin-{kalinlik}")
+        onyukle.append(adres)
+        kurallar.append(
+            kural(
+                ['font-family: "Fanus Metin";', f'src: url("{adres}") format("woff2");', f"font-weight: {kalinlik};"]
+                + ["font-display: swap;"]
+            )
+        )
+    kurallar.append(kural(yedek(TTFont(KAYNAK / "pathway-14pt-400.ttf"), "Fanus Metin", arial)))
+
+    not_ = "Bu dosyayı scripts/yazitipi-uret.py yazar; elle düzenlemeyin."
+    degisken = SATIR.join(
+        [":root {", '  --yt-baslik: "Fanus Başlık", "Fanus Başlık Yedek";', '  --yt-metin: "Fanus Metin", "Fanus Metin Yedek";', "}"]
     )
-    CSS.write_text(
-        "/* Bu dosyayı scripts/yazitipi-uret.py yazar; elle düzenlemeyin. */"
-        + YENI_SATIR * 2
-        + (YENI_SATIR * 2).join(kurallar + [degiskenler])
-        + YENI_SATIR,
-        encoding="utf-8",
-    )
+    CSS.write_text(f"/* {not_} */{SATIR * 2}" + (SATIR * 2).join(kurallar + [degisken]) + SATIR, encoding="utf-8", newline="\n")
     TS.write_text(
-        YENI_SATIR.join(
-            [
-                "// Bu dosyayı scripts/yazitipi-uret.py yazar; elle düzenlemeyin.",
-                "// Açılışta ön yüklenen yazı tipi dosyaları (layout.tsx).",
-                "export const YAZI_TIPI_DOSYALARI = [",
-                *[f'  "{a}",' for a in onyukle],
-                "];",
-                "",
-            ]
+        SATIR.join(
+            [f"// {not_}", "// Açılışta ön yüklenen yazı tipi dosyaları (layout.tsx).", "export const YAZI_TIPI_DOSYALARI = ["]
+            + [f'  "{a}",' for a in onyukle]
+            + ["];", ""]
         ),
         encoding="utf-8",
+        newline="\n",
     )
-    print(f"{'toplam':40} {toplam['once']:>8} -> {toplam['sonra']:>7} bayt")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,692 @@
+/* Ana sayfanın bölümleri ve iç sayfalarda da kullanılan parçalar (sahne: sahne.css) */
+
+/* Bölüm başı: solda büyük başlık, sağda kısa metin ve bağlantı; ikisi alttan hizalı */
+.bas {
+  display: grid;
+  gap: 1.5rem 4rem;
+  align-items: end;
+}
+@media (min-width: 64rem) {
+  .bas {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+  }
+}
+
+/* ------------------------------------------------------------------ İşler duvarı (IslerDuvari.tsx, IsKutusu.tsx):
+   aralarında tek piksel çizgi olan kutular; her kutuda sitenin gerçek ekranı, sayfa kaydıkça kendi içinde de kayar.
+   Kutular `overflow: clip` ile kırpılır: `hidden` kaydırma kabı sayılır ve hareketin zaman çizelgesini durdurur. */
+.duvar {
+  display: grid;
+  gap: 1px;
+  background: var(--color-cizgi);
+  border-block: 1px solid var(--color-cizgi);
+}
+.is-kutu {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--color-zemin);
+}
+.is-isim {
+  padding: 1.375rem 4rem 1.375rem 1.5rem;
+  transition: background-color 0.25s;
+}
+.is-isim p {
+  margin-top: 0.25rem;
+  color: var(--color-soluk);
+  transition: color 0.25s;
+}
+.is-ok {
+  position: absolute;
+  top: 1.625rem;
+  right: 1.5rem;
+  transition: transform 0.35s var(--ease-yay);
+}
+.is-kutu:hover .is-isim,
+.is-kutu:focus-within .is-isim {
+  background: #1f55e6;
+  color: #ffffff;
+}
+.is-kutu:hover .is-isim p,
+.is-kutu:focus-within .is-isim p {
+  color: #ffffff;
+}
+.is-kutu:hover .is-ok {
+  transform: translate(0.25rem, -0.25rem);
+}
+.is-sahne {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  overflow: clip;
+  /* Yalnız telefon ekranı gösteren kutularda görünür: fanus sahnesinin ufku */
+  background: linear-gradient(#030716, #0d2b8f 20%, #2a63ff 44%, #1a3fb0 44%, #07112e 80%, #04070f);
+}
+.is-sahne img {
+  width: 100%;
+}
+.is-masaustu {
+  position: absolute;
+  inset: 0 0 auto;
+}
+.is-dar-ekran {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  overflow: hidden;
+  overflow: clip;
+  background: #04070f;
+  box-shadow: 0 0 0 0.375rem #04070f;
+  transform: translateX(-50%);
+}
+/* Uygulamanın üç ekranı: geniş ekranda basamaklı durur, dar ekranda yana kayar */
+.uc-ekran {
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+}
+.uc-ekran img {
+  outline: 0.375rem solid #04070f;
+}
+@media (min-width: 48rem) {
+  .uc-ekran {
+    position: absolute;
+    inset: 0;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 3.5%;
+  }
+  .uc-ekran picture {
+    width: min(25%, 25rem);
+    margin-top: 5%;
+  }
+  .uc-ekran picture + picture {
+    margin-top: 9%;
+  }
+  .uc-ekran picture + picture + picture {
+    margin-top: 13%;
+  }
+}
+@media (max-width: 47.99rem) {
+  .uc-ekran {
+    gap: 1.75rem;
+    overflow-x: auto;
+    padding: 2.5rem 1.75rem 0;
+    scroll-snap-type: x proximity;
+  }
+  .uc-ekran picture {
+    flex: 0 0 62%;
+    scroll-snap-align: center;
+  }
+}
+@media (min-width: 64rem) {
+  .duvar {
+    grid-template-columns: repeat(12, 1fr);
+  }
+  .is-kutu {
+    view-timeline: --is block;
+  }
+  .is-ilk .is-isim {
+    padding-left: max(2.5rem, calc(50vw - 55rem));
+  }
+  .is-son .is-ok {
+    right: max(2.5rem, calc(50vw - 55rem));
+  }
+  .is-sahne {
+    min-height: min(44vw, 50rem);
+  }
+  .is-tam .is-sahne {
+    min-height: min(46vw, 54rem);
+  }
+  .is-genis .is-dar-ekran,
+  .is-tam .is-dar-ekran {
+    display: none;
+  }
+  .is-dar .is-dar-ekran {
+    width: 62%;
+    height: 90%;
+  }
+}
+@media (max-width: 63.99rem) {
+  /* Telefon ve tablet: kutular yana kayar, her birinde sitenin telefondaki hâli */
+  .duvar {
+    grid-auto-flow: column;
+    grid-auto-columns: min(80%, 24rem);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    view-timeline: --is block;
+  }
+  /* Tek iş gösteren duvarda (hizmet sayfası) kutu ekranın enini kaplar */
+  .duvar-tek {
+    grid-auto-columns: 100%;
+  }
+  .is-kutu {
+    scroll-snap-align: start;
+  }
+  .is-isim {
+    padding: 1.125rem 3.25rem 1.125rem 1.25rem;
+  }
+  .is-ok {
+    top: 1.375rem;
+    right: 1.25rem;
+  }
+  .is-sahne {
+    flex: none;
+    height: min(116vw, 34rem);
+  }
+  .is-masaustu {
+    display: none;
+  }
+  .is-dar-ekran {
+    width: 74%;
+    height: 90%;
+  }
+}
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  /* Tablet: iki iş yan yana sığar; tek işte sitenin bilgisayardaki hâli görünür */
+  .duvar-iki {
+    grid-auto-columns: calc(50% - 0.5px);
+  }
+  .is-ilk .is-isim {
+    padding-left: 2rem;
+  }
+  .duvar-tek .is-masaustu {
+    display: block;
+  }
+  .duvar-tek .is-genis .is-dar-ekran {
+    display: none;
+  }
+}
+@media (min-width: 48rem) {
+  /* Tasarım aracı: solda bilgisayar, sağda telefon ekranı */
+  .is-arac .is-masaustu {
+    inset: 4.5rem auto auto 0;
+    width: 71%;
+  }
+  .is-arac .is-dar-ekran {
+    left: auto;
+    right: 5%;
+    width: min(19%, 21rem);
+    height: 82%;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .is-kay {
+      animation: is-kay linear both;
+      animation-timeline: --is;
+      animation-range: entry 60% exit 60%;
+    }
+  }
+}
+@keyframes is-kay {
+  to {
+    transform: translateY(calc(var(--kay, 30) * -1%));
+  }
+}
+
+/* ------------------------------------------------------------------ Fiyat tahtası (HizmetTahtasi.tsx): dolu mavi
+   zeminde altı kutu; üzerine gelinen kutu beyaza döner */
+.tahta {
+  display: grid;
+  border-top: 1px solid var(--color-cizgi);
+}
+.tahta-kutu {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem 1.25rem 1.875rem;
+  border-bottom: 1px solid var(--color-cizgi);
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+.tahta-metin {
+  margin-top: 0.75rem;
+  max-width: 27em;
+  color: var(--color-soluk);
+  transition: color 0.25s;
+}
+.tahta-fiyat {
+  margin-top: auto;
+  padding-top: 1.375rem;
+}
+.tahta-fiyat .rakam {
+  font-size: clamp(2.75rem, 4.1vw, 4.75rem);
+  letter-spacing: -0.05em;
+}
+.tahta-not {
+  margin-top: 0.625rem;
+  color: var(--color-soluk);
+  transition: color 0.25s;
+}
+.tahta-ok {
+  position: absolute;
+  top: 1.875rem;
+  right: 1.5rem;
+  transition: transform 0.35s var(--ease-yay);
+}
+@media (hover: hover) {
+  .tahta-kutu:hover {
+    background: #ffffff;
+    color: #070b16;
+  }
+  .tahta-kutu:hover .tahta-metin,
+  .tahta-kutu:hover .tahta-not {
+    color: #434d63;
+  }
+  .tahta-kutu:hover .tahta-ok {
+    transform: translate(0.25rem, -0.25rem);
+  }
+}
+@media (min-width: 48rem) {
+  .tahta {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .tahta-kutu {
+    min-height: 21rem;
+    padding: 2rem 2rem 2.25rem;
+  }
+  .tahta-fiyat {
+    padding-top: 2.25rem;
+  }
+  .tahta-kutu:nth-child(even) {
+    border-left: 1px solid var(--color-cizgi);
+  }
+}
+@media (min-width: 64rem) {
+  .tahta {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .tahta-kutu {
+    min-height: 25rem;
+    padding-block: 2.25rem 2.5rem;
+  }
+  .tahta-kutu:nth-child(even) {
+    border-left: 0;
+  }
+  .tahta-kutu:not(:nth-child(3n + 1)) {
+    border-left: 1px solid var(--color-cizgi);
+  }
+  .tahta-kutu:nth-child(3n + 1) {
+    padding-left: max(2.5rem, calc(50vw - 55rem));
+  }
+  .tahta-kutu:nth-child(3n) {
+    padding-right: max(2.5rem, calc(50vw - 55rem));
+  }
+}
+
+/* ------------------------------------------------------------------ Süreç (SurecSahnesi.tsx): boş fanusa önce plan,
+   sonra gerçek site gelir. Geniş ekranda sahne sabit durur, kaydırdıkça görseller soldan sağa ışık çizgisiyle açılır;
+   dar ekranda (ve bu özelliği bilmeyen tarayıcıda) dört adım alt alta ya da yan yana durur. */
+.surec-adimlar {
+  display: grid;
+  gap: 1px;
+  background: var(--color-cizgi);
+  border-block: 1px solid var(--color-cizgi);
+}
+.surec-adim {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36% 1fr;
+  background: var(--color-zemin);
+}
+.surec-gorsel {
+  position: relative;
+  overflow: hidden;
+  min-height: 12.5rem;
+}
+.surec-gorsel img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 70%;
+}
+.surec-yazi {
+  padding: 1.5rem 1.25rem 1.625rem;
+}
+.surec-metin {
+  margin-top: 0.625rem;
+  color: var(--color-soluk);
+}
+.surec-elde {
+  margin-top: 0.75rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.surec-serit,
+.surec-tabela {
+  display: none;
+}
+@media (min-width: 64rem) {
+  .surec-adimlar {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .surec-adim {
+    grid-template-columns: 1fr;
+    grid-template-rows: 26rem 1fr;
+  }
+  .surec-yazi {
+    padding: 1.75rem 2rem 2.5rem;
+  }
+}
+@media (min-width: 64rem) and (min-aspect-ratio: 13/10) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .surec {
+      --serit: 6.5rem;
+      height: 480vh;
+      padding: 0;
+      view-timeline: --surec block;
+    }
+    .surec-sahne {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      min-height: 38rem;
+      overflow: hidden;
+      container-type: size;
+      background: #02040a;
+    }
+    .surec-bas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 4;
+      padding: 1.5rem max(2.5rem, calc(50cqw - 55rem));
+    }
+    .surec-bas .baslik-1 {
+      font-size: var(--text-bas-3);
+      letter-spacing: -0.03em;
+      line-height: 1.75;
+    }
+    .surec-bas .on-yazi {
+      display: none;
+    }
+    .surec-adimlar {
+      position: static;
+      display: block;
+      border: 0;
+      background: none;
+    }
+    .surec-adim {
+      position: static;
+      display: block;
+      background: none;
+    }
+    .surec-gorsel {
+      position: absolute;
+      inset: 0 0 var(--serit);
+      min-height: 0;
+    }
+    .surec-gorsel img {
+      object-position: 50% 100%;
+    }
+    .surec-adim:nth-child(2) .surec-gorsel,
+    .surec-adim:nth-child(3) .surec-gorsel {
+      animation: surec-ac linear both;
+      animation-timeline: --surec;
+    }
+    .surec-adim:nth-child(2) .surec-gorsel,
+    .surec-adim:nth-child(2)::before {
+      animation-range: contain 19% contain 33%;
+    }
+    .surec-adim:nth-child(3) .surec-gorsel,
+    .surec-adim:nth-child(3)::before {
+      animation-range: contain 44% contain 58%;
+    }
+    .surec-adim:nth-child(4) .surec-gorsel {
+      display: none;
+    }
+    /* Işık çizgisi, açılan görselin kenarında yürür */
+    .surec-adim:nth-child(2)::before,
+    .surec-adim:nth-child(3)::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto var(--serit) 0;
+      z-index: 2;
+      width: 2px;
+      background: #ffffff;
+      box-shadow: 0 0 2rem 0.5rem rgb(110 160 255 / 0.75);
+      animation-name: surec-cizgi;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --surec;
+    }
+    .surec-yazi {
+      --boy: calc(100cqh - var(--serit));
+      --govde: max(calc(var(--boy) * 0.66), 24.6cqw);
+      --kenar: max(2.5rem, calc(50cqw - 55rem));
+      --sutun: calc((100cqw - var(--govde)) / 2 - var(--kenar) - 1.25rem);
+      position: absolute;
+      inset: 0 0 var(--serit);
+      z-index: 3;
+      display: grid;
+      grid-template-columns: 1fr var(--govde) 1fr;
+      grid-template-rows: auto auto;
+      align-content: center;
+      padding: 0 var(--kenar);
+      visibility: hidden;
+      animation: surec-yazi linear both;
+      animation-timeline: --surec;
+      animation-range: contain calc((var(--i) - 1) * 25% + 1%) contain calc(var(--i) * 25% + 1%);
+    }
+    .surec-adim:first-child .surec-yazi {
+      animation-name: surec-yazi-ilk;
+    }
+    .surec-adim:last-child .surec-yazi {
+      animation-name: surec-yazi-son;
+    }
+    .surec-yazi h3 {
+      grid-column: 1;
+      grid-row: 1 / 3;
+      align-self: center;
+      font-size: min(calc(var(--sutun) / 5.75), calc(var(--boy) * 0.13), 7rem);
+      letter-spacing: -0.048em;
+      line-height: 0.97;
+    }
+    .surec-metin {
+      grid-column: 3;
+      margin: 0;
+      padding-left: 1.25rem;
+      font-size: var(--text-bas-3);
+      line-height: 1.3;
+      color: #f4f7ff;
+    }
+    .surec-elde {
+      display: none;
+    }
+    .surec-tabela {
+      display: inline-flex;
+      bottom: calc(var(--serit) + (100cqh - var(--serit)) * 0.194);
+      font-size: clamp(0.875rem, calc((100cqh - var(--serit)) * 0.0195), 1.25rem);
+      animation: surec-tabela linear both;
+      animation-timeline: --surec;
+      animation-range: contain 74% contain 78%;
+    }
+    .surec-serit {
+      position: absolute;
+      inset: auto 0 0;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      height: var(--serit);
+      background: #04070f;
+      border-top: 1px solid #1b2747;
+    }
+    .surec-serit li {
+      position: relative;
+      display: grid;
+      align-content: center;
+      gap: 0.125rem;
+      padding-inline: 1.5rem;
+      border-left: 1px solid #1b2747;
+      line-height: 1.3;
+    }
+    .surec-serit li:first-child {
+      border-left: 0;
+      padding-left: max(2.5rem, calc(50cqw - 55rem));
+    }
+    .surec-serit li > * {
+      position: relative;
+    }
+    .surec-serit li::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: #1f55e6;
+      transform-origin: 0 50%;
+      animation: surec-dol linear both;
+      animation-timeline: --surec;
+      animation-range: contain calc((var(--i) - 1) * 25%) contain calc(var(--i) * 25%);
+    }
+  }
+}
+@keyframes surec-ac {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes surec-cizgi {
+  from {
+    transform: translateX(-3rem);
+  }
+  to {
+    transform: translateX(calc(100cqw + 3rem));
+  }
+}
+@keyframes surec-yazi {
+  0% {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+  14%,
+  88% {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-1.5rem);
+  }
+}
+@keyframes surec-yazi-ilk {
+  0%,
+  88% {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-1.5rem);
+  }
+}
+@keyframes surec-yazi-son {
+  0% {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+  14%,
+  100% {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes surec-tabela {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes surec-dol {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* ------------------------------------------------------------------ Rehber karosu (RehberKarti.tsx): dolu zeminli
+   kutu; üzerine gelince gece ile mavi yer değiştirir */
+.rk {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  height: 100%;
+  padding: 1.5rem 4rem 1.625rem 1.5rem;
+  background: var(--color-kart);
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+.rk[data-zemin] {
+  background: var(--color-zemin);
+}
+.rk p {
+  color: var(--color-soluk);
+  transition: color 0.25s;
+}
+.rk-ok {
+  position: absolute;
+  top: 1.625rem;
+  right: 1.5rem;
+  transition: transform 0.35s var(--ease-yay);
+}
+/* Alt alta duran karoların arası */
+.rk-liste {
+  display: grid;
+  gap: 0.375rem;
+}
+.rk-buyuk {
+  min-height: 19rem;
+  padding: 2rem 4.5rem 2rem 1.25rem;
+}
+.rk-buyuk .baslik-3 {
+  font-size: clamp(1.875rem, 3vw, 3.375rem);
+  line-height: 1.04;
+  letter-spacing: -0.042em;
+}
+.rk-buyuk p:first-of-type {
+  margin-top: auto;
+  padding-top: 1.5rem;
+}
+.rk-buyuk .rk-ok {
+  top: 2.25rem;
+}
+@media (min-width: 48rem) {
+  .rk-buyuk {
+    min-height: 26rem;
+    padding: 2.5rem 5.5rem 2.5rem 2rem;
+  }
+  .rk-buyuk .rk-ok {
+    top: 2.75rem;
+    right: 2rem;
+  }
+}
+@media (hover: hover) {
+  .rk:hover {
+    background: #1f55e6;
+    color: #ffffff;
+  }
+  .rk[data-zemin="mavi"]:hover {
+    background: #04070f;
+  }
+  .rk:hover p {
+    color: #ffffff;
+  }
+  .rk:hover .rk-ok {
+    transform: translate(0.25rem, -0.25rem);
+  }
+}

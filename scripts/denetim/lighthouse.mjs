@@ -11,7 +11,9 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const kok = (process.argv.slice(2).find((a) => !a.startsWith("--")) ?? "http://localhost:3400").replace(/\/$/, "");
 const SAYFALAR = ["/", "/hizmetler/e-ticaret"];
-const CHROME = ["C:/Program Files/Google/Chrome/Application/chrome.exe", "/usr/bin/google-chrome"].find((y) => existsSync(y));
+const CHROME = ["C:/Program Files/Google/Chrome/Application/chrome.exe", "/usr/bin/google-chrome"].find((y) =>
+  existsSync(y),
+);
 
 mkdirSync(".denetim", { recursive: true });
 const satirlar = [`# Lighthouse ölçümü`, ``, `- Adres: ${kok}`, `- Tarih: ${new Date().toLocaleString("tr-TR")}`, ``];
@@ -77,7 +79,9 @@ for (const yol of SAYFALAR) {
     }
     // Geçemeyen erişilebilirlik / SEO / en iyi uygulama denetimleri
     const kalanlar = ["accessibility", "best-practices", "seo"].flatMap((k) =>
-      r.categories[k].auditRefs.filter((ref) => ref.weight > 0 && a[ref.id]?.score !== null && a[ref.id]?.score < 1).map((ref) => `${k}: ${a[ref.id].title}`),
+      r.categories[k].auditRefs
+        .filter((ref) => ref.weight > 0 && a[ref.id]?.score !== null && a[ref.id]?.score < 1)
+        .map((ref) => `${k}: ${a[ref.id].title}`),
     );
     if (kalanlar.length) {
       satirlar.push(`Geçemeyen denetimler:`);
