@@ -109,6 +109,55 @@ export const SENARYOLAR = [
     },
   },
   {
+    ad: "Yumuşak kaydırma: tekerlek süzülür, sayfa içi bağlantı yerine oturur, sayfa değişince en üstten başlar",
+    genislik: 1440,
+    async calistir(sekme, kok, beklenti) {
+      const fare = (type, ek = {}) =>
+        sekme.gonder("Input.dispatchMouseEvent", { type, x: 700, y: 500, button: "none", ...ek });
+      const lenisVar = `document.documentElement.classList.contains("lenis")`;
+      await sekme.git(`${kok}/hizmetler`);
+      await sekme.hazirBekle();
+      beklenti(!(await sekme.degerlendir(lenisVar)), "Fare kıpırdamadan Lenis inmemeli");
+      await fare("mouseMoved");
+      beklenti(await sekme.olanaKadar(lenisVar, 4000), "Fareyle Lenis başlamalı");
+
+      // Tekerlek: konum ara değerlerden geçer, istenen yere varır
+      await sekme.degerlendir(`(() => {
+        window.__iz = [];
+        const son = performance.now() + 1500;
+        const yaz = () => { window.__iz.push(scrollY); if (performance.now() < son) requestAnimationFrame(yaz); };
+        requestAnimationFrame(yaz);
+      })()`);
+      await fare("mouseWheel", { deltaX: 0, deltaY: 600 });
+      await bekle(1700);
+      const iz = await sekme.degerlendir("window.__iz");
+      const ara = new Set(iz.filter((y) => y > 5 && y < 595).map(Math.round)).size;
+      beklenti(ara >= 8, `Kayma ara adımlardan geçmeli (ara adım: ${ara})`);
+      beklenti(Math.abs(iz.at(-1) - 600) < 5, `600 piksel inmeli (inen: ${Math.round(iz.at(-1))})`);
+
+      // Sayfa içi bağlantı: bölüm üst çubuğun hemen altına gelir
+      await sekme.degerlendir(`scrollTo({ top: 0, behavior: "instant" })`);
+      await bekle(200);
+      await sekme.fareyle('main a[href^="#"]');
+      const fark = `(() => {
+        const pay = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+        const bolum = document.getElementById(location.hash.slice(1));
+        const kenar = parseFloat(getComputedStyle(bolum).scrollMarginTop) || 0;
+        return Math.abs(bolum.getBoundingClientRect().top - pay - kenar);
+      })()`;
+      beklenti(await sekme.olanaKadar(`!!location.hash && ${fark} < 4`, 5000), "Bağlantı bölümün başına gitmeli");
+
+      // Kayma sürerken başka sayfaya geçilir: yeni sayfa en üstte açılır ve orada kalır
+      await fare("mouseWheel", { deltaX: 0, deltaY: 2500 });
+      await bekle(80);
+      await sekme.degerlendir(`document.querySelector('header a[href="/fiyatlar"]').click()`);
+      beklenti(await sayfaAcildi(sekme, "/fiyatlar"), "Fiyatlar sayfası açılmalı");
+      await bekle(600);
+      const y = await sekme.degerlendir("scrollY");
+      beklenti(y < 2, `Yeni sayfa en üstte olmalı (konum: ${Math.round(y)})`);
+    },
+  },
+  {
     ad: "Geri tuşu: önceki sayfa kaldığı yerden açılır",
     genislik: 1440,
     async calistir(sekme, kok, beklenti) {
@@ -292,6 +341,10 @@ export const SENARYOLAR = [
       beklenti(d.gizli === 0, `Bütün adımlar görünmeli (gizli: ${d.gizli})`);
       beklenti(d.yapiskan !== "sticky", "Süreç sahnesi sabitlenmemeli");
       beklenti(d.calisan === 0, `Çalışan animasyon olmamalı (çalışan: ${d.calisan})`);
+      await sekme.gonder("Input.dispatchMouseEvent", { type: "mouseMoved", x: 600, y: 400, button: "none" });
+      await bekle(500);
+      const yumusak = await sekme.degerlendir(`document.documentElement.classList.contains("lenis")`);
+      beklenti(!yumusak, "Hareket azaltmada yumuşak kaydırma çalışmamalı");
       await sekme.gonder("Emulation.setEmulatedMedia", { features: [] });
     },
   },

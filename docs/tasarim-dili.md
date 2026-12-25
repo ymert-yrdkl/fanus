@@ -63,7 +63,8 @@ sayfalarındaki yakın çekimler `npm run yakinlar`.
 
 ## Hareket
 
-Kütüphane yok (GSAP, Lenis, three.js kaldırıldı). Hareketin tamamı CSS:
+Tek kütüphane Lenis: fareyle kaydırma ve sayfa içi bağlantılar süzülür (`YumusakKaydirma.tsx`, lerp 0.085; Yusuf, 26
+Aralık 2026). Telefonda ve hareket azaltmada yok; fare kıpırdayınca iner. GSAP ve three.js yok. Gerisi CSS:
 
 - Süreç (ana sayfa): sahne sabit durur, kaydırdıkça boş fanusa plan, sonra gerçek site gelir (`view-timeline: --surec`).
 - İş ekranları: kutu ekrandan geçerken uzun görüntü içeride kayar (`--is`).

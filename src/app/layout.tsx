@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import Alt from "@/bilesenler/Alt";
 import { IsletmeAdiSaglayici } from "@/bilesenler/IsletmeAdi";
 import UstMenu from "@/bilesenler/UstMenu";
+import YumusakKaydirma from "@/bilesenler/YumusakKaydirma";
 import { HizmetPaneli, MenuPenceresi } from "@/bilesenler/UstMenuIcerik";
 import { SITE } from "@/site/ayarlar";
 import { YAZI_TIPI_DOSYALARI } from "@/site/yazitipleri";
@@ -62,6 +63,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#icerik" className="atla">
           İçeriğe geç
         </a>
+        <YumusakKaydirma />
         <IsletmeAdiSaglayici>
           <UstMenu hizmetler={<HizmetPaneli />} pencere={<MenuPenceresi />} />
           {/* Sayfa değişince tarayıcının kendi geçişi (globals.css › sayfa-gecisi) */}
