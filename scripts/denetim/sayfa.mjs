@@ -153,6 +153,11 @@ export async function sayfayiDenetle(sekme, adres, secenek) {
     if (secenek.genislikler.length > 1) {
       await sekme.boyut(genislik, yukseklik(genislik));
       await bekle(250);
+      // Boy değişince başlayan geçişler bitsin: ana sayfada gizlenen sahnelerin tabelaları 0,55 sn üst üste durur
+      await sekme.olanaKadar(
+        `document.getAnimations().every((a) => !(a instanceof CSSTransition) || a.playState !== "running")`,
+        2000,
+      );
     }
 
     // Görseller: alt metni olmayan, yüklenemeyen, gösterildiği boya göre küçük kalan (bulanık)

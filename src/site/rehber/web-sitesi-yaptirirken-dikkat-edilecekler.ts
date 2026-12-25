@@ -64,7 +64,7 @@ const yazi: RehberYazisi = {
     {
       baslik: "Teklifleri hangi kalemlerle karşılaştırmalı?",
       paragraflar: [
-        "Toplam tutara bakmadan önce her teklifi bu tabloyla okuyun; teklifte cevabı olmayan satırı firmaya yazıyla sorun. Kalemlerin fiyatı nasıl değiştirdiğini [web sitesi fiyatları yazısı](/rehber/web-sitesi-fiyatlari-neye-gore-degisir) anlatıyor; bizim paketlerimizde nelerin dahil olduğu [fiyatlar sayfasında](/fiyatlar) yazılı.",
+        "Toplam tutara bakmadan önce her teklifi bu tabloyla okuyun; teklifte cevabı olmayan satırı firmaya yazıyla sorun. Kalemlerin fiyatı nasıl değiştirdiğini [fiyatı neyin değiştirdiği yazısı](/rehber/web-sitesi-fiyatlari-neye-gore-degisir) anlatıyor; bizim paketlerimizde nelerin dahil olduğu [web sitesi fiyatları sayfasında](/fiyatlar) yazılı.",
       ],
       tablo: {
         ad: "Web sitesi tekliflerini karşılaştırma tablosu",

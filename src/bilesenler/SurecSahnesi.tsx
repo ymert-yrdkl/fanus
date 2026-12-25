@@ -43,7 +43,7 @@ export default function SurecSahnesi() {
         <ul className="surec-serit">
           {SUREC.map((adim, i) => (
             <li key={adim.fiil} style={sira(i)}>
-              <span className="text-[0.9375rem] text-[#b4c1de]">Elinizde olan</span>
+              <span className="text-[0.9375rem] text-[#e3ebff]">Elinizde olan</span>
               <b>{adim.elinizde}</b>
             </li>
           ))}

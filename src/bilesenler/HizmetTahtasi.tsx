@@ -1,16 +1,8 @@
 import Link from "next/link";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
-import { HIZMETLER, kdvHaricYaz, paketBul, YILLIK_YENILEME, fiyatYaz, KDV_EKI, type HizmetKodu } from "@/site/icerik";
+import { HIZMETLER, YILLIK_YENILEME } from "@/site/icerik";
 import EnDusukFiyat from "./EnDusukFiyat";
-
-/** Fiyatın altındaki açıklama: paketin sınırı ya da teklifin nasıl çıktığı */
-const NOTLAR: Record<HizmetKodu, string> = {
-  eticaret: "Sınırsız ürün ve kategori, ilk ürünler bizden",
-  kurumsal: `Tek sayfa. Panelli tam paket ${kdvHaricYaz(paketBul("kurumsal").fiyat!)}`,
-  qrmenu: "Dil ve ürün sayısı arttıkça değişir",
-  otomasyon: "Bağlanacak sistemlere göre yazılı fiyat",
-  mobil: "Ekranlara ve özelliklere göre yazılı fiyat",
-};
+import PaketFiyati from "./PaketFiyati";
 
 /** Ana sayfada hizmetler ve fiyatları: dolu mavi zeminde altı kutu. Paketlerin tam içeriği /fiyatlar sayfasında. */
 export default function HizmetTahtasi() {
@@ -39,7 +31,7 @@ export default function HizmetTahtasi() {
             <p className="tahta-fiyat">
               <EnDusukFiyat adres={h.adres} />
             </p>
-            <p className="tahta-not">{NOTLAR[h.kod]}</p>
+            <p className="tahta-not">{h.fiyatNotu}</p>
             <ArrowUpRight size={24} weight="bold" aria-hidden="true" className="tahta-ok" />
           </li>
         ))}
@@ -54,12 +46,9 @@ export default function HizmetTahtasi() {
             içinde.
           </p>
           <p className="tahta-fiyat">
-            <span className="rakam">
-              {fiyatYaz(YILLIK_YENILEME)}
-              <small className="kdv">{KDV_EKI}</small>
-            </span>
+            <PaketFiyati fiyat={YILLIK_YENILEME} />
           </p>
-          <p className="tahta-not">Yılda bir, bütün paketlerde aynı</p>
+          <p className="tahta-not">Yılda bir; site, mağaza ve QR menüde aynı</p>
           <ArrowUpRight size={24} weight="bold" aria-hidden="true" className="tahta-ok" />
         </li>
       </ul>

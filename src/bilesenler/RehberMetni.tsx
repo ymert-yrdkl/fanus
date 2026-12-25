@@ -1,9 +1,23 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import { REFERANSLAR } from "@/site/icerik";
 import { ekraninIsi, type EkranKodu } from "@/site/isler";
 import type { RehberBolumu } from "@/site/rehber";
 import Tablo from "./Tablo";
 import YakinEkran from "./YakinEkran";
+
+/** "e-ticaret", "e-posta" gibi sözcükler satır sonunda tireden bölünmesin */
+function bolunmez(metin: string) {
+  return metin.split(/(\be-\p{L}+)/giu).map((parca, i) =>
+    i % 2 === 1 ? (
+      <span key={i} className="whitespace-nowrap">
+        {parca}
+      </span>
+    ) : (
+      parca
+    ),
+  );
+}
 
 /** Metindeki "[bağlantı metni](/yol)" parçalarını site içi bağlantıya çevirir. */
 export function Satir({ metin }: { metin: string }) {
@@ -12,7 +26,7 @@ export function Satir({ metin }: { metin: string }) {
     <>
       {parcalar.map((parca, i) => {
         const eslesme = parca.match(/^\[([^\]]+)\]\((\/[^)]*)\)$/);
-        if (!eslesme) return parca;
+        if (!eslesme) return <Fragment key={i}>{bolunmez(parca)}</Fragment>;
         return (
           <Link key={i} href={eslesme[2]!}>
             {eslesme[1]}

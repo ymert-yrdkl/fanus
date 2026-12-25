@@ -1,33 +1,29 @@
 import Link from "next/link";
 import { fiyatYaz, KDV_EKI, type Paket } from "@/site/icerik";
 import { dugmeSinifi } from "./dugme";
+import PaketFiyati from "./PaketFiyati";
 
 /** Bir paket: solda ad ve büyük fiyat, ortada içindekiler, sağda pakette olmayanlar ya da fiyatı artıranlar. */
 export default function PaketSatiri({
   paket,
   detayLinki = false,
+  zemin,
 }: {
   paket: Paket;
   /** Hizmet sayfasına bağlantı (hizmet sayfasının kendisinde yok) */
   detayLinki?: boolean;
+  /** Verilmezse bulunduğu bölümün zemini */
+  zemin?: "koyu" | "mavi" | "gri";
 }) {
   return (
-    <article id={paket.kod} aria-labelledby={`paket-${paket.kod}`} className="paket">
+    <article id={paket.kod} data-zemin={zemin} aria-labelledby={`paket-${paket.kod}`} className="paket">
       <div className="paket-ana">
         <h3 id={`paket-${paket.kod}`} className="baslik-3">
           {paket.ad}
         </h3>
         <p className="mt-2 max-w-[32em] text-soluk">{paket.ozet}</p>
-        <p className="rakam paket-fiyat">
-          {paket.fiyat === null ? (
-            "Teklifle"
-          ) : (
-            <>
-              {fiyatYaz(paket.fiyat)}
-              {paket.baslangic && "’dan"}
-              <small className="kdv">{KDV_EKI}</small>
-            </>
-          )}
+        <p className="paket-fiyat">
+          <PaketFiyati {...paket} />
         </p>
         <p className="paket-alt mb-8">
           {paket.yenileme === null ? (

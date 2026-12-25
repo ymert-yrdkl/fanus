@@ -33,6 +33,10 @@ export type Hizmet = {
   kimlerIcin: string[];
   ozellikler: OzellikGrubu[];
   paketler: PaketKodu[];
+  /** Fiyatın altındaki kısa açıklama: paketin sınırı ya da teklifin nasıl çıktığı */
+  fiyatNotu: string;
+  /** Sayfanın sonunda önerilen rehber yazıları (adresleri) */
+  okumalar: string[];
   /** İlgili referansların kodları (REFERANSLAR) */
   referanslar?: string[];
   sss: Soru[];
@@ -85,7 +89,7 @@ export const PAKETLER: Paket[] = [
     hizmet: "kurumsal-site",
     fiyat: 45000,
     yenileme: YILLIK_YENILEME,
-    ozet: "Birden çok sayfası olan, içeriğini yönetim panelinden kendiniz değiştirdiğiniz, her şeyin dahil olduğu kurumsal site.",
+    ozet: "Birden çok sayfası olan, içeriğini yönetim panelinden kendiniz değiştirdiğiniz, çok dilli kurumsal site.",
     maddeler: [
       "İhtiyaca göre çok sayfalı yapı",
       "Yönetim paneli: sayfa, metin ve görsel düzenleme",
@@ -144,7 +148,10 @@ export const PAKETLER: Paket[] = [
       "Arama ve WhatsApp sipariş düğmeleri",
       "İşletmenizin logosu ve renkleri",
     ],
-    disinda: { baslik: "Fiyatı artıranlar", maddeler: ["Birden çok dil", "Birden çok şube", "Masadan sipariş alma"] },
+    disinda: {
+      baslik: "Fiyatı artıranlar",
+      maddeler: ["Birden çok dil", "Birden çok şube", "Çok sayıda ürün", "Masadan sipariş alma"],
+    },
   },
   {
     kod: "otomasyon",
@@ -292,6 +299,8 @@ export const HIZMETLER: Hizmet[] = [
       },
     ],
     paketler: ["e-ticaret"],
+    fiyatNotu: "Sınırsız ürün ve kategori, panel ve ödeme içinde",
+    okumalar: ["e-ticaret-sitesi-kurmak-icin-gerekenler", "e-ticaret-sitesi-maliyeti"],
     referanslar: ["dijitalbaskimerkezim", "nfcqrkartim"],
     sss: [
       {
@@ -311,7 +320,7 @@ export const HIZMETLER: Hizmet[] = [
       {
         soru: "Satışa başlamak için hangi kayıtlar gerekir?",
         cevap:
-          "Vergi kaydı olan bir işletme ve satışa başlamadan önce ETBİS kaydı gerekir. Sitede ön bilgilendirme formu, mesafeli satış sözleşmesi, iade koşulları ve KVKK aydınlatma metni bulunmalıdır; paketimizde bu sayfaların taslağı var. Ayrıntılı liste ve resmi kaynaklar rehberdeki “E-ticaret sitesi kurmak için neler gerekir?” yazısında.",
+          "Vergi kaydı olan bir işletme ve satışa başlamadan önce ETBİS kaydı gerekir. Sitede ön bilgilendirme formu, mesafeli satış sözleşmesi, iade koşulları ve KVKK aydınlatma metni bulunmalıdır; paketimizde bu sayfaların taslağı var. Ayrıntılı liste ve resmi kaynaklar [e-ticaret sitesi kurmak için gerekenler](/rehber/e-ticaret-sitesi-kurmak-icin-gerekenler) yazısında.",
       },
       {
         soru: "Abonelikli hazır mağaza altyapısından farkı ne?",
@@ -326,19 +335,19 @@ export const HIZMETLER: Hizmet[] = [
     kisaAd: "Kurumsal site",
     baslik: "Firmanızı ilk bakışta doğru anlatan site.",
     metin:
-      "Hazır tema yerine size göre çizilen, telefonda hızlı açılan ve Google'da bulunan bir site. Metinleri ve görselleri panelden kendiniz değiştirirsiniz.",
+      "Hazır tema yerine size göre çizilen, telefonda hızlı açılan, teknik SEO'su baştan yapılan bir site. Tam pakette metinleri ve görselleri panelden kendiniz değiştirirsiniz.",
     maddeler: [
       "Sektörünüze göre sıfırdan tasarım",
       "Teknik SEO ve site haritası",
-      "Türkçe, İngilizce ve başka diller",
-      "Teklif ve iletişim formları",
+      "Tam pakette Türkçe, İngilizce ve başka diller",
+      "Tam pakette teklif ve iletişim formları",
     ],
     ustBaslik: "Kurumsal web sitesi yaptırma",
     sayfaBasligi: "İlk bakışta güven veren site.",
     sayfaMetni:
-      "Tek sayfalık bir tanıtım sitesinden yönetim panelli, çok dilli kurumsal siteye kadar. Firmanızı doğru anlatan, telefonda hızlı açılan ve Google'da bulunan bir site.",
+      "Tek sayfalık bir tanıtım sitesinden yönetim panelli, çok dilli kurumsal siteye kadar. Firmanızı doğru anlatan, telefonda hızlı açılan, teknik SEO'su baştan yapılan bir site.",
     seoBasligi: "Kurumsal Web Sitesi Yaptırma ve Fiyatları",
-    seoAciklamasi: `Sektörünüze göre sıfırdan tasarlanan, telefonda hızlı açılan, Google'da bulunan site. Tek sayfa ${paketFiyati("tek-sayfa")}, yönetim panelli tam paket ${paketFiyati("kurumsal")}.`,
+    seoAciklamasi: `Sektörünüze göre sıfırdan tasarlanan, telefonda hızlı açılan site. Tek sayfa ${paketFiyati("tek-sayfa")}, yönetim panelli tam paket ${paketFiyati("kurumsal")}.`,
     nedir: {
       baslik: "Kurumsal web sitesi ne işe yarar?",
       paragraflar: [
@@ -386,6 +395,8 @@ export const HIZMETLER: Hizmet[] = [
       },
     ],
     paketler: ["tek-sayfa", "kurumsal"],
+    fiyatNotu: `Tek sayfa. Panelli tam paket ${paketFiyati("kurumsal")}`,
+    okumalar: ["web-sitesi-fiyatlari-neye-gore-degisir", "uretici-firma-web-sitesi"],
     referanslar: ["ayyildizrobotics"],
     sss: [
       {
@@ -400,7 +411,8 @@ export const HIZMETLER: Hizmet[] = [
       },
       {
         soru: "Mevcut sitemin Google sıralaması kaybolur mu?",
-        cevap: "Eski adreslerden yenilerine yönlendirme kurarız; sayfalarınız Google'da bulunmaya devam eder.",
+        cevap:
+          "Adresi değişen sayfaları yenilerine kalıcı yönlendiririz, çok ziyaret alanların başlığını ve metnini koruruz. Sıralama geçişte birkaç hafta oynayabilir. Ayrıntısı [site yenileme yazısında](/rehber/web-sitesi-yenileme).",
       },
       {
         soru: "Kurumsal web sitesi fiyatı neye göre değişir?",
@@ -432,7 +444,7 @@ export const HIZMETLER: Hizmet[] = [
     sayfaMetni:
       "Restoran, kafe ve pastaneler için dijital menü. Müşteri okutur, menü açılır; fiyatı panelden değiştirirsiniz, kod aynı kalır.",
     seoBasligi: "QR Menü Sistemi ve Fiyatları: Restoran ve Kafe",
-    seoAciklamasi: `Masadan okutulan dijital menü: kategoriler, fotoğraflar, porsiyon fiyatları, panelden anında güncelleme, baskıya hazır kodlar. ${paketFiyati("qr-menu")} başlayan.`,
+    seoAciklamasi: `Masadan okutulan dijital menü: kategoriler, fotoğraflar, porsiyon fiyatları, panelden anında güncelleme, baskıya hazır kodlar. Fiyatı: ${paketFiyati("qr-menu")}.`,
     nedir: {
       baslik: "QR menüyle masada ne değişir?",
       paragraflar: [
@@ -471,6 +483,8 @@ export const HIZMETLER: Hizmet[] = [
       },
     ],
     paketler: ["qr-menu"],
+    fiyatNotu: "Dil, şube ve ürün sayısı arttıkça değişir",
+    okumalar: ["qr-menu-zorunlu-mu", "qr-menu-nedir-nasil-calisir"],
     referanslar: ["emrepide", "nfcqrkartim"],
     sss: [
       {
@@ -479,9 +493,9 @@ export const HIZMETLER: Hizmet[] = [
           "Hayır. Kod menünün adresini taşır; panelden değiştirdiğiniz fiyat aynı kodla açılan menüde hemen görünür.",
       },
       {
-        soru: 'Fiyat neden "başlayan"?',
+        soru: "QR menü fiyatı neden ₺9.999'dan başlıyor?",
         cevap:
-          "Başlangıç fiyatı tek dilli, standart sayıda ürünlü bir menü içindir. Çok şubeli, çok dilli ya da masadan sipariş alan menülerde fiyat kapsama göre artar.",
+          "Başlangıç fiyatı tek şube, tek dil ve olağan büyüklükte bir menü içindir. Dil, şube ve ürün sayısı arttıkça ya da masadan sipariş istenince fiyat artar; tutarı işe başlamadan yazılı söyleriz.",
       },
       {
         soru: "Müşterinin uygulama indirmesi gerekir mi?",
@@ -490,7 +504,7 @@ export const HIZMETLER: Hizmet[] = [
       {
         soru: "QR menü varken basılı fiyat listesi de gerekir mi?",
         cevap:
-          "Evet. Fiyat Etiketi Yönetmeliği'ne göre lokanta, restoran, kafe ve pastanelerde giriş kapısına fiyat listesi konur. Masalardaki liste karekodla gösterilebilir, ama müşteri isterse listeyi ayrıca vermeniz gerekir. Ayrıntılar ve kaynaklar rehberdeki “QR menü nedir, nasıl çalışır?” yazısında.",
+          "Evet. Fiyat Etiketi Yönetmeliği'ne göre lokanta, restoran, kafe ve pastanelerde giriş kapısına fiyat listesi konur. Masalardaki liste karekodla gösterilebilir, ama müşteri isterse listeyi ayrıca vermeniz gerekir. Ayrıntılar ve kaynaklar [QR menü zorunlu mu?](/rehber/qr-menu-zorunlu-mu) yazısında.",
       },
       {
         soru: "Menü birden çok dilde olur mu?",
@@ -567,9 +581,11 @@ export const HIZMETLER: Hizmet[] = [
       },
     ],
     paketler: ["otomasyon"],
+    fiyatNotu: "Bağlanacak sistemlere göre yazılı fiyat",
+    okumalar: ["ozel-yazilim-yaptirmak", "uretici-firma-web-sitesi"],
     sss: [
       {
-        soru: "Fiyat neden teklif üzerine?",
+        soru: "Özel yazılımın fiyatı neden yazmıyor?",
         cevap:
           "Her akış farklı sistemlere bağlanır; birkaç bildirim ile muhasebe ve pazaryeri bağlantısı aynı iş değildir. İhtiyacı dinledikten sonra yazılı fiyat veririz.",
       },
@@ -581,7 +597,7 @@ export const HIZMETLER: Hizmet[] = [
       {
         soru: "Yalnız web mi, telefon uygulaması da olur mu?",
         cevap:
-          "Akışlar tarayıcıda çalışan panellerle kurulur; telefonda da kullanılır, barkod okuma gibi işler telefonun kamerasıyla yapılır. Mağazadan indirilen ayrı bir uygulama gerekiyorsa (bildirim, çevrimdışı çalışma, abonelik) onu da yaparız: Mobil uygulama hizmeti.",
+          "Akışlar tarayıcıda çalışan panellerle kurulur; telefonda da kullanılır, barkod okuma gibi işler telefonun kamerasıyla yapılır. Mağazadan indirilen ayrı bir uygulama gerekiyorsa (bildirim, çevrimdışı çalışma, abonelik) onu da yaparız: [mobil uygulama hizmeti](/hizmetler/mobil-uygulama).",
       },
       {
         soru: "Hazır program varken neden özel yazılım?",
@@ -660,6 +676,8 @@ export const HIZMETLER: Hizmet[] = [
       },
     ],
     paketler: ["mobil"],
+    fiyatNotu: "Ekranlara ve özelliklere göre yazılı fiyat",
+    okumalar: ["mobil-uygulama-yaptirmak", "ozel-yazilim-yaptirmak"],
     referanslar: ["patiskor"],
     sss: [
       {
@@ -685,6 +703,9 @@ export const HIZMETLER: Hizmet[] = [
     ],
   },
 ];
+
+/** Cevaplardaki "[metin](/yol)" bağlantılarının düz hâli (yapılandırılmış veri için) */
+export const duzMetin = (metin: string) => metin.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1");
 
 export function hizmetBul(adres: string) {
   return HIZMETLER.find((h) => h.adres === adres);
@@ -741,11 +762,11 @@ export const REFERANSLAR: Referans[] = [
     alanAdi: "nfcqrkartimcom.ahmcloud.com",
     gosterim: "nfcqrkartim",
     adres: "https://nfcqrkartimcom.ahmcloud.com",
-    tur: "Ürün ve e-ticaret",
+    tur: "Kendi ürünümüz: stand ve satış sitesi",
     ozet: "İşletmelerin kasasına konan NFC ve dinamik QR'lı pleksi standlar (Google yorum, Instagram takip) için ürün ve satış sitesi: sepet, ödeme, sipariş takibi ve yönetim paneli.",
     maddeler: [
       "NFC ve dinamik QR: tek dokunuşla yorum ya da takip",
-      "Ürün sayfalarında gerçek baskıyla stüdyo görselleri",
+      "Kutu içeriği, kurulum ve ölçüler ürün sayfasında",
       "Sipariş takibi, stok ve kargo yönetim paneli",
       "Kod değişmez; yönlendirme panelden güncellenir",
     ],
@@ -777,7 +798,7 @@ export const REFERANSLAR: Referans[] = [
     alanAdi: "emrepide.com.tr",
     adres: "https://emrepide.com.tr",
     tur: "Kurumsal site ve QR menü",
-    ozet: "Azmimilli'de 25 yılı aşkın taş fırın pide salonu için site, blog ve masadan okutulan QR menü. Müşteri menüden seçer, telefonla ya da WhatsApp'tan sipariş verir.",
+    ozet: "25 yılı aşkın süredir çalışan taş fırın pide salonu için site, blog ve masadan okutulan QR menü. Müşteri menüden seçer, telefonla ya da WhatsApp'tan sipariş verir.",
     maddeler: [
       "QR menü: menu.emrepide.com.tr",
       "Porsiyona göre fiyatlar ve kategoriler",
@@ -806,9 +827,9 @@ export const REFERANSLAR: Referans[] = [
       "Yakındaki klinikler haritada, tek dokunuşla arama",
     ],
     uygulama: [
-      { yol: "/isler/patiskor-1", aciklama: "PatiSkor ana ekranı: sağlık puanı" },
-      { yol: "/isler/patiskor-2", aciklama: "PatiSkor sağlık raporu" },
       { yol: "/isler/patiskor-3", aciklama: "PatiSkor kilo takibi grafiği" },
+      { yol: "/isler/patiskor-2", aciklama: "PatiSkor sağlık raporu" },
+      { yol: "/isler/patiskor-1", aciklama: "PatiSkor ana ekranı: sağlık puanı" },
     ],
   },
 ];
@@ -821,7 +842,7 @@ export const SUREC = [
   },
   {
     fiil: "Çiziyoruz",
-    metin: "Hazır tema kullanmadan ilk taslağı sizin için çizeriz. Beğenene kadar birlikte düzeltiriz.",
+    metin: "Hazır tema kullanmadan ilk taslağı sizin için çizeriz. Siz onaylamadan kodlamaya geçmeyiz.",
     elinizde: "Bağlantıyla açtığınız taslak",
   },
   {
@@ -838,19 +859,19 @@ export const SUREC = [
 
 export const SSS = [
   {
+    soru: "Fiyatlar neye göre belirleniyor?",
+    cevap:
+      "Paket fiyatlarımız sitede açıkça yazılı. Paketin dışında kalan bir istek olursa görüşmeden sonra yazılı teklif alırsınız; teklifte olmayan bir kalem sonradan faturaya eklenmez.",
+  },
+  {
     soru: "Hangi işleri yapıyorsunuz?",
     cevap:
-      "E-ticaret siteleri, kurumsal web siteleri, QR menü ve NFC kart sistemleri, yönetim panelleri ve işinizi kendiliğinden yürüten özel yazılım ve otomasyonlar; sipariş akışından üretim takibine. Mevcut sitenizi ya da programınızı yenilemek de bu işlerden biri.",
+      "Beş iş: e-ticaret sitesi, kurumsal web sitesi, QR menü, mobil uygulama, özel yazılım ve otomasyon. Mevcut sitenizi ya da programınızı da yenileriz.",
   },
   {
     soru: "Bir site ne kadar sürede hazır olur?",
     cevap:
       "Kapsama göre değişir: tek sayfalık bir tanıtım sitesiyle yüzlerce ürünlü bir mağaza aynı sürede bitmez. Görüşmeden sonra yazılı bir takvim verir, ona göre ilerleriz.",
-  },
-  {
-    soru: "Fiyatlar neye göre belirleniyor?",
-    cevap:
-      "Paket fiyatlarımız sitede açıkça yazılı. Paketin dışında kalan bir istek olursa görüşmeden sonra yazılı teklif alırsınız; teklifte olmayan bir kalem sonradan faturaya eklenmez.",
   },
   {
     soru: "Yıllık yenileme ne demek?",

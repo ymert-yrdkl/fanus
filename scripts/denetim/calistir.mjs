@@ -168,12 +168,17 @@ try {
   );
   await havuz(
     dislar.map((adres) => async () => {
+      // Bazı resmî siteler çerez tutmayan programı sonsuza kadar yönlendirir; tarayıcıda açılırlar
+      let cerezIstiyor = false;
       const y = await fetch(adres, {
         redirect: "follow",
         signal: AbortSignal.timeout(12000),
         headers: { "user-agent": "Mozilla/5.0 fanussoft-denetim" },
-      }).catch(() => null);
-      if (!y || y.status >= 400)
+      }).catch((e) => {
+        cerezIstiyor = /redirect count/i.test(String(e.cause?.message));
+        return null;
+      });
+      if (!cerezIstiyor && (!y || y.status >= 400))
         bulgular.push({
           onem: "uyari",
           tur: "Bağlantı",

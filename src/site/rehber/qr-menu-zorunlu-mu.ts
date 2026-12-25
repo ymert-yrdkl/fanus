@@ -12,8 +12,12 @@ import type { RehberYazisi } from "./turler";
 // - Karekodla gösterilse de basılı liste bulundurulur: Ticaret Bakanlığı, 28.07.2026 ve 22.06.2026
 //   ticaret.gov.tr/haberler/tuketici-haklarini-bilmek-guvenli-ve-adil-ticaretin-en-onemli-guvencesidir
 //   tuketici.ticaret.gov.tr/yayinlar/tuketici-bilgi-rehberi/fiyat-etiketleri-hakkinda-bilgilendirme
+// - Döner, iskender ve hamburgerde gramaj: Ticaret Bakanlığı, 20.11.2024; Kasım 2026'da hâlâ denetleniyordu
+//   ticaret.gov.tr/haberler/ticaret-bakanligi-yiyecek-ve-icecek-sektorunde-doner-iskender-ve-hamburger-urunlerinde-
+//   menude-gramaj-bilgisi-verme-zorunlulugu-getirdi-gramaj-bilgisi-vermeyenlere-denetim-baslatti
 // - Ek ücret ibaresi, istenmeden getirilen aperatif, bahşiş: Ticaret Bakanlığı, 30.01.2026
 //   ticaret.gov.tr/haberler/ticaret-bakanligi-tarafindan-fiyat-etiketi-yonetmeliginde-degisiklik-yapildi
+// - Hesaptan yüzde dağıtan işletmeler: İş Kanunu m.51, mevzuat.gov.tr/MevzuatMetin/1.5.4857.pdf
 // - İçerik, kalori, alerjen, alkol, domuz: Gıda Etiketleme Kılavuzu, revizyon 002, 10.03.2026
 //   kms.kaysis.gov.tr/Home/Goster/204259
 //   m.18.7 tereyağında bileşenin kendisini vurgulamak yeter; m.19.7 paketli gıda bölümü; m.20.2 14 alerjen ve yemek x
@@ -25,11 +29,13 @@ import type { RehberYazisi } from "./turler";
 //   ve 7: mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.23282.pdf ; ilk metin ve eki Resmî Gazete 26.01.2017, sayı 29960
 //   mükerrer: resmigazete.gov.tr/eskiler/2017/01/20170126M1-6.htm
 // - TÜRKOMP koşulları (ticari kullanım ücretli): turkomp.tarimorman.gov.tr/about
-// - Self servis: Ticaret Bakanlığı uygulama genelgesi, 05.01.2024 duyurusu; adresinde şehir adı geçtiği için aşağıdaki
-//   listede yok: usak.ticaret.gov.tr/haberler/yiyecek-ve-icecek-sektorunde-uygulanan-tarife-ve-fiyat-listeleri-
-//   uygulama-usul-ve-esaslarina-iliskin-genelgeyi-gormek-icin-tiklayiniz
-// - Süre uzatması: kılavuzun yürürlükteki sürümü, Gıda ve Kontrol Genel Müdürlüğü duyuruları ve Resmî Gazete'nin 22-25
-//   Aralık 2026 sayıları tarandı, erteleme yok. Fiyat verisi sistemi için de ilan bulunamadı.
+// - Self servis ve alışveriş merkezindeki ortak yemek alanı: Ticaret Bakanlığı uygulama genelgesi, 05.01.2024 duyurusu;
+//   yalnız il müdürlüklerinin sitesinde bulundu, adresinde şehir adı geçtiği için aşağıdaki listede yok:
+//   usak.ticaret.gov.tr/haberler/yiyecek-ve-icecek-sektorunde-uygulanan-tarife-ve-fiyat-listeleri-uygulama-usul-ve-
+//   esaslarina-iliskin-genelgeyi-gormek-icin-tiklayiniz
+// - Süre uzatması ve fiyat verisi sistemi: 26 Aralık 2026'da yeniden bakıldı. Kılavuzun sistemdeki sürümü hâlâ 002;
+//   Resmî Gazete'nin 1-26 Aralık fihristlerinde ve iki Bakanlığın duyurularında erteleme ya da sistem ilanı yok.
+//   Yayından önce ikisine yeniden bakılmalı.
 // Emre Pide menüsü: menu.emrepide.com.tr, 25 Aralık 2026'da bakıldı (1 ve 1,5 porsiyon fiyatı ayrı).
 const yazi: RehberYazisi = {
   adres: "qr-menu-zorunlu-mu",
@@ -48,7 +54,7 @@ const yazi: RehberYazisi = {
     {
       baslik: "Karekod nerede yeter, nerede yetmez?",
       paragraflar: [
-        "Menünüzü iki ayrı kural bağlıyor. Fiyatı Ticaret Bakanlığının Fiyat Etiketi Yönetmeliği, yemeğin içinde ne olduğunu Tarım ve Orman Bakanlığının Gıda Etiketleme Kılavuzu düzenliyor. Aşağıda “yönetmelik” ve “kılavuz” derken bu ikisini kastediyoruz.",
+        "Menünüzü iki ayrı kural bağlıyor. Fiyatı Ticaret Bakanlığının Fiyat Etiketi Yönetmeliği, yemeğin içinde ne olduğunu Tarım ve Orman Bakanlığının gıda etiketleme yönetmeliği ile kılavuzu düzenliyor. Aşağıda “yönetmelik” derken fiyat yönetmeliğini, “kılavuz” derken Gıda Etiketleme Kılavuzu'nu kastediyoruz.",
         "“QR menü zorunlu oldu” da yanlış, “karekod yasaklandı” da. Yönetmelik 11 Ekim 2025'ten beri masadaki fiyat listesinin karekodla da gösterilmesine izin veriyor; kapıdaki liste için böyle bir izin yazmıyor. Ticaret Bakanlığının 28 Temmuz 2026 tarihli açıklamasına göre menü yalnız karekodla sunulamaz, basılı liste de bulunmalı. Karekodlu menünün nasıl kurulduğunu [QR menü nedir, nasıl çalışır yazısında](/rehber/qr-menu-nedir-nasil-calisir) anlattık.",
         "Aşağıdaki tabloda net olmayan tek satır alerjen. Kılavuzun 20. maddesi karekodu afişe ve yazı tahtasına ek yol sayıyor, 41. maddesi bütün araçları yan yana sıralıyor. En güvenlisi bu bilgiyi basılı da bulundurmak.",
       ],
@@ -66,7 +72,7 @@ const yazi: RehberYazisi = {
     {
       baslik: "İçerik ve kalori için son gün ne zaman?",
       paragraflar: [
-        "Zincire bağlı olmayan tek bir işletmeniz varsa içerik bilgisi için son gün 31 Aralık 2026, kalori için 31 Aralık 2027. İçerik, yemeğe giren malzemelerin listesi; kalori, bir porsiyonun toplam enerji değeri. Çok şubeli işletmelerde kalori için son gün daha erken olabilir; satırınızı aşağıdaki tablodan bulun.",
+        "Zincire bağlı olmayan tek bir işletmeniz varsa içerik bilgisi için son gün 31 Aralık 2026, kalori için 31 Aralık 2027. İçerik, yemeğe giren malzemelerin listesi; kalori, bir porsiyonun toplam enerji değeri. Ulusal zincirlerde ve aynı ilde üç ya da daha çok şubesi olanlarda kalori için son gün daha erken; satırınızı aşağıdaki tablodan bulun.",
         "Alerjen, alkol ve domuz kaynaklı bileşen bilgisi bu takvimin dışında; 1 Ocak 2020'den beri zorunlu. Yükümlülük restoran ve kafeyle sınırlı değil: kantin, okul ve hastane yemekhanesi, yemek arabası ve tezgâh da içerik, kalori ve alerjen bilgisini vermek zorunda.",
         "Kılavuz, kaç şubenin “ulusal çapta zincir” sayılacağını yazmıyor. Birden çok ilde şubeniz varsa ya da bir zincirin bayisiyseniz hangi satıra girdiğinizi il tarım ve orman müdürlüğünüze sorun. Tarihler kılavuzun 10 Mart 2026 tarihli sürümünden; 25 Aralık 2026'da bunları erteleyen bir karar bulamadık.",
       ],
@@ -91,6 +97,7 @@ const yazi: RehberYazisi = {
         "Sunduğunuz bütün ürünler, günün yemeği dahil",
         "Vergiler dahil fiyat, “TL” ya da “₺” ile",
         "Porsiyon ya da boy farkı varsa her birinin fiyatı; [Emre Pide'nin QR menüsünde](/isler/emre-pide) 1 ve 1,5 porsiyon ayrı ayrı yazar",
+        "Döner, iskender ve hamburgerin gramajı; Ticaret Bakanlığı bunu Kasım 2024'ten beri istiyor",
         "Fiyatın uygulanmaya başladığı gün; örneğin “Fiyatlar 5 Ocak 2027'den itibaren geçerlidir”",
         "Türkçe metin; yabancı dil yanına eklenir, yerine geçmez",
       ],
@@ -101,7 +108,7 @@ const yazi: RehberYazisi = {
         "Kılavuz 14 alerjen sayıyor: buğday gibi gluten içeren tahıllar, süt, yumurta, balık, karides gibi kabuklular, midye gibi yumuşakçalar, yer fıstığı, ceviz ve fındık gibi sert kabuklu meyveler, soya, susam, hardal, kereviz, acı bakla ve sülfit koruyucular. “Tüm ürünler tüm alerjenleri içerebilir” gibi bir cümle paketli üründe bildirim sayılmıyor; menüde de hangi yemekte hangisi varsa tek tek yazın.",
         "Alerjeni yemeğin adıyla birlikte, içeriğin kalanından kalın yazı ya da renkli zeminle ayırarak yazın; sözcük yerine simge de olur. Menünüz uzunsa kılavuzdaki çizelgeyi örnek alın: satırlarda yemekler, sütunlarda 14 alerjen. Yemekte alkol ya da domuz kaynaklı bileşen varsa o da aynı belirginlikte yazılır: “Alkol içerir”, “Domuzdan elde edilen jelatin içerir” gibi. Sosa konan şarap ve hazır tatlıdaki jelatin kolay atlanır; dışarıdan aldığınız ürünlerin etiketine bakın.",
         "Ürünün adı içindekini doğru söylemeli. Yer fıstığıyla yapılan baklavaya “fıstıklı” değil “yer fıstıklı” yazılır; eritme peyniri kullandığınız ürünü “kaşarlı” diye sunamazsınız.",
-        "Kalori için laboratuvar gerekmiyor; kılavuz, malzemelerin ortalama değerleriyle hesap yapmanızı ve bir porsiyonun toplamını yazmanızı istiyor. 100 gramdaki kalori paketli ürünlerin çoğunda etikette yazar. Kılavuzdaki örnek Tarım ve Orman Bakanlığının besin değerleri veri tabanı TÜRKOMP'u kullanıyor: bakmak ücretsiz, ama koşullarında ticari kullanımın ücretli olduğu yazıyor. Menünüz için ücret gerekip gerekmediğini sitedeki adrese sorun. Hesap şöyle:",
+        "Kalori için laboratuvar gerekmiyor; kılavuz, malzemelerin ortalama değerleriyle hesap yapmanızı ve bir porsiyonun toplamını yazmanızı istiyor. 100 gramdaki kalori paketli ürünlerin çoğunda etikette yazar. Kılavuzdaki örnek Tarım ve Orman Bakanlığının besin değerleri veri tabanı TÜRKOMP'u kullanıyor: bakmak ücretsiz, ama koşullarında ticari kullanımın ücretli olduğu yazıyor. Menünüz için ücret gerekip gerekmediğini sitede yazan enstitüye sorun. Hesap şöyle:",
       ],
       maddeler: [
         "Bir porsiyona giren her malzemeyi gramla yazın; yağı ve sosu atlamayın.",
@@ -128,6 +135,7 @@ const yazi: RehberYazisi = {
         "Adisyondaki her ürün, porsiyonu ve fiyatıyla listede yazıyor mu?",
         "Basılı listedeki fiyatlar karekodla açılan menüyle aynı mı?",
         "Fiyatın uygulanmaya başladığı gün yazıyor mu?",
+        "Döner, iskender ve hamburgerin gramajı yazıyor mu?",
         "Servis, masa ve kuver ücreti satırları silindi mi?",
         "Alerjen, alkol ve domuz kaynaklı bileşen yemeğin yanında ayırt ediliyor mu?",
         "Ürünün adı içindekiyle uyuşuyor mu?",
@@ -140,7 +148,6 @@ const yazi: RehberYazisi = {
       paragraflar: [
         "Kılavuzun bağlantısı aşağıda, kaynaklarda; her sayfasının altında revizyon numarası ve tarihi yazar. Buradaki takvim 002 numaralı revizyondan. Daha büyük bir numara görürseniz son günleri yeniden okuyun. Fiyat listesi ve ek ücret kurallarındaki değişiklikler Resmî Gazete'de yayımlanır.",
         "Fiyat, karekod ve ek ücreti il ticaret müdürlüğünüze; alerjen, içerik ve kaloriyi il tarım ve orman müdürlüğünüze sorun, cevabı yazılı isteyin.",
-        "Bu yazı hukuki danışmanlık değildir; işletmenize özgü bir durumda danışmanınıza sorun.",
       ],
     },
   ],
@@ -153,7 +160,7 @@ const yazi: RehberYazisi = {
     {
       soru: "Self servis çalışıyorum, masaya fiyat listesi koymam gerekir mi?",
       cevap:
-        "Ticaret Bakanlığının Ocak 2024'te duyurulan genelgesine göre liste sipariş ve ödeme noktasında açıkça okunuyorsa masada gerekmez, kapıda yine durur. Yönetmeliğin bu maddesi Ekim 2025'te yeniden yazıldı; genelgenin hâlâ geçerli olup olmadığını il ticaret müdürlüğünüze sorun.",
+        "Ticaret Bakanlığının Ocak 2024'te duyurulan genelgesine göre liste sipariş ve ödeme noktasında açıkça okunuyorsa masada gerekmez, kapıda yine durur. Alışveriş merkezinde ortak yemek alanını kullanan işletmeden kapı listesi istenmez. Yönetmeliğin bu maddesi Ekim 2025'te yeniden yazıldı; genelgenin hâlâ geçerli olup olmadığını il ticaret müdürlüğünüze sorun.",
     },
     {
       soru: "Paket sipariş alıyorum, bu bilgiler orada da gerekir mi?",
@@ -190,6 +197,11 @@ const yazi: RehberYazisi = {
         ad: "Ticaret Bakanlığı, 28 Temmuz 2026: menü yalnız karekodla sunulamaz",
         adres:
           "https://ticaret.gov.tr/haberler/tuketici-haklarini-bilmek-guvenli-ve-adil-ticaretin-en-onemli-guvencesidir",
+      },
+      {
+        ad: "Ticaret Bakanlığı, 20 Kasım 2024: döner, iskender ve hamburgerde gramaj",
+        adres:
+          "https://ticaret.gov.tr/haberler/ticaret-bakanligi-yiyecek-ve-icecek-sektorunde-doner-iskender-ve-hamburger-urunlerinde-menude-gramaj-bilgisi-verme-zorunlulugu-getirdi-gramaj-bilgisi-vermeyenlere-denetim-baslatti",
       },
       {
         ad: "Ticaret Bakanlığı, fiyat etiketleri hakkında sorular ve cevaplar",

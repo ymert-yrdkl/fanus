@@ -5,7 +5,7 @@
 // gerçekten yazan şeyi söyler, uydurma iddia yok. Fiyatlar PAKETLER'den okunur, elle yazılmaz.
 
 import type { Metadata } from "next";
-import { SITE } from "./ayarlar";
+import { SITE, uluslararasiNumara } from "./ayarlar";
 import { HIZMETLER, PAKETLER } from "./icerik";
 
 /** Aramada ve paylaşımda görünen marka adı. */
@@ -94,14 +94,23 @@ export function cekirdekVeri() {
       priceRange: `${tl(Math.min(...fiyatlar))} - ${tl(Math.max(...fiyatlar))}`,
       currenciesAccepted: "TRY",
       ...(SITE.eposta ? { email: SITE.eposta } : {}),
-      ...(SITE.telefon ? { telephone: SITE.telefon } : {}),
+      ...(SITE.telefonlar.length > 0
+        ? {
+            telephone: uluslararasiNumara(SITE.telefonlar[0]),
+            contactPoint: SITE.telefonlar.map((t) => ({
+              "@type": "ContactPoint",
+              telephone: uluslararasiNumara(t),
+              contactType: "customer service",
+              availableLanguage: "tr",
+            })),
+          }
+        : {}),
       ...(sosyal.length ? { sameAs: sosyal } : {}),
       knowsAbout: [
         "Web tasarım",
         "Kurumsal web sitesi",
         "E-ticaret sitesi",
         "QR menü",
-        "NFC kart sistemleri",
         "Mobil uygulama geliştirme",
         "Özel yazılım",
         "İş ve üretim otomasyonu",

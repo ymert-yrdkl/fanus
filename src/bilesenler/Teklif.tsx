@@ -73,19 +73,23 @@ export default function Teklif() {
   const adrestenGelen = adrestekiPaket(arama);
   const secilenler = elleSecilen ?? (adrestenGelen ? [adrestenGelen] : []);
   const [not, setNot] = useState("");
-  const [kopyalandi, setKopyalandi] = useState(false);
+  const [kopya, setKopya] = useState<"" | "oldu" | "olmadi">("");
 
   const mesaj = mesajYaz(ad, secilenler, not);
-  const whatsapp = whatsappBaglantisi(mesaj);
+  const whatsapp = whatsappBaglantisi(SITE.telefonlar[0], mesaj);
   const eposta = epostaBaglantisi(ad.trim() ? `${ad.trim()} için teklif` : "Teklif isteği", mesaj);
 
   const sec = (secenek: Secenek) =>
     setElleSecilen(secilenler.includes(secenek) ? secilenler.filter((s) => s !== secenek) : [...secilenler, secenek]);
 
   const kopyala = async () => {
-    await navigator.clipboard.writeText(mesaj);
-    setKopyalandi(true);
-    setTimeout(() => setKopyalandi(false), 2500);
+    try {
+      await navigator.clipboard.writeText(mesaj);
+      setKopya("oldu");
+      setTimeout(() => setKopya(""), 2500);
+    } catch {
+      setKopya("olmadi"); // tarayıcı panoya izin vermedi
+    }
   };
 
   return (
@@ -140,31 +144,35 @@ export default function Teklif() {
 
       <div>
         <p className="font-semibold">Gönderilecek mesaj</p>
-        <p className="mt-2 bg-kart p-5 whitespace-pre-line" aria-live="polite">
+        <p id="teklif-mesaj" className="mt-2 bg-kart p-5 whitespace-pre-line">
           {mesaj}
         </p>
         <div className="mt-4 flex flex-wrap gap-3">
-          {whatsapp && (
-            <a href={whatsapp} target="_blank" rel="noopener" className={dugmeSinifi.dolu}>
-              <WhatsappLogo size={20} weight="fill" aria-hidden="true" />
-              WhatsApp’tan gönder
-            </a>
-          )}
-          <a href={eposta} className={whatsapp ? dugmeSinifi.cerceve : dugmeSinifi.dolu}>
+          <a href={whatsapp} target="_blank" rel="noopener" className={dugmeSinifi.dolu}>
+            <WhatsappLogo size={20} weight="fill" aria-hidden="true" />
+            WhatsApp’tan gönder
+          </a>
+          <a href={eposta} className={dugmeSinifi.cerceve}>
             <EnvelopeSimple size={20} weight="bold" aria-hidden="true" />
             E-postayla gönder
           </a>
           <button type="button" onClick={kopyala} className={dugmeSinifi.cerceve}>
-            {kopyalandi ? (
+            {kopya === "oldu" ? (
               <Check size={20} weight="bold" aria-hidden="true" />
             ) : (
               <CopySimple size={20} weight="bold" aria-hidden="true" />
             )}
-            <span aria-live="polite">{kopyalandi ? "Kopyalandı" : "Mesajı kopyala"}</span>
+            <span aria-live="polite">{kopya === "oldu" ? "Kopyalandı" : "Mesajı kopyala"}</span>
           </button>
         </div>
+        {kopya === "olmadi" && (
+          <p role="alert" className="mt-4 font-semibold">
+            Kopyalanamadı. Yukarıdaki mesajı seçip kendiniz kopyalayın.
+          </p>
+        )}
         <p className="mt-4 text-soluk">
-          Mesaj kendi e-postanızdan gider, bu sayfada hiçbir bilgi saklanmaz. Adres:{" "}
+          Mesaj kendi WhatsApp’ınızdan ya da <span className="whitespace-nowrap">e-postanızdan</span> gider, bu sayfada
+          hiçbir bilgi saklanmaz. Adres:{" "}
           <a href={`mailto:${SITE.eposta}`} className="bag">
             {SITE.eposta}
           </a>

@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import { SITE } from "@/site/ayarlar";
 import { HIZMETLER } from "@/site/icerik";
 import { SAHNELER } from "@/site/sahneler";
 import { dugmeSinifi } from "./dugme";
 import EnDusukFiyat from "./EnDusukFiyat";
+import Telefon from "./Telefon";
 
 /** Menüde "Hizmetler"in açılır paneli: ekranın enini kaplayan beş sütun; ad, fiyat, yayındaki örnek. */
 export function HizmetPaneli() {
@@ -57,6 +59,11 @@ export function MenuPenceresi() {
         ))}
       </ul>
       <div className="mt-auto pt-6">
+        <div className="mb-3 flex flex-wrap justify-between gap-x-6">
+          {SITE.telefonlar.map((t) => (
+            <Telefon key={t} numara={t} className="bag inline-flex min-h-11 items-center" />
+          ))}
+        </div>
         <Link href="/iletisim" className={`${dugmeSinifi.dolu} w-full`}>
           Teklif al
           <ArrowRight size={18} weight="bold" aria-hidden="true" />

@@ -8,8 +8,8 @@ import PaketSatiri from "@/bilesenler/PaketSatiri";
 import RehberListesi from "@/bilesenler/RehberListesi";
 import Sss from "@/bilesenler/Sss";
 import { SITE } from "@/site/ayarlar";
-import { HIZMETLER, hizmetBul, paketBul } from "@/site/icerik";
-import { REHBER } from "@/site/rehber";
+import { duzMetin, fiyatYaz, HIZMETLER, hizmetBul, paketBul } from "@/site/icerik";
+import { rehberBul } from "@/site/rehber";
 import { HIZMET_BOLGESI, ISLETME, jsonLd, sayfaMetasi, sayfaVerisi } from "@/site/seo";
 
 export const dynamicParams = false;
@@ -30,11 +30,11 @@ export default async function HizmetSayfasi({ params }: PageProps<"/hizmetler/[h
   const h = hizmetBul(hizmet);
   if (!h) notFound();
   const paketler = h.paketler.map(paketBul);
-  // Önce bu hizmetin yazıları, yer kalırsa fiyat ve karar yazıları
-  const yazilar = [
-    ...REHBER.filter((y) => y.ilgiliHizmet === h.adres),
-    ...REHBER.filter((y) => y.ilgiliHizmet !== h.adres),
-  ].slice(0, 3);
+  const ilkPaket = paketler[0]!;
+  let fiyatBasligi = "Tek paket, tek fiyat.";
+  if (paketler.length > 1) fiyatBasligi = "İki paket, iki fiyat.";
+  else if (ilkPaket.fiyat === null) fiyatBasligi = "Fiyat, işinize göre.";
+  else if (ilkPaket.baslangic) fiyatBasligi = `${fiyatYaz(ilkPaket.fiyat)}’dan başlar.`;
 
   const yapilandirilmisVeri = {
     "@context": "https://schema.org",
@@ -69,7 +69,7 @@ export default async function HizmetSayfasi({ params }: PageProps<"/hizmetler/[h
         mainEntity: h.sss.map((s) => ({
           "@type": "Question",
           name: s.soru,
-          acceptedAnswer: { "@type": "Answer", text: s.cevap },
+          acceptedAnswer: { "@type": "Answer", text: duzMetin(s.cevap) },
         })),
       },
     ],
@@ -95,9 +95,9 @@ export default async function HizmetSayfasi({ params }: PageProps<"/hizmetler/[h
         </div>
       </section>
 
-      <section id="kapsam" aria-labelledby="kapsam-baslik" className="scroll-mt-(--ust-yukseklik)">
+      <section id="kapsam" aria-labelledby="kapsam-baslik">
         <h2 id="kapsam-baslik" className="kap baslik-2 pb-8 md:pb-12">
-          Neler yapılır?
+          {h.ad}: neler yapılır?
         </h2>
         <ul className={`izgara ${h.ozellikler.length === 4 ? "izgara-4" : "izgara-3"}`}>
           {h.ozellikler.map((g) => (
@@ -113,19 +113,11 @@ export default async function HizmetSayfasi({ params }: PageProps<"/hizmetler/[h
         </ul>
       </section>
 
-      <section
-        id="fiyat"
-        data-zemin="mavi"
-        aria-labelledby="fiyat-baslik"
-        className="scroll-mt-(--ust-yukseklik) pt-[clamp(4.5rem,8.5vw,9.5rem)]"
-      >
+      <section id="fiyat" data-zemin="mavi" aria-labelledby="fiyat-baslik" className="pt-[clamp(4.5rem,8.5vw,9.5rem)]">
         <div className="kap bas pb-10 md:pb-16">
-          <h2 id="fiyat-baslik" className="baslik-1 max-w-[9em]">
-            {paketler.length > 1
-              ? "İki paket, iki fiyat."
-              : paketler[0]!.fiyat === null
-                ? "Fiyat, işinize göre."
-                : "Tek paket, tek fiyat."}
+          <h2 id="fiyat-baslik">
+            <span className="sb-ust">{h.ad} fiyatı</span>{" "}
+            <span className="baslik-1 block max-w-[9em]">{fiyatBasligi}</span>
           </h2>
           <div>
             <p className="on-yazi">Teklifte olmayan bir kalem sonradan faturaya eklenmez.</p>
@@ -152,7 +144,7 @@ export default async function HizmetSayfasi({ params }: PageProps<"/hizmetler/[h
             <Sss sorular={h.sss} />
           </div>
         </div>
-        <RehberListesi baslik="Yaptırmadan önce okuyun" yazilar={yazilar} />
+        <RehberListesi baslik="Yaptırmadan önce okuyun" yazilar={h.okumalar.map((adres) => rehberBul(adres)!)} />
       </section>
 
       <Cagri

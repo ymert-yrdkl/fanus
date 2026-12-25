@@ -143,7 +143,9 @@ export const KATMANLARI_GIZLE = `(() => {
     const cerez = metin.includes("çerez") || metin.includes("cookie");
     const kucukBalon = el.getBoundingClientRect().width < 120 && el.getBoundingClientRect().top > innerHeight / 2;
     const balon = metin.trim() === "whatsapp" || (el.getBoundingClientRect().width < 200 && el.getBoundingClientRect().top > innerHeight / 2);
-    if (cerez || balon) el.style.setProperty("display", "none", "important");
+    // "Bizi arayın / Teklif al" gibi ekran enindeki alt çubuk uzun görüntünün ortasına gömülüyor
+    const altCubuk = el.getBoundingClientRect().top > innerHeight / 2 && el.getBoundingClientRect().height < 160;
+    if (cerez || balon || altCubuk) el.style.setProperty("display", "none", "important");
   }
   ${HAM_GORSELLER}
   // Kaydırınca beliren bölümler tam sayfa çekimde görünmez kalıyor: görünür yap

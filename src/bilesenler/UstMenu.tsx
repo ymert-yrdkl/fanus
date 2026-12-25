@@ -29,8 +29,9 @@ export default function UstMenu({ hizmetler, pencere }: { hizmetler: ReactNode; 
   const yol = usePathname();
   const etkin = (adres: string) => yol === adres || yol.startsWith(`${adres}/`);
 
-  // Sayfa değişince odak bırakılır (açılır panel açık kalmasın)
+  // Sayfa değişince (geri gidilince de) menü kapanır, odak bırakılır: açılır panel açık kalmasın
   useEffect(() => {
+    dialog.current?.close();
     const odak = document.activeElement;
     if (odak instanceof HTMLElement && kok.current?.contains(odak)) odak.blur();
   }, [yol]);
@@ -67,8 +68,11 @@ export default function UstMenu({ hizmetler, pencere }: { hizmetler: ReactNode; 
                 <li
                   key={b.adres}
                   className="ust-acilir group/acilir"
-                  onPointerDown={(olay) => {
+                  onClick={(olay) => {
                     if ((olay.target as Element).closest("a")) setPanelKapali(true);
+                  }}
+                  onKeyDown={(olay) => {
+                    if (olay.key === "Escape") setPanelKapali(true);
                   }}
                   onPointerLeave={(olay) => {
                     // Sayfa geçişi sürerken tarayıcı yerinde duran fareyi de "çıktı" sayar: gerçekten çıktıysa açılsın

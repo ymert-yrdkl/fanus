@@ -165,7 +165,7 @@ strong {
 .kap {
   padding-inline: max(2.5rem, calc(50% - 55rem));
 }
-@media (max-width: 71.99rem) {
+@media (max-width: 63.99rem) {
   .kap {
     padding-inline: 2rem;
   }
@@ -227,6 +227,10 @@ strong {
   white-space: nowrap;
 }
 /* Fiyatın yanındaki "+KDV" */
+.fiyat-ek {
+  font-size: max(0.5em, 0.8125rem);
+  letter-spacing: 0;
+}
 .kdv {
   font-family: var(--font-govde);
   font-size: max(0.42em, 0.8125rem);
@@ -557,4 +561,11 @@ li:last-child > .sss {
 }
 ::view-transition-new(ust-menu) {
   animation: none;
+}
+
+/* JavaScript kapalıyken üst menü zemin alamaz: sayfanın başında kalır, yazıların üstüne binmez */
+@media (scripting: none) {
+  .ust {
+    position: absolute;
+  }
 }

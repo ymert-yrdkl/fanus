@@ -6,7 +6,10 @@ import type { RehberYazisi } from "./turler";
 //   ("iletişim" ve "işlem rehberi" başlıklarında ne yazacağı; ETBİS: kendi sitesinden satan satıştan önce kaydolur, önce
 //   MERSİS ya da ESBİS kaydı ve KEP adresi, e-Devlet girişi, evrak ve ücret yok, bildirilecek bilgiler, değişiklik 30 günde;
 //   yurt içi pazaryerinde ve sosyal medyada satana kayıt yok, yalnız yurt dışı pazaryerinde satan kaydolur)
-// - KEP adresinin hizmet sağlayıcıdan alınması: aynı sayfa, 13. soru; PTT'nin ücretli KEP hizmeti:
+// - Kaydın adresi, kimin kaydolacağı ve kaldırılan ETBİS karekodu (26 Aralık 2026'da okundu): etbis.ticaret.gov.tr › SSS ›
+//   ETBİS Sistem Kullanımı, soru 1, 2 ve 10; Bakanlığın 20 Aralık 2026 duyurusu etbis.ticaret.gov.tr › Duyurular. Yukarıdaki
+//   sayfa Ocak 2024'ten kaldığı için eski adresi (www.eticaret.gov.tr) yazıyor; o adres 26 Aralık 2026'da açılmadı.
+// - KEP adresinin hizmet sağlayıcıdan alınması: aynı sorular sayfası, 13. soru; PTT'nin ücretli KEP hizmeti:
 //   ptt.gov.tr/dijital-posta-kayitli-elektronik-posta (ücret tarifesi duyurusu 18 Aralık 2026)
 // - ETBİS'e bildirilen alan adı ve 30 gün: ticaret.gov.tr/duyurular/elektronik-ticaret-bilgi-sistemine-etbis-kayit-ve-bildirim-esaslari
 // - E-ticaret hizmet sağlayıcılar yönetmeliği (RG 29.12.2022/32058), güncel metin: mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.39927.pdf
@@ -15,7 +18,7 @@ import type { RehberYazisi } from "./turler";
 //   (m.5 ön bilgilendirme, m.6 on iki punto ve ödemeden hemen önce gösterilecekler, m.7 teyit, m.8 ödeme yükümlülüğü, m.9 14 gün cayma,
 //   m.10 eksik bilgilendirme, m.12 geri ödeme ve iade masrafı, m.15 istisnalar, m.16 en çok 30 gün teslim, m.20 üç yıl saklama)
 // - İade kargosu, 1 Ocak 2026'da yürürlüğe giren değişiklik (RG 24.05.2025/32909): resmigazete.gov.tr/eskiler/2025/05/20250524-2.htm
-// - Kusurlu üründe onarım, değişim, para iadesi: 6502 sayılı Kanun m.11, mevzuat.gov.tr/MevzuatMetin/1.5.6502.pdf
+// - Kusurlu üründe onarım, değişim, indirim, para iadesi: 6502 sayılı Kanun m.11, mevzuat.gov.tr/MevzuatMetin/1.5.6502.pdf
 // - Kampanya iletisinde önceden onay ve İYS kaydı: Ticari İletişim ve Ticari Elektronik İletiler Hakkında Yönetmelik m.5,
 //   mevzuat.gov.tr/File/GeneratePdf?mevzuatNo=20914&mevzuatTur=KurumVeKurulusYonetmeligi&mevzuatTertip=5 ;
 //   esnaf ve tacire onaysız gönderilebilmesi: 6563 sayılı Kanun m.6, mevzuat.gov.tr/MevzuatMetin/1.5.6563.pdf
@@ -23,7 +26,7 @@ import type { RehberYazisi } from "./turler";
 // - Faturalar: VUK 509 sıra no.lu Tebliğ, son değişikliği RG 24.11.2026/33440 olan güncel metin (IV.2.4.5 internet satışı ifadesi
 //   ve ek bilgiler; IV.2.4.3 işletme hesabı tutanlarda 1/1/2027'den itibaren tutarına bakılmaksızın e-Arşiv; IV.1.4 e-Fatura ciro sınırı)
 //   mevzuat.gov.tr/File/GeneratePdf?mevzuatNo=33905&mevzuatTur=Teblig&mevzuatTertip=5
-// - Üye işyeri belgeleri ve site şartları: iyzico.com/destek/yardim-merkezi/basvuru/gerekli-evraklar , paytr.com/paytr-sanal-pos
+// - Üye işyeri belgeleri ve site şartları: iyzico.com/destek/yardim-merkezi › Başvuru , paytr.com/paytr-sanal-pos
 // - .com.tr belgesiz tahsis (14 Eylül 2022): trabis.gov.tr/content/belgesizeGecis
 // - Dijital Baskı Merkezim ürün sayfası (birim fiyat, KDV dahil tutar, stok, renk ve adet seçimi): dijitalbaskimerkezim.com
 const yazi: RehberYazisi = {
@@ -34,7 +37,7 @@ const yazi: RehberYazisi = {
     "Satıştan önce gereken belge, kayıt ve sayfaların kontrol tablosu; ETBİS, ödeme başvurusu, “İşlem rehberi”, yasal metinler ve 2026 iade kargosu kuralı.",
   ozet: "Vergi kaydından ETBİS'e, sanal POS başvurusundan mesafeli satış sözleşmesine kadar, kendi sitenizden satışa başlamadan önce hazırlamanız gerekenler; kontrol tablosu ve resmi kaynaklarıyla.",
   kisaCevap:
-    "Kendi sitenizden satış için altı şey gerekir: vergi kaydı olan bir işletme, KEP (kayıtlı elektronik posta) adresi, ETBİS kaydı, ödeme kuruluşunda üye işyeri hesabı, kargo anlaşması ve yasal sayfaları tamam bir site. ETBİS, Ticaret Bakanlığı'nın e-ticaret kayıt sistemidir; kayıt ücretsizdir ve ilk satıştan önce yapılır.",
+    "Kendi sitenizden satış için altı şey gerekir: vergi kaydı olan bir işletme, KEP (kayıtlı elektronik posta) adresi, ETBİS kaydı, kartla ödeme için üye işyeri hesabı, kargo anlaşması ve yasal sayfaları tamam bir site. ETBİS, Ticaret Bakanlığının e-ticaret kayıt sistemidir; kayıt ücretsizdir ve ilk satıştan önce yapılır.",
   tarih: "2026-10-26",
   guncelleme: "2026-12-25",
   okumaDakika: 6,
@@ -62,7 +65,7 @@ const yazi: RehberYazisi = {
           ],
           ["Çerez onayı", "Site ilk açıldığında ekranda", "Analiz ya da reklam çerezi varsa"],
           ["Üye işyeri hesabı", "Ödeme kuruluşunda", "Kartla ödeme açılmadan önce"],
-          ["ETBİS kaydı", "Bakanlığın sitesinde: eticaret.gov.tr", "İlk satıştan önce"],
+          ["ETBİS kaydı", "Bakanlığın sitesinde: etbis.ticaret.gov.tr", "İlk satıştan önce"],
           ["Ön bilgilendirme formu", "Ödeme adımında, onay kutusuyla", "Her siparişte, ödemeden önce"],
           ["Mesafeli satış sözleşmesi", "Ödeme adımında; kopyası müşteride", "Her siparişte"],
           [
@@ -76,9 +79,9 @@ const yazi: RehberYazisi = {
     {
       baslik: "Vergi kaydı ve ETBİS: satışa başlamadan önce",
       paragraflar: [
-        "Kendi sitenizden düzenli satış yapacaksanız ilk adım bir vergi kaydıdır. Şahıs şirketi mi, limited şirket mi kuracağınız; ciro beklentinize, ortaklık yapınıza ve sorumluluk tercihinize göre değişir. Bu kararı mali müşavirinizle birlikte verin.",
+        "Kendi sitenizden düzenli satış yapacaksanız ilk adım bir vergi kaydıdır. Şahıs şirketi mi, limited şirket mi kuracağınız ciro beklentinize, ortaklık yapınıza ve sorumluluk tercihinize göre değişir. Bu kararı mali müşavirinizle birlikte verin.",
         "Hangi faturayı düzenleyeceğinizi de ona sorun; e-Fatura'ya geçiş zorunluluğu ciroya göre değişir. 1 Ocak 2027'den itibaren işletme hesabı defteri tutan küçük işletmeler de faturalarını, tutarına bakılmadan, e-Arşiv olarak düzenler. e-Arşiv Fatura uygulamasındaki işletmelerin internet satışı faturasında şunlar da yer alır: “Bu satış internet üzerinden yapılmıştır.” ifadesi, sitenin adresi, ödemenin şekli ve tarihi, gönderim tarihi, kargo firmasının unvanı ve vergi numarası, iade bölümü. Fatura programınızın bunları eklediğine bakın.",
-        "Kendi internet sitesinden ya da mobil uygulamasından satış yapan işletmeler, Elektronik Ticaret Bilgi Sistemi'ne (ETBİS) kayıt olmak zorundadır. Kayıt eticaret.gov.tr üzerinden, e-Devlet girişiyle yapılır; evrak istenmez. Önce tacirin MERSİS'te (ticaret sicili sistemi), esnafın ESBİS'te (esnaf ve sanatkâr sistemi) kaydı olmalıdır. KEP adresini de PTT gibi bir hizmet sağlayıcıdan ücretle alırsınız.",
+        "Kendi internet sitesinden ya da mobil uygulamasından satış yapan işletmeler, Elektronik Ticaret Bilgi Sistemi'ne (ETBİS) kayıt olmak zorundadır. Kayıt etbis.ticaret.gov.tr adresinde, e-Devlet girişiyle yapılır; evrak istenmez. Önce tacirin MERSİS'te (ticaret sicili sistemi), esnafın ESBİS'te (esnaf ve sanatkâr sistemi) kaydı olmalıdır. KEP adresini de PTT gibi bir hizmet sağlayıcıdan ücretle alırsınız. Eski listelerde geçen ETBİS karekodunu sitenize koymanız gerekmez; Bakanlık bu uygulamayı Ağustos 2025'te kaldırdı.",
         "Kayıt sırasında sitenizin alan adını, sattığınız ürün türlerini, ödeme yöntemlerinizi, çalıştığınız ödeme kuruluşunu ve kargo firmasını bildirirsiniz; kaydı bunlar belli olunca yapın. Bilgiler sonradan değişirse 30 gün içinde güncellemeniz istenir.",
       ],
     },
@@ -104,7 +107,7 @@ const yazi: RehberYazisi = {
       paragraflar: [
         "E-ticaret yönetmeliği, kendi sitesinden satan işletmeden ana sayfasında doğrudan ulaşılan bu iki başlığı ister. Başlıkları aynı adlarla açın.",
         "“İletişim” başlığında KEP adresiniz, e-postanız, telefonunuz, varsa işletme adınız ve tescilli markanız, bağlı olduğunuz meslek odası ve mesleğinizin kurallarına internetten nereden ulaşılacağı yazar. Tacir bunlara ticaret unvanını, MERSİS numarasını ve merkez adresini ekler. Esnaf ise adını soyadını, vergi kimlik numarasını ve merkez adresini yazar. Hangisi sayıldığınızı mali müşavirinize sorun.",
-        "“İşlem rehberi” müşteriye siparişin nasıl tamamlandığını anlatır. Ticaret Bakanlığı'na göre içinde şunlar bulunur:",
+        "“İşlem rehberi” müşteriye siparişin nasıl tamamlandığını anlatır. Ticaret Bakanlığına göre içinde şunlar bulunur:",
       ],
       maddeler: [
         "Sipariş adımları: ürünü seçme, teslimat ve ödeme bilgilerini girme, siparişi onaylama",
@@ -122,10 +125,10 @@ const yazi: RehberYazisi = {
         "[E-ticaret paketimizde](/hizmetler/e-ticaret) mesafeli satış ve KVKK sayfaları için taslak bulunur. Sitenizde en az şu metinler olmalı:",
       ],
       maddeler: [
-        "Ön bilgilendirme formu, en az 12 punto: ürünün temel özellikleri, unvanınız ve iletişim bilgileriniz, vergiler dahil toplam fiyat, kargo ücreti, teslim süresi, cayma koşulları, iade için kullanılacak kargo firması, tüketici hakem heyeti ve arabuluculuk bilgisi",
+        "Ön bilgilendirme formu, en az 12 punto: ürünün temel özellikleri, unvanınız, MERSİS ya da vergi numaranız, iletişim bilgileriniz, vergiler dahil toplam fiyat, kargo ücreti, teslim süresi, cayma koşulları, iade için kullanılacak kargo firması, tüketici hakem heyeti ve arabuluculuk bilgisi",
         "Mesafeli satış sözleşmesi: taraflar, ürün, fiyat, teslimat ve cayma şartları",
         "İade ve cayma koşulları: tüketici kural olarak ürünü teslim aldığı günden başlayarak 14 gün içinde gerekçe göstermeden cayabilir",
-        "KVKK aydınlatma metni: hangi kişisel verileri hangi amaçla işlediğiniz, kimlere aktardığınız, verileri nasıl topladığınız ve müşterinin hakları",
+        "KVKK aydınlatma metni: işletmenizin kimliği, hangi kişisel verileri hangi amaçla işlediğiniz, kimlere ve neden aktardığınız, nasıl ve hangi hukuki sebeple topladığınız, müşterinin hakları",
         "Çerez bildirimi: analiz ve reklam gibi zorunlu olmayan çerezler için ziyaretçinin onayı",
         "Kampanya izni: tüketiciye kampanya e-postası ya da SMS'i göndermeden önce alınan onay ve İleti Yönetim Sistemi (İYS) kaydı",
       ],
@@ -153,7 +156,7 @@ const yazi: RehberYazisi = {
     {
       soru: "Pazaryerinde ya da Instagram'da satıyorum, ETBİS kaydı gerekir mi?",
       cevap:
-        "Ticaret Bakanlığı'nın açıklamasına göre yalnız yurt içindeki pazaryerlerinde ya da sosyal medyada satanların kayıt yükümlülüğü yoktur. Yurt içinde e-ticaret yapmayıp yurt dışındaki bir pazaryeri üzerinden satıyorsanız kayıt gerekir. Kendi sitenizi açtığınızda da kaydolmanız gerekir.",
+        "Ticaret Bakanlığının açıklamasına göre yalnız yurt içindeki pazaryerlerinde ya da sosyal medyada satanların kayıt yükümlülüğü yoktur. Yurt içinde e-ticaret yapmayıp yurt dışındaki bir pazaryeri üzerinden satıyorsanız kayıt gerekir. Kendi sitenizi açtığınızda da kaydolmanız gerekir.",
     },
     {
       soru: "Şirketim yokken kartla ödeme alabilir miyim?",
@@ -168,7 +171,7 @@ const yazi: RehberYazisi = {
     {
       soru: "Kişiye özel ürettiğim ürünü de geri almak zorunda mıyım?",
       cevap:
-        "Müşteri yalnız vazgeçtiyse hayır: aksini kararlaştırmadıysanız isteğe göre hazırlanan ürünlerde, çabuk bozulanlarda ve ambalajı açılınca hijyen açısından iadesi uygun olmayanlarda cayma hakkı kullanılamaz. Bunu siparişten önce ön bilgilendirmede yazmanız gerekir. Ürün kusurluysa müşteri onarım, değişim ya da para iadesi isteyebilir.",
+        "Müşteri yalnız vazgeçtiyse hayır: aksini kararlaştırmadıysanız isteğe göre hazırlanan ürünlerde, çabuk bozulanlarda ve ambalajı açılınca hijyen açısından iadesi uygun olmayanlarda cayma hakkı kullanılamaz. Bunu siparişten önce ön bilgilendirmede yazmanız gerekir. Ürün kusurluysa müşteri onarım, değişim, indirim ya da para iadesi isteyebilir.",
     },
   ],
   kaynaklar: {
@@ -181,6 +184,10 @@ const yazi: RehberYazisi = {
       {
         ad: "Ticaret Bakanlığı: ETBİS kayıt ve bildirim esasları",
         adres: "https://ticaret.gov.tr/duyurular/elektronik-ticaret-bilgi-sistemine-etbis-kayit-ve-bildirim-esaslari",
+      },
+      {
+        ad: "ETBİS: Sıkça sorulan sorular (giriş adresi, kimler kaydolur, karekod)",
+        adres: "https://etbis.ticaret.gov.tr/tr/SSS?category=/FAQ/etbis-sistem-kullan%C4%B1m%C4%B1-1",
       },
       {
         ad: "Elektronik Ticaret Aracı Hizmet Sağlayıcı ve Elektronik Ticaret Hizmet Sağlayıcılar Hakkında Yönetmelik",
@@ -225,8 +232,8 @@ const yazi: RehberYazisi = {
         adres: "https://www.trabis.gov.tr/content/belgesizeGecis",
       },
       {
-        ad: "iyzico: Başvuru koşulları ve gerekli evraklar",
-        adres: "https://www.iyzico.com/destek/yardim-merkezi/basvuru/gerekli-evraklar",
+        ad: "iyzico: Yardım merkezi (başvuru koşulları ve evraklar)",
+        adres: "https://www.iyzico.com/destek/yardim-merkezi",
       },
       { ad: "PayTR: Sanal POS başvurusu", adres: "https://www.paytr.com/paytr-sanal-pos" },
     ],

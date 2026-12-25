@@ -10,7 +10,7 @@ import RehberMetni, { Satir } from "@/bilesenler/RehberMetni";
 import SayfaBasi from "@/bilesenler/SayfaBasi";
 import Sss from "@/bilesenler/Sss";
 import { dugmeSinifi } from "@/bilesenler/dugme";
-import { hizmetBul } from "@/site/icerik";
+import { duzMetin, hizmetBul } from "@/site/icerik";
 import { REHBER, rehberBul } from "@/site/rehber";
 import { ISLETME, jsonLd, sayfaMetasi, sayfaVerisi, tamAdres } from "@/site/seo";
 
@@ -40,10 +40,17 @@ export default async function RehberYazisiSayfasi({ params }: PageProps<"/rehber
   const hizmet = hizmetBul(y.ilgiliHizmet)!;
   const yol = `/rehber/${y.adres}`;
   const tarih = y.guncelleme ?? y.tarih;
-  // Önce aynı hizmetin yazıları, sonra listedeki öbürleri
-  const digerleri = REHBER.filter((d) => d.adres !== y.adres)
-    .sort((a, b) => Number(b.ilgiliHizmet === y.ilgiliHizmet) - Number(a.ilgiliHizmet === y.ilgiliHizmet))
-    .slice(0, 3);
+  // Önce hizmetin önerdikleri, sonra aynı hizmetin öbür yazıları, en son her işe uyan iki yazı
+  const oneriler = [
+    ...hizmet.okumalar,
+    ...REHBER.filter((d) => d.ilgiliHizmet === y.ilgiliHizmet).map((d) => d.adres),
+    "web-sitesi-yaptirirken-dikkat-edilecekler",
+    "web-sitesi-fiyatlari-neye-gore-degisir",
+  ];
+  const digerleri = [...new Set(oneriler)]
+    .filter((adres) => adres !== y.adres)
+    .slice(0, 3)
+    .map((adres) => rehberBul(adres)!);
 
   const yapilandirilmisVeri = {
     "@context": "https://schema.org",
@@ -73,7 +80,7 @@ export default async function RehberYazisiSayfasi({ params }: PageProps<"/rehber
         mainEntity: y.sss.map((s) => ({
           "@type": "Question",
           name: s.soru,
-          acceptedAnswer: { "@type": "Answer", text: s.cevap },
+          acceptedAnswer: { "@type": "Answer", text: duzMetin(s.cevap) },
         })),
       },
     ],

@@ -8,10 +8,11 @@ import type { RehberYazisi } from "./turler";
 // - iPhone'da Kamera uygulaması kodu okur, çıkan bağlantıya dokunulur: support.apple.com/tr-tr/guide/iphone/iphe8bda8762/ios
 // - Yerleşik kamera için Android 9 ve sonrası, kodu yaklaşık 30 cm uzaktan okutma:
 //   support.google.com/accounts/answer/9283368?hl=tr&co=GENIE.Platform%3DAndroid
-// - Kodun dört yanında boş kenar, veri arttıkça karelerin çoğalması: qrcode.com/en/howto/code.html (DENSO WAVE)
-// - Abonelik bitince kodun çalışmaması (bir menü ve bir kod hizmetinin yardım sayfası):
-//   menutiger.helpscoutdocs.com/article/151-what-happens-if-i-don-t-renew-my-plan-or-cancel-my-subscription ,
-//   docs.the-qrcode-generator.com/en/articles/13009388 ; kendi alan adının ayrı ücretli olması: menutiger.com/tr/pricing
+// - Kodun dört yanında en az dört kare boşluk, veri arttıkça karelerin çoğalması: qrcode.com/en/howto/code.html (DENSO WAVE)
+// - Eldeki alana sığan en büyük boyda basmak, kareler büyüdükçe kolay okunması: qrcode.com/en/howto/cell.html (DENSO WAVE,
+//   26 Aralık 2026'da okundu)
+// - Abonelik ya da deneme bitince kodun çalışmaması ve kendi alan adının ayrıca ücretli olması: abonelikle çalışan bir menü ve
+//   bir kod hizmetinin yardım ve fiyat sayfaları; adları bilerek yazılmadı. Metinde bu yüzden "genellikle" ve "çalışmayabilir"
 // - Emre Pide'nin menüsü (beş kategori, 1 ve 1,5 porsiyon fiyatı, telefon ve WhatsApp): menu.emrepide.com.tr
 const yazi: RehberYazisi = {
   adres: "qr-menu-nedir-nasil-calisir",
@@ -31,7 +32,7 @@ const yazi: RehberYazisi = {
     {
       baslik: "Müşteri kodu okutunca ne görür?",
       paragraflar: [
-        "Kamerayı koda tutunca ekranda bir bağlantı belirir, dokununca menü açılır. iPhone'da Kamera uygulaması, Android 9 ve sonrasında telefonun kendi kamerası kodu okur. Restoran, kafe, pastane, otel ve plaj işletmesinde düzen aynıdır.",
+        "Kamerayı koda tutunca ekranda bir bağlantı belirir, dokununca menü açılır. iPhone'da Kamera uygulaması, Android 9 ve sonrasında telefonun kendi kamerası kodu okur.",
         "Kategoriler, ürün fotoğrafları, açıklamalar ve fiyatlar telefona uygun bir düzende görünür. Ürün fotoğrafı, menüyü ilk kez gören misafirin seçimini kolaylaştırır; içindekileri açıklamaya yazmak da garsona sorulan soruları azaltabilir.",
         "Menü internetten açıldığı için telefonun bağlantısı olmalıdır. İşletmenizde çekim zayıfsa misafir Wi-Fi bilgisini kodun yanına yazın. Yazılar telefonda rahat okunacak büyüklükte, fotoğraflar hızlı yüklenecek boyutta olsun.",
         "Menüye telefonla arama ve WhatsApp'tan sipariş düğmeleri de eklenebilir. Örneğin [Emre Pide'nin QR menüsünde](/isler/emre-pide) beş kategori, 1 ve 1,5 porsiyon fiyatları var; müşteri telefonla ya da WhatsApp'tan sipariş verir. İşletmenin tanıtım sitesi ayrı adreste durur; böyle bir site de düşünüyorsanız [tek sayfa mı, kurumsal site mi yazısı](/rehber/tek-sayfa-mi-kurumsal-site-mi) seçimi kolaylaştırır.",
@@ -97,7 +98,7 @@ const yazi: RehberYazisi = {
       maddeler: [
         "Listeyi çıkarın: kategori, ürün adı, kısa açıklama, porsiyon ve vergiler dahil fiyat. Bir tabloya yazın; basılı listeyi de aynı tablodan hazırlarsınız.",
         "Fotoğrafları çekin: önce adından ne olduğu anlaşılmayan ürünleri, hepsini aynı ışıkta.",
-        "Menü türünü ve adresini seçin: adres kısa olsun ve değişmesin. Adres uzadıkça koddaki kareler çoğalıp küçülür.",
+        "Menü türünü ve adresini seçin: adres kısa olsun ve değişmesin. Adres uzadıkça koddaki kareler çoğalıp küçülür, okutmak zorlaşır.",
         "Ürünleri girin, sonra telefondaki fiyatları basılı listeyle satır satır karşılaştırın.",
         "Kodu üretin: kod menünün kendi adresini taşısın. Araya bir kod hizmetinin kısa adresi girerse o hizmetin aboneliği bitince kod çalışmayabilir.",
         "Tek bir kod basıp deneyin: masada, akşam ışığında, yaklaşık 30 cm uzaktan ve birkaç farklı telefonla.",
@@ -113,7 +114,7 @@ const yazi: RehberYazisi = {
       maddeler: [
         "Kodun yanına kısa bir yönlendirme yazın: “Menü için kameranızla okutun.”",
         "Kodu peçetelik ya da tuzluk gibi masadaki eşyaların arkasında kalmayacağı bir yere koyun.",
-        "Kodun dört yanında boşluk bırakın; yazı, çerçeve ya da logo koda değmesin.",
+        "Kodun her yanında en az dört küçük kare (kodu oluşturan karelerden) genişliğinde boşluk bırakın; yazı, çerçeve ya da logo buraya girmesin.",
         "Karta logonuzu ve renklerinizi koyun; misafir kodun size ait olduğunu anlasın.",
         "Arada bir kodların üstüne başka bir etiket yapıştırılıp yapıştırılmadığına bakın; yabancı bir kod misafiri başka bir sayfaya götürür.",
       ],
@@ -150,9 +151,9 @@ const yazi: RehberYazisi = {
         "Evet. Menünüzün PDF'ini internete yükleyip bağlantısından ücretsiz bir araçla kod oluşturabilirsiniz. Kodu bastırmadan önce aracın süre koyup koymadığına bakın; bazı araçların kodu deneme süresi bitince çalışmaz.",
     },
     {
-      soru: "Başka bir firmanın QR menüsünden geçersem kodları yeniden bastırır mıyım?",
+      soru: "Karekodu kaç santim bastırmalıyım?",
       cevap:
-        "Kodun açtığı adrese bağlı. Kod eski firmanın adresini açıyorsa yeniden bastırırsınız. Kendi alan adınızı açıyorsa adres yeni menüye yönlendirilir, masadaki kodlar kalır.",
+        "Herkese uyan tek bir ölçü yok. QR kodu geliştiren DENSO WAVE, ayırdığınız alana sığan en büyük boyu öneriyor; kareler büyüdükçe kod daha kolay okunur. Kararsızsanız aynı kodu iki üç boyda basıp masada telefonla deneyin.",
     },
   ],
   kaynaklar: {
@@ -175,8 +176,12 @@ const yazi: RehberYazisi = {
         adres: "https://support.google.com/accounts/answer/9283368?hl=tr&co=GENIE.Platform%3DAndroid",
       },
       {
-        ad: "DENSO WAVE: QR kodun boyutu ve kenar boşluğu (İngilizce)",
+        ad: "DENSO WAVE: QR kodun kenar boşluğu (İngilizce)",
         adres: "https://www.qrcode.com/en/howto/code.html",
+      },
+      {
+        ad: "DENSO WAVE: QR kodun baskı boyu (İngilizce)",
+        adres: "https://www.qrcode.com/en/howto/cell.html",
       },
     ],
   },

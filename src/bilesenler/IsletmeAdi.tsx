@@ -5,7 +5,7 @@ import { createContext, useContext, useState, type ReactNode } from "react";
 /** Ziyaretçinin teklif formuna yazdığı işletme adı: mesajda ve fanusun tabelasında bu ad görünür. */
 const IsletmeAdiBaglami = createContext<{ ad: string; setAd: (ad: string) => void } | null>(null);
 
-export const AD_SINIRI = 32;
+export const AD_SINIRI = 80;
 
 export function IsletmeAdiSaglayici({ children }: { children: ReactNode }) {
   const [ad, setAd] = useState("");

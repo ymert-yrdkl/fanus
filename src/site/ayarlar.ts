@@ -7,8 +7,8 @@ type SiteAyarlari = {
   adres: string;
   baslik: string;
   aciklama: string;
-  whatsapp: string;
-  telefon: string;
+  /** Görünen telefonlar ("0552 577 14 11" biçiminde); ikisinde de WhatsApp var, teklif formu ilkine gider. */
+  telefonlar: string[];
   eposta: string;
   instagram: string;
   /** Arama motoru doğrulama kodları (Search Console, Bing, Yandex); boşken etiket yazılmaz. Rehber: docs/seo.md */
@@ -24,11 +24,8 @@ export const SITE: SiteAyarlari = {
   aciklama:
     "Kurumsal web sitesi, e-ticaret, QR menü, mobil uygulama ve özel yazılım; Türkiye'nin her yerine uzaktan. Paket fiyatları ve yayındaki işler sitede.",
 
-  // ONAY BEKLİYOR: WhatsApp numarası, ülke koduyla ve boşluksuz (ör. "905xxxxxxxxx").
-  // Boşken WhatsApp düğmeleri gizlenir, teklif e-postayla gönderilir.
-  whatsapp: "",
-  // ONAY BEKLİYOR: görünen telefon (ör. "+90 5xx xxx xx xx"). Boşken gösterilmez.
-  telefon: "",
+  // Yusuf, 26 Aralık 2026
+  telefonlar: ["0552 577 14 11", "0552 553 43 40"],
   // ONAY BEKLİYOR: e-posta kutusunun açılmış olması gerekir.
   eposta: "merhaba@fanussoft.com",
   // ONAY BEKLİYOR: Instagram kullanıcı adı (ör. "fanussoft"). Boşken gösterilmez.
@@ -39,10 +36,15 @@ export const SITE: SiteAyarlari = {
   dogrulama: { google: "YyTz-9kRKzPGPCYAkW6GNwL9h9lzVzSk82qaMucIq1Q", bing: "", yandex: "" },
 };
 
-/** Hazır metinle WhatsApp bağlantısı. Numara yoksa null. */
-export function whatsappBaglantisi(metin: string): string | null {
-  if (!SITE.whatsapp) return null;
-  return `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(metin)}`;
+/** "0552 577 14 11" → "+905525771411": arama bağlantısında ve arama motorlarına verilen işletme bilgisinde. */
+export function uluslararasiNumara(telefon: string): string {
+  return `+9${telefon.replace(/\D/g, "")}`;
+}
+
+/** Numaranın WhatsApp sohbeti; `metin` verilirse mesaj hazır gelir. */
+export function whatsappBaglantisi(telefon: string, metin?: string): string {
+  const sohbet = `https://wa.me/${uluslararasiNumara(telefon).slice(1)}`;
+  return metin ? `${sohbet}?text=${encodeURIComponent(metin)}` : sohbet;
 }
 
 /** Hazır konu ve metinle e-posta bağlantısı. */

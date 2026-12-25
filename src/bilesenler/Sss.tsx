@@ -1,5 +1,6 @@
 import { Plus } from "@phosphor-icons/react/dist/ssr";
 import type { Soru } from "@/site/icerik";
+import { Satir } from "./RehberMetni";
 
 /**
  * Sorular: <details> ile JavaScript'siz açılır. İlk soru açık gelir: en önemli cevap kapalı kutuda kalmasın. Başlık
@@ -15,7 +16,9 @@ export default function Sss({ sorular, ilkAcik = true }: { sorular: Soru[]; ilkA
               <h3 className="baslik-4">{s.soru}</h3>
               <Plus size={22} weight="bold" aria-hidden="true" className="sss-isaret" />
             </summary>
-            <p>{s.cevap}</p>
+            <p>
+              <Satir metin={s.cevap} />
+            </p>
           </details>
         </li>
       ))}

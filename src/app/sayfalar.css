@@ -237,7 +237,6 @@
 .paket {
   display: grid;
   border-top: 1px solid var(--color-cizgi-guclu);
-  scroll-margin-top: var(--ust-yukseklik);
 }
 .paket > * {
   padding: 1.75rem 1.25rem;
@@ -282,7 +281,7 @@
 }
 @media (min-width: 64rem) {
   .paket {
-    grid-template-columns: 5fr 4fr 3fr;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr);
   }
   .paket > * {
     padding: 2.5rem 2rem 3.25rem;
@@ -305,6 +304,11 @@
 .tablo {
   overflow-x: auto;
   overscroll-behavior-x: contain;
+}
+.tablo caption {
+  padding-bottom: 1rem;
+  text-align: left;
+  font-weight: 600;
 }
 .tablo table {
   width: 100%;
@@ -342,17 +346,45 @@
   z-index: 1;
   background: var(--color-zemin);
 }
-.tablo caption {
-  padding-bottom: 1rem;
-  text-align: left;
-  font-weight: 600;
+/* Telefon: sütunlar ekrandan taşmasın diye her satır alt alta bir kutu, sütun başlığı hücrenin üstünde */
+@media (max-width: 47.99rem) {
+  .tablo {
+    overflow: visible;
+  }
+  .tablo table {
+    min-width: 0;
+  }
+  .tablo :is(table, tbody, tr, th, td, caption) {
+    display: block;
+  }
+  .tablo thead {
+    display: none;
+  }
+  .tablo tbody tr {
+    padding-block: 1.25rem;
+    border-top: 2px solid var(--color-yazi);
+  }
+  .tablo tbody :is(th, td) {
+    padding: 0;
+    border: 0 !important;
+  }
+  .tablo tbody tr > :first-child {
+    position: static;
+    font-size: 1.125rem;
+  }
+  .tablo td {
+    margin-top: 0.75rem;
+  }
+  .tablo td::before {
+    content: attr(data-baslik);
+    display: block;
+    font-size: 0.9375rem;
+    color: var(--color-soluk);
+  }
 }
 
 /* ------------------------------------------------------------------ İş satırı (işler sayfası): bilgi solda durur,
    sağda sitenin gerçek sayfası kayar */
-.iss {
-  scroll-margin-top: calc(var(--ust-yukseklik) - 1px);
-}
 .iss-bilgi {
   padding: 3rem 1.25rem 2.25rem;
 }
@@ -491,6 +523,10 @@
   align-items: flex-start;
   gap: 1.5rem;
 }
+.hs-eylem .dugme {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
 @media (min-width: 88rem) {
   .hs-eylem {
     flex-direction: row;
@@ -545,9 +581,6 @@
   min-width: 0;
   font-size: 1.125rem;
   line-height: 1.65;
-}
-.yazi-govde section {
-  scroll-margin-top: calc(var(--ust-yukseklik) + 1.5rem);
 }
 .yazi-govde section + section {
   margin-top: clamp(3rem, 4.4vw, 4.75rem);
@@ -844,14 +877,6 @@
   padding: 1rem;
   background: #ffffff;
 }
-.canli-ac {
-  position: absolute;
-  inset: auto 0 0;
-  display: grid;
-  place-items: center;
-  height: 45%;
-  background: linear-gradient(transparent, rgb(4 7 15 / 0.92) 62%);
-}
 .canli-yazi {
   padding: 2.25rem 1.25rem 3.5rem;
 }
@@ -1083,4 +1108,13 @@
 }
 .kaynaklar ul {
   margin-top: 1rem;
+}
+
+/* İşler sayfasında görüntü ekrandan uzun: ekrana tam girdiği anda kaymaya başlar */
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .iss-goruntu .is-kay {
+      animation-range: contain 0% exit 60%;
+    }
+  }
 }

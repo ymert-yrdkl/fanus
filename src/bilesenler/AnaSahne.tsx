@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { HIZMETLER } from "@/site/icerik";
+import { HIZMETLER, paketBul } from "@/site/icerik";
 import { SAHNELER } from "@/site/sahneler";
 import { dugmeSinifi } from "./dugme";
-import EnDusukFiyat from "./EnDusukFiyat";
+import PaketFiyati from "./PaketFiyati";
 import SahneListesi from "./SahneListesi";
 
 /** Ana sayfanın ilk ekranı: ortada cam fanus, iki yanında başlık, altta beş hizmet, fiyatı ve fanustaki gerçek işi. */
@@ -13,8 +13,8 @@ export default function AnaSahne() {
         <h1 id="ana-baslik" className="sahne-h">
           <span className="sahne-sol">
             <span className="sahne-ust">
-              Web sitesi, e-ticaret ve özel yazılım <br className="max-lg:hidden" />
-              <span className="lg:hidden">· </span>Türkiye’nin her yerine
+              Web sitesi, e-ticaret ve özel yazılım <br />
+              Türkiye’nin her yerine
             </span>{" "}
             <span className="baslik sahne-baslik">
               <span>Web’den</span> <span>üretime,</span>
@@ -26,8 +26,9 @@ export default function AnaSahne() {
             </span>
           </span>
         </h1>
-        <p className="sahne-dar-gizli sahne-sol sahne-metin">
-          Fanustaki siteler gerçek, hepsi yayında. Sizinkini de kurar, yayına alır ve yayında tutarız.
+        <p className="sahne-sol sahne-metin">
+          fanussoft web sitesi, <span className="whitespace-nowrap">e-ticaret</span>, QR menü, mobil uygulama ve özel
+          yazılım yapar. Fanustaki işler gerçek, hepsi yayında.
         </p>
         <div className="sahne-dar-gizli sahne-sag flex flex-wrap items-start gap-3">
           <Link href="/iletisim" className={dugmeSinifi.dolu}>
@@ -44,7 +45,7 @@ export default function AnaSahne() {
           kod: h.kod,
           ad: h.kisaAd,
           sayfa: `/hizmetler/${h.adres}`,
-          fiyat: <EnDusukFiyat adres={h.adres} />,
+          fiyat: <PaketFiyati {...paketBul(SAHNELER[h.kod].paket)} />,
         }))}
       />
     </section>

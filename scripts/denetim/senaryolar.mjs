@@ -208,7 +208,7 @@ export const SENARYOLAR = [
     },
   },
   {
-    ad: "Teklif formu: ?paket= ile paket seçili gelir; ad mesaja, e-posta bağlantısına ve tabelaya girer",
+    ad: "Teklif formu: ?paket= ile paket seçili gelir; ad mesaja, WhatsApp ve e-posta bağlantısına, tabelaya girer",
     genislik: 1440,
     async calistir(sekme, kok, beklenti) {
       await sekme.git(`${kok}/iletisim?paket=kurumsal`);
@@ -224,13 +224,18 @@ export const SENARYOLAR = [
       await sekme.yaz("Üç dilde olsun");
       await bekle(300);
       const m = await sekme.degerlendir(`({
-        mesaj: document.querySelector('form [aria-live="polite"]').textContent,
+        mesaj: document.querySelector('#teklif-mesaj').textContent,
+        whatsapp: decodeURIComponent(document.querySelector('form a[href^="https://wa.me/90"]')?.getAttribute("href") ?? ""),
         eposta: decodeURIComponent(document.querySelector('form a[href^="mailto:"]').getAttribute("href")),
         tabela: document.querySelector(".sahne-tabela").textContent,
       })`);
       beklenti(m.mesaj.includes("Deneme Fırın") && m.mesaj.includes("Üç dilde olsun"), "Ad ve not mesaja girmeli");
       beklenti(m.mesaj.includes("tam paket kurumsal site"), `Paket mesaja girmeli (${m.mesaj})`);
       beklenti(m.eposta.includes("Deneme Fırın") && m.eposta.includes("Üç dilde olsun"), "Ad ve not e-postaya girmeli");
+      beklenti(
+        m.whatsapp.includes("Deneme Fırın") && m.whatsapp.includes("Üç dilde olsun"),
+        "Ad ve not WhatsApp'a girmeli",
+      );
       beklenti(m.tabela === "Deneme Fırın", `Tabelada ad görünmeli (görünen: ${m.tabela})`);
       // İkinci paket eklenince ikisi de mesajda olur; seçim kaldırılınca çıkar
       await sekme.fareyle(".secenek:not(:has(input:checked))");
@@ -268,21 +273,6 @@ export const SENARYOLAR = [
       await bekle(700);
       const once = await sekme.degerlendir(acik);
       beklenti(once.length === 1, `Tek soru açık olmalı (açık: ${once.join(", ")})`);
-    },
-  },
-  {
-    ad: "Canlı menü: düğmeye basınca yayındaki menü telefon ekranında açılır",
-    genislik: 390,
-    async calistir(sekme, kok, beklenti) {
-      await sekme.git(`${kok}/hizmetler/qr-menu`);
-      await sekme.hazirBekle();
-      beklenti(!(await sekme.degerlendir(`!!document.querySelector("iframe")`)), "Basmadan önce dış site yüklenmemeli");
-      await sekme.fareyle(".canli-ac button");
-      beklenti(await sekme.olanaKadar(`!!document.querySelector(".canli-ekran iframe")`, 3000), "Menü açılmalı");
-      const boy = await sekme.degerlendir(
-        `(() => { const r = document.querySelector(".canli-ekran iframe").getBoundingClientRect(); return [r.width, r.height]; })()`,
-      );
-      beklenti(boy[0] > 200 && boy[1] > 400, `Menü telefon ekranını doldurmalı (${boy.map(Math.round).join(" x ")})`);
     },
   },
   {

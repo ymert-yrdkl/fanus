@@ -15,8 +15,8 @@ const ISLER: Record<
   { baslik: string; metin: string; icerik: ReactNode; bag?: { ad: string; adres: string } }
 > = {
   eticaret: {
-    baslik: "Bu işi yapan mağazalar.",
-    metin: "İkisi de yayında; ekranlar sitelerin kendisinden.",
+    baslik: "Bu işi yapan iki mağaza.",
+    metin: "Dijital Baskı Merkezim kendi adresinde satış yapıyor. NFC QR Kartım kendi ürünümüz, deneme adresinde açık.",
     icerik: (
       <div className="duvar duvar-iki kaydirma-gizli">
         <IsKutusu is={isBul("dijitalbaskimerkezim")} bicim="genis" className="is-ilk lg:col-span-8" />
@@ -29,14 +29,13 @@ const ISLER: Record<
     metin: "Ekranlar sitenin kendisinden: kurumsal sayfalar ve ölçü şemalı parça kataloğu.",
     icerik: (
       <div className="duvar duvar-tek kaydirma-gizli">
-        <IsKutusu is={isBul("ayyildizrobotics")} bicim="genis" className="is-ilk lg:col-span-8" />
-        <IsKutusu is={isBul("ayyildizrobotics")} bicim="dar" className="is-son max-lg:hidden lg:col-span-4" />
+        <IsKutusu is={isBul("ayyildizrobotics")} bicim="tam" className="is-ilk is-son lg:col-span-12" />
       </div>
     ),
   },
   qrmenu: {
-    baslik: "Gerçek menü, şu an burada.",
-    metin: "Emre Pide Salonu’nun masalarında okutulan menü. Telefonunuzla okutun ya da sayfada açın.",
+    baslik: "Masada okutulan gerçek menü.",
+    metin: "Emre Pide Salonu’nun müşterisi kodu okutuyor, menü telefonunda açılıyor.",
     icerik: <CanliMenu />,
     bag: { ad: "Emre Pide’nin sitesi ve menüsü", adres: "/isler/emre-pide" },
   },

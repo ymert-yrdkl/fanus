@@ -18,7 +18,7 @@ export default function SorularBolumu() {
       className="bolum kap grid gap-x-[clamp(3rem,7vw,8rem)] gap-y-20 lg:grid-cols-2"
     >
       <div>
-        <h2 className="baslik-2">Karar vermeden önce sorulanlar</h2>
+        <h2 className="baslik-2">Web sitesi yaptırmadan önce sorulanlar</h2>
         <div className="mt-8 md:mt-12">
           <Sss sorular={SSS} />
         </div>

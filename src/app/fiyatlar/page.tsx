@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Cagri from "@/bilesenler/Cagri";
+import PaketFiyati from "@/bilesenler/PaketFiyati";
 import PaketSatiri from "@/bilesenler/PaketSatiri";
 import RehberListesi from "@/bilesenler/RehberListesi";
 import SayfaBasi from "@/bilesenler/SayfaBasi";
@@ -10,27 +11,29 @@ import { SITE } from "@/site/ayarlar";
 import {
   fiyatYaz,
   HIZMETLER,
-  KDV_EKI,
   kdvHaricYaz,
   PAKETLER,
   paketBul,
   SSS,
   YILLIK_YENILEME,
-  type Paket,
   type PaketKodu,
 } from "@/site/icerik";
 import { REHBER } from "@/site/rehber";
 import { jsonLd, sayfaMetasi, sayfaVerisi } from "@/site/seo";
 
-const yil = new Date().getFullYear();
+// Başlıkta yıl yazıyor: sayfa günde bir yeniden üretilir ki 1 Ocak'ta eski yıl kalmasın
+export const revalidate = 86400;
+
 const fiyat = (kod: PaketKodu) => fiyatYaz(paketBul(kod).fiyat ?? 0);
-const SEO = {
-  baslik: `Web Sitesi Fiyatları ${yil}: Kurumsal ve E-ticaret`,
+const seoYaz = () => ({
+  baslik: `Web Sitesi Fiyatları ${new Date().getFullYear()}: Kurumsal ve E-ticaret`,
   aciklama: `Tek sayfa site ${fiyat("tek-sayfa")}, kurumsal site ${fiyat("kurumsal")}, e-ticaret ${fiyat("e-ticaret")}, QR menü ${fiyat("qr-menu")}'dan (+KDV). Her paketin içeriği ve yıllık yenileme bir arada.`,
   yol: "/fiyatlar",
-};
+});
 
-export const metadata: Metadata = sayfaMetasi(SEO);
+export function generateMetadata(): Metadata {
+  return sayfaMetasi(seoYaz());
+}
 
 /** Dar sütunda okunan kısa adlar */
 const KISA_ADLAR: Record<PaketKodu, string> = {
@@ -42,30 +45,27 @@ const KISA_ADLAR: Record<PaketKodu, string> = {
   mobil: "Mobil uygulama",
 };
 
+/** Alt alta altı paket birbirinden zeminiyle ayrılır */
+const ZEMINLER: Partial<Record<PaketKodu, "koyu" | "mavi" | "gri">> = {
+  kurumsal: "koyu",
+  "e-ticaret": "mavi",
+  otomasyon: "gri",
+  mobil: "mavi",
+};
+
 /** Satın almadan önce sorulanlar: genel sorulardan ve hizmet sayfalarından, fiyatla ilgili olanlar */
 const SORULAR = [
   "Fiyatlar neye göre belirleniyor?",
   "Yıllık yenileme ne demek?",
   "Tek sayfayla başlayıp sonra büyütebilir miyim?",
-  'Fiyat neden "başlayan"?',
-  "Fiyat neden teklif üzerine?",
+  "QR menü fiyatı neden ₺9.999'dan başlıyor?",
+  "Özel yazılımın fiyatı neden yazmıyor?",
   "Bir site ne kadar sürede hazır olur?",
 ].map((soru) => [...SSS, ...HIZMETLER.flatMap((h) => h.sss)].find((s) => s.soru === soru)!);
 
 const YAZILAR = ["web-sitesi-fiyatlari-neye-gore-degisir", "tek-sayfa-mi-kurumsal-site-mi"].map((adres) =>
   REHBER.find((y) => y.adres === adres)!,
 );
-
-function Fiyat({ paket }: { paket: Paket }) {
-  if (paket.fiyat === null) return <span className="rakam">Teklifle</span>;
-  return (
-    <span className="rakam">
-      {fiyatYaz(paket.fiyat)}
-      {paket.baslangic && "’dan"}
-      <small className="kdv">{KDV_EKI}</small>
-    </span>
-  );
-}
 
 export default function FiyatlarSayfasi() {
   // Paketler ve fiyatları (KDV hariç)
@@ -88,7 +88,7 @@ export default function FiyatlarSayfasi() {
       url: `${SITE.adres}/hizmetler/${p.hizmet}`,
     })),
   };
-  const yapilandirilmisVeri = { "@context": "https://schema.org", "@graph": [sayfaVerisi(SEO), katalog] };
+  const yapilandirilmisVeri = { "@context": "https://schema.org", "@graph": [sayfaVerisi(seoYaz()), katalog] };
   const paketAdi = (kod: PaketKodu) => <a href={`#${kod}`}>{KISA_ADLAR[kod]}</a>;
 
   return (
@@ -97,16 +97,16 @@ export default function FiyatlarSayfasi() {
       <SayfaBasi
         zemin="mavi"
         iz={[{ ad: "Fiyatlar" }]}
-        ustBaslik={`Web sitesi fiyatları ${yil}`}
+        ustBaslik={`Web sitesi fiyatları ${new Date().getFullYear()}`}
         baslik="Fiyatı baştan söylüyoruz."
-        metin={`Her paketin fiyatı ve içeriği bu sayfada. Yayından sonra yalnız yıllık yenileme ödersiniz: ${kdvHaricYaz(YILLIK_YENILEME)}.`}
+        metin={`Her paketin içeriği bu sayfada. Site, mağaza ve QR menüde yayından sonra bize yılda bir yenileme ödersiniz: ${kdvHaricYaz(YILLIK_YENILEME)}.`}
       >
         <ul className="sb-serit sb-serit-fiyat">
           {PAKETLER.map((p) => (
             <li key={p.kod}>
               <a href={`#${p.kod}`} className="sb-hucre">
                 <b className="baslik-4">{KISA_ADLAR[p.kod]}</b>
-                <Fiyat paket={p} />
+                <PaketFiyati {...p} />
               </a>
             </li>
           ))}
@@ -123,6 +123,13 @@ export default function FiyatlarSayfasi() {
         <div className="mt-10 md:mt-16">
           <Tablo
             etiket="Paketlerin karşılaştırması"
+            darBasliklar={[
+              "",
+              KISA_ADLAR["tek-sayfa"],
+              KISA_ADLAR.kurumsal,
+              KISA_ADLAR["e-ticaret"],
+              KISA_ADLAR["qr-menu"],
+            ]}
             basliklar={[
               <span key="konu" className="sr-only">
                 Konu
@@ -152,7 +159,7 @@ export default function FiyatlarSayfasi() {
               [
                 "Fiyat",
                 ...(["tek-sayfa", "kurumsal", "e-ticaret", "qr-menu"] as const).map((k) => (
-                  <Fiyat key={k} paket={paketBul(k)} />
+                  <PaketFiyati key={k} {...paketBul(k)} />
                 )),
               ],
             ]}
@@ -165,7 +172,7 @@ export default function FiyatlarSayfasi() {
           Paketlerin içindekiler
         </h2>
         {PAKETLER.map((p) => (
-          <PaketSatiri key={p.kod} paket={p} detayLinki />
+          <PaketSatiri key={p.kod} paket={p} detayLinki zemin={ZEMINLER[p.kod]} />
         ))}
       </section>
 

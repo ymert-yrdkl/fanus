@@ -3,6 +3,7 @@ import { ArrowUp, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { SITE } from "@/site/ayarlar";
 import { HIZMETLER, REFERANSLAR } from "@/site/icerik";
 import { Logo } from "./Logo";
+import Telefon from "./Telefon";
 
 const SAYFALAR = [
   { ad: "Ana sayfa", adres: "/" },
@@ -23,27 +24,26 @@ export default function Alt() {
         <div className="max-md:col-span-2 md:col-span-6 lg:col-span-4">
           <Logo />
           <p className="mt-5 max-w-[26em] text-soluk">
-            Web tasarım, e-ticaret, QR ve NFC sistemleri, mobil uygulama, özel yazılım ve otomasyon. Türkiye’nin her
-            yerine.
+            Web tasarım, e-ticaret, QR menü, mobil uygulama, özel yazılım ve otomasyon. Türkiye’nin her yerine.
           </p>
-          <a href={`mailto:${SITE.eposta}`} className="bag mt-5 inline-flex min-h-11 items-center">
-            {SITE.eposta}
-          </a>
-          {SITE.telefon && (
-            <a href={`tel:${SITE.telefon.replace(/\s/g, "")}`} className="bag ml-6 inline-flex min-h-11 items-center">
-              {SITE.telefon}
+          <div className="mt-5 flex flex-wrap gap-x-6">
+            {SITE.telefonlar.map((t) => (
+              <Telefon key={t} numara={t} className="bag inline-flex min-h-11 items-center" />
+            ))}
+            <a href={`mailto:${SITE.eposta}`} className="bag inline-flex min-h-11 items-center">
+              {SITE.eposta}
             </a>
-          )}
-          {SITE.instagram && (
-            <a
-              href={`https://www.instagram.com/${SITE.instagram}/`}
-              target="_blank"
-              rel="noopener"
-              className="bag ml-6 inline-flex min-h-11 items-center"
-            >
-              Instagram
-            </a>
-          )}
+            {SITE.instagram && (
+              <a
+                href={`https://www.instagram.com/${SITE.instagram}/`}
+                target="_blank"
+                rel="noopener"
+                className="bag inline-flex min-h-11 items-center"
+              >
+                Instagram
+              </a>
+            )}
+          </div>
         </div>
         <nav aria-label="Hizmetler" className="max-md:col-span-2 md:col-span-2 lg:col-span-3">
           <p className="font-semibold">Hizmetler</p>
@@ -94,7 +94,7 @@ export default function Alt() {
       </div>
 
       <div className="mt-14 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-cizgi pt-6 text-[0.9375rem] text-silik">
-        <p>© 2026 fanussoft</p>
+        <p>© {new Date().getFullYear()} fanussoft</p>
         <p>Bu site çerez kullanmaz, ziyaretinizi izlemez.</p>
         <a href="#basla" className="inline-flex min-h-11 items-center gap-2 transition-colors hover:text-yazi">
           Başa dön

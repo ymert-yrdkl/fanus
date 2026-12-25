@@ -87,7 +87,10 @@ export default function HizmetlerSayfasi() {
                   ))}
                 </ul>
                 <div className="hs-eylem">
-                  <EnDusukFiyat adres={h.adres} className="hs-fiyat" />
+                  <p>
+                    <EnDusukFiyat adres={h.adres} className="hs-fiyat" />
+                    <span className="mt-2 block text-soluk">{h.fiyatNotu}</span>
+                  </p>
                   <Link href={`/hizmetler/${h.adres}`} className={dugmeSinifi.dolu}>
                     {h.kisaAd} ayrıntıları
                   </Link>

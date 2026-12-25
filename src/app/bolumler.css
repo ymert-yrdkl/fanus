@@ -112,6 +112,9 @@
   .uc-ekran {
     gap: 1.75rem;
     overflow-x: auto;
+    /* Kutuyu kaplayan bağlantının üstünde: parmakla kaydırılabilsin */
+    position: relative;
+    z-index: 5;
     padding: 2.5rem 1.75rem 0;
     scroll-snap-type: x proximity;
   }
@@ -218,7 +221,8 @@
     .is-kay {
       animation: is-kay linear both;
       animation-timeline: --is;
-      animation-range: entry 60% exit 60%;
+      /* Kutu ekranın ortasına gelene kadar sitenin ilk ekranı görünür, sonra kayar */
+      animation-range: contain 50% exit 100%;
     }
   }
 }

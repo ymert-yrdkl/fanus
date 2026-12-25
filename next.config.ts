@@ -41,6 +41,11 @@ const nextConfig: NextConfig = {
         source: "/yazitipi/:dosya*",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
+      // Görseller bir hafta tarayıcıda kalır, sonra arka planda yenilenir
+      {
+        source: "/:dosya(.*\\.(?:avif|webp))",
+        headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" }],
+      },
       {
         source: "/:yol*",
         headers: [

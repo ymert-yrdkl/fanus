@@ -92,7 +92,7 @@ const yazi: RehberYazisi = {
       baslik: "Kararsızsanız sayfa listesi çıkarın",
       paragraflar: [
         "Her hizmeti, her ürün grubunu ve göstermek istediğiniz referansları alt alta yazın. Her satıra bir paragraf yetiyorsa tek sayfa yeter. Satırların kendi fotoğrafları, tablosu ya da uzun açıklaması varsa çok sayfalı yapı gerekir.",
-        "Bütçe de hesaba girer: çok sayfalı site daha çok emek ve daha çok içerik ister. Fiyatı belirleyen kalemleri [web sitesi fiyatları yazısında](/rehber/web-sitesi-fiyatlari-neye-gore-degisir) sıraladık.",
+        "Bütçe de hesaba girer: çok sayfalı site daha çok emek ve daha çok içerik ister. Paketleri [web sitesi fiyatları](/fiyatlar) sayfasında, fiyatı belirleyen kalemleri [ayrı bir yazıda](/rehber/web-sitesi-fiyatlari-neye-gore-degisir) sıraladık.",
         "Listenin altına şu soruların cevabını da yazın:",
       ],
       maddeler: [

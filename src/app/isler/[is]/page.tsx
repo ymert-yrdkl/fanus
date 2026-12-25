@@ -8,11 +8,12 @@ import Gorsel from "@/bilesenler/Gorsel";
 import IsKutusu from "@/bilesenler/IsKutusu";
 import RehberKarti from "@/bilesenler/RehberKarti";
 import { Satir } from "@/bilesenler/RehberMetni";
+import PaketFiyati from "@/bilesenler/PaketFiyati";
 import SayfaBasi from "@/bilesenler/SayfaBasi";
 import Tablo from "@/bilesenler/Tablo";
 import YakinEkran from "@/bilesenler/YakinEkran";
 import { dugmeSinifi } from "@/bilesenler/dugme";
-import { fiyatYaz, KDV_EKI, paketBul, REFERANSLAR } from "@/site/icerik";
+import { paketBul, REFERANSLAR } from "@/site/icerik";
 import { IS_SAYFALARI, isSayfasiBul } from "@/site/isler";
 import { rehberBul } from "@/site/rehber";
 import { ISLETME, jsonLd, sayfaMetasi, sayfaVerisi, tamAdres } from "@/site/seo";
@@ -159,10 +160,8 @@ export default async function IsinSayfasi({ params }: PageProps<"/isler/[is]">) 
           </div>
           <div>
             <p className="font-semibold text-soluk">{paket.ad}</p>
-            <p className="rakam vk-fiyat">
-              {fiyatYaz(paket.fiyat!)}
-              {paket.baslangic && "’dan"}
-              <small className="kdv">{KDV_EKI}</small>
+            <p className="vk-fiyat">
+              <PaketFiyati {...paket} />
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
               <Link href={`/iletisim?paket=${paket.kod}`} className={dugmeSinifi.dolu}>

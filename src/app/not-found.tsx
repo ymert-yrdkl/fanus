@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
 import Cagri from "@/bilesenler/Cagri";
+
+export const metadata: Metadata = { title: "Sayfa bulunamadı", robots: { index: false } };
 
 export default function BulunamadiSayfasi() {
   return (

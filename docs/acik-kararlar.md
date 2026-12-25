@@ -8,7 +8,7 @@ Sitede yer tutucu olan ya da onay bekleyen bilgiler. İletişim değerleri `src/
 | Konu                | Şu an                                             | Not                                                                                      |
 | ------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | E-posta kutusu      | `merhaba@fanussoft.com`, alan adının MX kaydı yok | Siteden gönderilen teklifler ulaşmıyor. Kutu açılmalı ya da çalışan bir adres yazılmalı. |
-| Telefon ve WhatsApp | boş                                               | Boşken düğmeler gizli, teklif yalnız e-postayla gider. WhatsApp biçimi: `905xxxxxxxxx`.  |
+| Telefon ve WhatsApp | 0552 577 14 11 ve 0552 553 43 40 (26 Aralık 2026) | İkisinde de WhatsApp var. Teklif formu ilk numaraya gider (`telefonlar` sırası).         |
 
 ## Metinlerdeki taahhütler
 
@@ -23,6 +23,13 @@ Sitede yer tutucu olan ya da onay bekleyen bilgiler. İletişim değerleri `src/
 | Pakette olmayanlar                      | kısmen yazıldı                                   | Kurumsal e-posta, çeviri, metin yazımı, fotoğraf, logo, QR baskısı; ödeme bölünmesi, teslim süresi, değişiklik hakkı, kaynak kodun kimde kalacağı. Karar verilince paketlere ve sorulara eklenir.              |
 | QR menüde içerik, alerjen, kalori alanı | bilinmiyor                                       | "QR menü zorunlu mu" yazısı müşteriye bunu sordurtuyor; bizdeki cevap da yazılı olmalı.                                                                                                                        |
 
+## Yayın sonrası incelemeden çıkan sorular (26 Aralık 2026)
+
+- **Alan adı ücreti** yenilemeye dahil mi? Fiyatlar sayfası "bize yılda bir yenileme ödersiniz" diyor, alan adını söylemiyor.
+- **Düzeltme hakkı**: "Beğenene kadar düzeltiriz" sınırsız söz olduğu için "Siz onaylamadan kodlamaya geçmeyiz" oldu. Tur sayısı?
+- **QR menüde kaç ürüne kadar** ₺9.999? Sitede "çok sayıda ürün fiyatı artırır" yazıyor, sayı yok.
+- **PatiSkor** ortak ürün olarak mı yazılsın? NFC QR Kartım artık "Kendi ürünümüz" diye geçiyor.
+
 ## İçerik bekleyenler
 
 - **Hakkımızda**: kim yapıyor, kaç yıldır, varsa ekip ve fotoğraf. Sitenin en zayıf yanı güven.
@@ -36,4 +43,5 @@ Sitede yer tutucu olan ya da onay bekleyen bilgiler. İletişim değerleri `src/
 - **menu.emrepide.com.tr ve emrepide.com.tr**: menüde 20, sitede 1 ürün fotoğrafı açılmıyor. Next görsel iyileştiricisi,
   adında Türkçe harf ve boşluk olan dosyalara (`kavurmalı pide.png` gibi) 400 dönüyor. Dosya adları sade harfle yazılırsa
   (`kavurmali-pide.png`) düzelir. Buradaki ekran görüntülerinde fotoğraflar sitenin kendi ham dosyasıyla gösterildi
-  (`scripts/referans-gorselleri.mjs`, `scripts/yakin-cekim.mjs`).
+  (`scripts/referans-gorselleri.mjs`, `scripts/yakin-cekim.mjs`). Düzelene kadar QR menü sayfasındaki "Menüyü burada açın"
+  düğmesi kaldırıldı (`CanliTelefon.tsx`).

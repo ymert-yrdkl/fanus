@@ -15,8 +15,8 @@ PatiSkor (App Store). Hedef seviye: ziyaretçi "keşke bende de olsa" desin.
    token'larıyla (Tailwind'in hazır paleti kapalı: `bg-zemin`, `text-yazi`, `text-soluk`, `text-vurgu`...); zemini
    `data-zemin="koyu|mavi|gri"` değiştirir. Uzun çizgi (—) yok, şişirme sözcük yok, uydurma sayı, iddia ya da ekran yok:
    gösterilen her ekran yayındaki bir işten. Yeni iddianın kaynağı ilgili içerik dosyasının başına yazılır.
-3. İletişim ve kimlik ayarları tek yer: `src/site/ayarlar.ts`; Yusuf'tan beklenenler `docs/acik-kararlar.md`. WhatsApp
-   numarası boşken WhatsApp düğmeleri gizlenir, teklif e-postayla gider.
+3. İletişim ve kimlik ayarları tek yer: `src/site/ayarlar.ts`; Yusuf'tan beklenenler `docs/acik-kararlar.md`. İki telefon da
+   WhatsApp'lı (`telefonlar`); teklif formu ilkine gider, e-posta ikinci yol.
 4. Hareket: kütüphane yok (GSAP, Lenis, three.js 25 Aralık 2026'da kaldırıldı). CSS kaydırma zaman çizelgeleri
    (`view-timeline`), `<ViewTransition>`, IntersectionObserver.
    - Her animasyon `@supports` ve `prefers-reduced-motion: no-preference` içinde; ikisi de yoksa içerik durağan ve tam
@@ -32,7 +32,7 @@ PatiSkor (App Store). Hedef seviye: ziyaretçi "keşke bende de olsa" desin.
 
 - `npm run dev` (:3300) · `npm run build` · `npm run lint` · `npm run typecheck` · `npm run format`. Yeni dinamik sayfadan
   sonra tip hatası çıkarsa `npx next typegen`.
-- `npm run denetim [-- <adres>] [--hizli | --sayfa=/isler | --senaryo]`: bütün sayfalar 8 genişlikte (320-1920) ve 16
+- `npm run denetim [-- <adres>] [--hizli | --sayfa=/isler | --senaryo]`: bütün sayfalar 8 genişlikte (320-1920) ve 15
   etkileşim senaryosu, yaklaşık 2-3 dakika; rapor `.denetim/rapor.md`. Yerelde üretim derlemesine karşı: `npm run build` +
   launch.json `fanus-uretim` (:3400). Her değişiklikten sonra 0 hata. `npm run denetim:lighthouse -- <adres>`.
 - Görseller: `npm run referanslar [kod]` (yayındaki sitelerin uzun ekranları, `public/isler/`), `npm run yakinlar [ad]` (iş

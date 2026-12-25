@@ -18,7 +18,7 @@ export function GET() {
     "",
     `> ${SITE.aciklama}`,
     "",
-    `${MARKA}, Türkiye'nin her yerindeki işletmelere uzaktan web sitesi, e-ticaret, QR menü, NFC kart sistemleri, mobil uygulama ve özel yazılım kuran bir yazılım ve teknoloji stüdyosudur. Görüşmeler telefonla ya da görüntülü yapılır. Fiyatlar sitede açıkça yazılıdır ve KDV hariçtir. Adres: ${SITE.adres}`,
+    `${MARKA}, Türkiye'nin her yerindeki işletmelere uzaktan web sitesi, e-ticaret, QR menü, mobil uygulama ve özel yazılım kuran bir yazılım ve teknoloji stüdyosudur. Görüşmeler telefonla ya da görüntülü yapılır. Fiyatlar sitede açıkça yazılıdır ve KDV hariçtir. Adres: ${SITE.adres}`,
     "",
     "## Hizmetler",
     "",
@@ -54,8 +54,7 @@ export function GET() {
     "## İletişim",
     "",
     `- E-posta: ${SITE.eposta}`,
-    ...(SITE.telefon ? [`- Telefon: ${SITE.telefon}`] : []),
-    ...(SITE.whatsapp ? [`- WhatsApp: https://wa.me/${SITE.whatsapp}`] : []),
+    ...SITE.telefonlar.map((t) => `- Telefon ve WhatsApp: ${t}`),
     `- Teklif formu: ${tamAdres("/iletisim")}`,
     "",
   ];

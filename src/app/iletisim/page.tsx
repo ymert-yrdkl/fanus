@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { WhatsappLogo } from "@phosphor-icons/react/dist/ssr";
 import IletisimSahnesi from "@/bilesenler/IletisimSahnesi";
 import Iz from "@/bilesenler/Iz";
 import Teklif from "@/bilesenler/Teklif";
-import { SITE } from "@/site/ayarlar";
+import Telefon from "@/bilesenler/Telefon";
+import { SITE, whatsappBaglantisi } from "@/site/ayarlar";
 import { jsonLd, sayfaMetasi, sayfaVerisi } from "@/site/seo";
 
 /** Teklif mesajında olursa işe yarayanlar (rehberdeki "fiyatı ne belirler" listesinin kısası). */
@@ -15,22 +17,20 @@ const MESAJDA_OLSUN = [
   "Ne zamana yetişmesi gerektiği",
 ];
 
+/** "Doğrudan" bölümündeki iri adresler */
+const ADRES =
+  "baslik-2 ilt-adres underline decoration-cizgi-guclu decoration-1 underline-offset-[0.18em] hover:decoration-current";
+
 const SEO = {
   baslik: "İletişim ve Teklif Al",
   aciklama:
-    "Web sitesi, e-ticaret, QR menü, mobil uygulama ya da özel yazılım için teklif alın: ne istediğinizi seçin, mesajınız hazırlansın, e-postayla gönderin.",
+    "Web sitesi, e-ticaret, QR menü, mobil uygulama ya da özel yazılım için teklif alın: isteğinizi seçin, hazırlanan mesajı WhatsApp'tan ya da e-postayla gönderin.",
   yol: "/iletisim",
 };
 
 export const metadata: Metadata = sayfaMetasi(SEO);
 
 export default function IletisimSayfasi() {
-  const kanallar = [
-    { ad: "E-posta", deger: SITE.eposta, adres: `mailto:${SITE.eposta}` },
-    ...(SITE.whatsapp ? [{ ad: "WhatsApp", deger: `+${SITE.whatsapp}`, adres: `https://wa.me/${SITE.whatsapp}` }] : []),
-    ...(SITE.telefon ? [{ ad: "Telefon", deger: SITE.telefon, adres: `tel:${SITE.telefon.replace(/\s/g, "")}` }] : []),
-  ];
-
   return (
     <main id="icerik">
       <script
@@ -51,9 +51,15 @@ export default function IletisimSayfasi() {
           <IletisimSahnesi />
         </section>
         <div className="ilt-form">
-          <p className="on-yazi mb-9">
-            Ne istediğinizi seçin, mesajınız hazırlansın. Gerisini görüşmede birlikte netleştiririz.
-          </p>
+          <div className="on-yazi mb-9">
+            <p>Ne istediğinizi seçin, mesajınız hazırlansın. Gerisini görüşmede birlikte netleştiririz.</p>
+            <p className="mt-3 flex flex-wrap items-center gap-x-6">
+              <span className="max-sm:w-full">Aramak isterseniz:</span>
+              {SITE.telefonlar.map((t) => (
+                <Telefon key={t} numara={t} className="bag inline-flex min-h-11 items-center text-yazi" />
+              ))}
+            </p>
+          </div>
           <Teklif />
         </div>
       </div>
@@ -92,23 +98,35 @@ export default function IletisimSayfasi() {
       <section data-zemin="koyu" aria-labelledby="kanallar" className="bolum">
         <div className="kap grid gap-x-16 gap-y-10 lg:grid-cols-[5fr_7fr]">
           <h2 id="kanallar" className="baslik-2">
-            Doğrudan da yazabilirsiniz
+            Doğrudan arayın ya da yazın
           </h2>
           <dl className="grid gap-9">
-            {kanallar.map((k) => (
-              <div key={k.ad}>
-                <dt className="text-soluk">{k.ad}</dt>
-                <dd>
+            <div>
+              <dt className="text-soluk">Telefon ve WhatsApp</dt>
+              {SITE.telefonlar.map((t) => (
+                <dd key={t} className="flex flex-wrap items-center gap-x-8">
+                  <Telefon numara={t} className={ADRES} />
                   <a
-                    href={k.adres}
-                    {...(k.adres.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
-                    className="baslik-2 ilt-adres underline decoration-cizgi-guclu decoration-1 underline-offset-[0.18em] hover:decoration-current"
+                    href={whatsappBaglantisi(t)}
+                    target="_blank"
+                    rel="noopener"
+                    aria-label={`WhatsApp’tan yazın: ${t}`}
+                    className="bag inline-flex min-h-11 items-center gap-2"
                   >
-                    {k.deger}
+                    <WhatsappLogo size={20} weight="fill" aria-hidden="true" />
+                    WhatsApp
                   </a>
                 </dd>
-              </div>
-            ))}
+              ))}
+            </div>
+            <div>
+              <dt className="text-soluk">E-posta</dt>
+              <dd>
+                <a href={`mailto:${SITE.eposta}`} className={ADRES}>
+                  {SITE.eposta}
+                </a>
+              </dd>
+            </div>
             <div>
               <dt className="text-soluk">Görüşme</dt>
               <dd className="baslik-3 mt-1 max-w-[24em]">

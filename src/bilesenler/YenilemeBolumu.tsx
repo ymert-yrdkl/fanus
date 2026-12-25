@@ -18,8 +18,8 @@ export default function YenilemeBolumu() {
           </span>
         </h2>
         <p className="on-yazi">
-          Site yayına girdikten sonra her yıl ödenir. Bütün paketlerde aynı; siteniz yayında kaldığı sürece çalışır,
-          güncel ve güvende kalır.
+          Site yayına girdikten sonra her yıl ödenir. Site, mağaza ve QR menü paketlerinde aynıdır, özel yazılım ve
+          mobil uygulamada teklifte yazar. Siteniz yayında kaldığı sürece güncel ve güvende kalır.
         </p>
       </div>
       <ul className="izgara izgara-3 mt-10 md:mt-16">
