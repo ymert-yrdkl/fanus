@@ -58,7 +58,7 @@ const yazi: RehberYazisi = {
       paragraflar: [
         "Üçünde de masadaki kod aynı görünür; fark, kodun açtığı sayfanın kimin elinde durduğudur. PDF menü, basılı menünüzün internete yüklenen dosyasıdır. Abonelikli menü, hazır bir menü programını aylık ya da yıllık ücretle kullanmaktır. Kendi menünüz, işletmeniz için kurulan ve kendi adresinizde duran sayfadır.",
         "PDF seçerseniz dosyanın bağlantısına dikkat edin: dosya yenilenince adresi de değişebilir ve masadaki kod eski menüyü ya da boş bir sayfayı açar. Abonelik seçerseniz önce şunları sorun: ödeme biterse kod ne gösterir, ürün listesini dosya olarak alabilir miyim?",
-        "Bizim [QR menü hizmetimizde](/hizmetler/qr-menu) kurulum bir kez ödenir ve ₺9.999 +KDV'den başlar; yıllık yenileme ₺2.399 +KDV'dir, sunucu, güncelleme ve yedeği kapsar. Başlangıç fiyatı tek dilli, standart sayıda ürünlü menü içindir; dil, şube ve masadan sipariş fiyatı artırır.",
+        "Bizim [QR menü hizmetimizde](/hizmetler/qr-menu) kurulum bir kez ödenir ve ₺9.999 +KDV'den başlar; yıllık yenileme ₺2.399 +KDV'dir, sunucu, güncelleme ve yedeği kapsar. Başlangıç fiyatı tek dilli menü içindir, ürün sayısında sınır yoktur; dil, şube ve masadan sipariş fiyatı artırır.",
         "Masalar için baskıya hazır kodlar, işletmenizin logosu ve renkleriyle gelir. Menünüzü [iletişim sayfamızdan](/iletisim) gönderirseniz kapsamı birlikte belirleriz.",
       ],
       tablo: {

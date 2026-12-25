@@ -140,7 +140,7 @@ export const PAKETLER: Paket[] = [
     yenileme: YILLIK_YENILEME,
     ozet: "Restoran, kafe ve pastaneler için masadan okutulan dijital menü; fiyatları panelden anında değiştirirsiniz.",
     maddeler: [
-      "Kategorili dijital menü",
+      "Sınırsız ürün ve kategori",
       "Ürün fotoğrafları ve açıklamaları",
       "Porsiyona göre fiyat (1 porsiyon, 1,5 porsiyon gibi)",
       "Panelden anında fiyat ve ürün güncelleme",
@@ -150,7 +150,7 @@ export const PAKETLER: Paket[] = [
     ],
     disinda: {
       baslik: "Fiyatı artıranlar",
-      maddeler: ["Birden çok dil", "Birden çok şube", "Çok sayıda ürün", "Masadan sipariş alma"],
+      maddeler: ["Birden çok dil", "Birden çok şube", "Masadan sipariş alma"],
     },
   },
   {
@@ -483,7 +483,7 @@ export const HIZMETLER: Hizmet[] = [
       },
     ],
     paketler: ["qr-menu"],
-    fiyatNotu: "Dil, şube ve ürün sayısı arttıkça değişir",
+    fiyatNotu: "Sınırsız ürün. Dil, şube ve masadan sipariş artırır",
     okumalar: ["qr-menu-zorunlu-mu", "qr-menu-nedir-nasil-calisir"],
     referanslar: ["emrepide", "nfcqrkartim"],
     sss: [
@@ -495,7 +495,7 @@ export const HIZMETLER: Hizmet[] = [
       {
         soru: "QR menü fiyatı neden ₺9.999'dan başlıyor?",
         cevap:
-          "Başlangıç fiyatı tek şube, tek dil ve olağan büyüklükte bir menü içindir. Dil, şube ve ürün sayısı arttıkça ya da masadan sipariş istenince fiyat artar; tutarı işe başlamadan yazılı söyleriz.",
+          "Başlangıç fiyatı tek şube ve tek dilde bir menü içindir; ürün sayısında sınır yoktur. Birden çok dil, birden çok şube ya da masadan sipariş istenince fiyat artar; tutarı işe başlamadan yazılı söyleriz.",
       },
       {
         soru: "Müşterinin uygulama indirmesi gerekir mi?",
@@ -509,7 +509,7 @@ export const HIZMETLER: Hizmet[] = [
       {
         soru: "Menü birden çok dilde olur mu?",
         cevap:
-          "Olur. Ürün adları ve açıklamaları istediğiniz dillerde girilir, müşteri menüde dilini seçer. Çok dilli menüde fiyat, dil ve ürün sayısına göre başlangıç fiyatının üstüne çıkar.",
+          "Olur. Ürün adları ve açıklamaları istediğiniz dillerde girilir, müşteri menüde dilini seçer. Çok dilli menüde fiyat, dil sayısına göre başlangıç fiyatının üstüne çıkar.",
       },
     ],
   },

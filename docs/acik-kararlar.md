@@ -27,7 +27,7 @@ Sitede yer tutucu olan ya da onay bekleyen bilgiler. İletişim değerleri `src/
 
 - **Alan adı ücreti** yenilemeye dahil mi? Fiyatlar sayfası "bize yılda bir yenileme ödersiniz" diyor, alan adını söylemiyor.
 - **Düzeltme hakkı**: "Beğenene kadar düzeltiriz" sınırsız söz olduğu için "Siz onaylamadan kodlamaya geçmeyiz" oldu. Tur sayısı?
-- **QR menüde kaç ürüne kadar** ₺9.999? Sitede "çok sayıda ürün fiyatı artırır" yazıyor, sayı yok.
+- QR menüde ürün sınırı yok (Yusuf, 26 Aralık 2026). Fiyatlara revize gelecek (Yusuf); o zamana kadar bugünkü hâli kalır.
 - **PatiSkor** ortak ürün olarak mı yazılsın? NFC QR Kartım artık "Kendi ürünümüz" diye geçiyor.
 
 ## İçerik bekleyenler
