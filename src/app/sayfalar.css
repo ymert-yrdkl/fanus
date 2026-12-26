@@ -877,6 +877,14 @@
   padding: 1rem;
   background: #ffffff;
 }
+.canli-ac {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  place-items: center;
+  height: 45%;
+  background: linear-gradient(transparent, rgb(4 7 15 / 0.92) 62%);
+}
 .canli-yazi {
   padding: 2.25rem 1.25rem 3.5rem;
 }

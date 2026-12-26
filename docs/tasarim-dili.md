@@ -18,7 +18,7 @@ yayındaki gerçek işlerimiz durur.
 
 ## İşaret ve ışık
 
-İşaret `[ · ]`: fanusun iki cam duvarı ve ortada ışık (`Logo.tsx`, `icon.svg`). Düz metinde `[.]`. Yazım
+İşaret `[ · ]`: fanusun iki cam duvarı kare çerçeve kurar, ortadaki ışık eşkenar dörtgen (`Logo.tsx`, `icon.svg`). Düz metinde `[.]`. Yazım
 **fanus**soft ("soft" soluk). Işık mavi `--color-isik-koyu`, halesi mor-mavi `--color-isik`. Ateş (`ates.ts`): 2B
 tuvalde yukarı akan gürültü; kenarı mor, gövdesi mavi, tabanı beyaz-mavi. Yalnız boş fanusta yanar (`AtesliFanus`:
 iletişim, sayfa sonu çağrıları, 404) ve yalnız ekrandayken çizilir. Reddedilenler: turuncu alev, düz ikon gibi alev,

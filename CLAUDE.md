@@ -33,7 +33,7 @@ PatiSkor (App Store). Hedef seviye: ziyaretçi "keşke bende de olsa" desin.
 
 - `npm run dev` (:3300) · `npm run build` · `npm run lint` · `npm run typecheck` · `npm run format`. Yeni dinamik sayfadan
   sonra tip hatası çıkarsa `npx next typegen`.
-- `npm run denetim [-- <adres>] [--hizli | --sayfa=/isler | --senaryo]`: bütün sayfalar 8 genişlikte (320-1920) ve 16
+- `npm run denetim [-- <adres>] [--hizli | --sayfa=/isler | --senaryo]`: bütün sayfalar 8 genişlikte (320-1920) ve 17
   etkileşim senaryosu, yaklaşık 2-3 dakika; rapor `.denetim/rapor.md`. Yerelde üretim derlemesine karşı: `npm run build` +
   launch.json `fanus-uretim` (:3400). Her değişiklikten sonra 0 hata. `npm run denetim:lighthouse -- <adres>`.
 - Görseller: `npm run referanslar [kod]` (yayındaki sitelerin uzun ekranları, `public/isler/`), `npm run yakinlar [ad]` (iş

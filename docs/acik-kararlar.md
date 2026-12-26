@@ -40,8 +40,5 @@ Sitede yer tutucu olan ya da onay bekleyen bilgiler. İletişim değerleri `src/
 
 ## Referans sitelerde görülen sorunlar (25 Aralık 2026)
 
-- **menu.emrepide.com.tr ve emrepide.com.tr**: menüde 20, sitede 1 ürün fotoğrafı açılmıyor. Next görsel iyileştiricisi,
-  adında Türkçe harf ve boşluk olan dosyalara (`kavurmalı pide.png` gibi) 400 dönüyor. Dosya adları sade harfle yazılırsa
-  (`kavurmali-pide.png`) düzelir. Buradaki ekran görüntülerinde fotoğraflar sitenin kendi ham dosyasıyla gösterildi
-  (`scripts/referans-gorselleri.mjs`, `scripts/yakin-cekim.mjs`). Düzelene kadar QR menü sayfasındaki "Menüyü burada açın"
-  düğmesi kaldırıldı (`CanliTelefon.tsx`).
+- **menu.emrepide.com.tr ve emrepide.com.tr**: açılmayan 20 menü fotoğrafı 26 Aralık 2026'da düzeltildi (dosya adları
+  sadeleşti, ymert-yrdkl/emre-pide `b719f09`); QR menü sayfasındaki "Menüyü burada açın" düğmesi geri geldi.

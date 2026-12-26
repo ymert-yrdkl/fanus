@@ -325,6 +325,21 @@ export const SENARYOLAR = [
     },
   },
   {
+    ad: "Canlı menü: düğmeye basınca yayındaki menü telefon ekranında açılır",
+    genislik: 390,
+    async calistir(sekme, kok, beklenti) {
+      await sekme.git(`${kok}/hizmetler/qr-menu`);
+      await sekme.hazirBekle();
+      beklenti(!(await sekme.degerlendir(`!!document.querySelector("iframe")`)), "Basmadan önce dış site yüklenmemeli");
+      await sekme.fareyle(".canli-ac button");
+      beklenti(await sekme.olanaKadar(`!!document.querySelector(".canli-ekran iframe")`, 3000), "Menü açılmalı");
+      const boy = await sekme.degerlendir(
+        `(() => { const r = document.querySelector(".canli-ekran iframe").getBoundingClientRect(); return [r.width, r.height]; })()`,
+      );
+      beklenti(boy[0] > 200 && boy[1] > 400, `Menü telefon ekranını doldurmalı (${boy.map(Math.round).join(" x ")})`);
+    },
+  },
+  {
     ad: "Hareket azaltma tercihi: süreç sabitlenmeden dört adım alt alta, ateş yanmaz, her yazı görünür",
     genislik: 1440,
     async calistir(sekme, kok, beklenti) {

@@ -1,9 +1,9 @@
 /*
-  fanus işareti, 32x32'lik kutuda: [ · ] — iki köşeli parantez (fanusun iki cam duvarı; aynı zamanda kod) ve ortada
-  camın içindeki ışık. Klavyeyle yazılışı "[ · ]". Parantezler currentColor, nokta markanın ışık rengi; zeminden
-  bağımsızdır.
+  fanus işareti, 32x32'lik kutuda: iki köşeli parantez (fanusun iki cam duvarı; aynı zamanda kod) kare bir çerçeve
+  kurar, ortada camın içindeki ışık eşkenar dörtgen (Yusuf, 26 Aralık 2026). Klavyeyle yazılışı "[ · ]". Parantezler
+  currentColor, ışık markanın rengi; zeminden bağımsızdır. Aynı çizim: src/app/icon.svg.
 */
-const CIZGILER = ["M12.5 5H7V27H12.5", "M19.5 5H25V27H19.5"];
+const CIZGILER = ["M11.45 5.45H5.45V26.55H11.45", "M20.55 5.45H26.55V26.55H20.55"];
 
 export function FanusIsareti({ className = "size-7" }: { className?: string }) {
   return (
@@ -11,8 +11,8 @@ export function FanusIsareti({ className = "size-7" }: { className?: string }) {
       {CIZGILER.map((d) => (
         <path key={d} d={d} stroke="currentColor" strokeWidth={2.9} />
       ))}
-      <circle cx={16} cy={16} r={5} fill="var(--color-isik)" opacity={0.4} className="isaret-hale" />
-      <circle cx={16} cy={16} r={2.9} fill="var(--color-isik-koyu)" className="isaret-isik" />
+      <path d="M16 9.4L22.6 16L16 22.6L9.4 16Z" fill="var(--color-isik)" opacity={0.4} className="isaret-hale" />
+      <path d="M16 11.9L20.1 16L16 20.1L11.9 16Z" fill="var(--color-isik-koyu)" className="isaret-isik" />
     </svg>
   );
 }
