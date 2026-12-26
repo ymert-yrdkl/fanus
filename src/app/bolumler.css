@@ -143,12 +143,57 @@
     min-height: min(46vw, 54rem);
   }
   .is-genis .is-dar-ekran,
+  .is-yarim .is-dar-ekran,
   .is-tam .is-dar-ekran {
     display: none;
   }
   .is-dar .is-dar-ekran {
     width: 62%;
     height: 90%;
+  }
+}
+/* Ana sayfadaki duvar: üstte iki bilgisayar, altta üç telefon ekranı. Hepsi aynı düz zeminde, kenarlarında boşlukla ve
+   sahnenin altından taşarak durur; hiçbir ekran kutuyu doldurmaz, göz önce işin adını okur. */
+.duvar-ana .is-sahne {
+  background: var(--color-kart);
+}
+/* Ekran kutunun içinde yukarı kayarken üstündeki boşluk kapanmasın */
+.duvar-ana .is-yarim .is-sahne::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  height: 2.5rem;
+  background: var(--color-kart);
+}
+@media (max-width: 63.99rem) {
+  .duvar-ana .is-yarim .is-sahne::before {
+    display: none;
+  }
+}
+@media (min-width: 64rem) {
+  .duvar-ana .is-kutu {
+    --sol: 1.5rem;
+    --sag: 1.5rem;
+  }
+  .duvar-ana .is-ilk {
+    --sol: max(2.5rem, calc(50vw - 55rem));
+  }
+  .duvar-ana .is-son {
+    --sag: max(2.5rem, calc(50vw - 55rem));
+  }
+  .duvar-ana .is-yarim .is-sahne {
+    min-height: min(29vw, 34rem);
+  }
+  .duvar-ana .is-yarim .is-masaustu {
+    inset: 2.5rem var(--sag) auto var(--sol);
+  }
+  .duvar-ana .is-dar .is-sahne {
+    min-height: min(33vw, 38rem);
+  }
+  .duvar-ana .is-dar .is-dar-ekran {
+    width: 46%;
+    height: calc(100% - 2.875rem);
   }
 }
 @media (max-width: 63.99rem) {

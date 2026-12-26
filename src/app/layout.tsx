@@ -13,6 +13,8 @@ import "./globals.css";
 import "./sahne.css";
 import "./bolumler.css";
 import "./sayfalar.css";
+// Neon teması: bu satır silinirse site mavi hâline döner
+import "./neon.css";
 
 // Yazı tipleri kendi sunucumuzdan, küçültülmüş (scripts/yazitipi-uret.py › src/app/yazitipleri.css)
 
