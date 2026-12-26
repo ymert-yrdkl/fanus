@@ -5,6 +5,7 @@ import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import Cagri from "@/bilesenler/Cagri";
 import EkranGorseli from "@/bilesenler/EkranGorseli";
 import { UcEkran } from "@/bilesenler/IsKutusu";
+import Satir from "@/bilesenler/Satir";
 import SayfaBasi from "@/bilesenler/SayfaBasi";
 import { dugmeSinifi } from "@/bilesenler/dugme";
 import { HIZMETLER, REFERANSLAR } from "@/site/icerik";
@@ -99,7 +100,9 @@ export default function IslerSayfasi() {
               )}
               <ul className="liste mt-8">
                 {r.maddeler.map((m) => (
-                  <li key={m}>{m}</li>
+                  <li key={m}>
+                    <Satir metin={m} />
+                  </li>
                 ))}
               </ul>
               <div className="iss-eylem flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -120,7 +123,7 @@ export default function IslerSayfasi() {
             </div>
             <div className="iss-goruntu">
               {r.masaustu && (
-                <div className="is-masaustu is-kay" style={{ "--kay": 40 } as CSSProperties}>
+                <div className="is-masaustu is-kay">
                   <EkranGorseli
                     bicim="masaustu"
                     yol={r.masaustu}

@@ -9,8 +9,21 @@ const sayfaAcildi = (sekme, yol) =>
     !document.documentElement.matches(":active-view-transition")`);
 
 const adresi = (sekme) => sekme.degerlendir("location.pathname + location.search");
-const panelGorunur = (sekme) =>
-  sekme.degerlendir(`getComputedStyle(document.querySelector(".ust-panel")).visibility === "visible"`);
+// Açılır panelin görünen oranı (0-1). Panelin kutusu hep tam boydur, görünen kısmı içindeki listenin kırpması belirler;
+// kutuya bakan ölçü yanılır.
+const PANEL_ORANI = `(() => {
+  const panel = document.querySelector(".ust-panel");
+  if (getComputedStyle(panel).display === "none") return 0;
+  const kirpma = getComputedStyle(panel.firstElementChild).clipPath.match(/(-?[\\d.]+)%/);
+  return kirpma ? 1 - parseFloat(kirpma[1]) / 100 : 1;
+})()`;
+const panelAcildi = (sekme) => sekme.olanaKadar(`${PANEL_ORANI} > 0.5`, 3000);
+/** Panel kapandı ve kapalı kaldı mı? */
+const panelKapandi = async (sekme) => {
+  const kapandi = await sekme.olanaKadar(`${PANEL_ORANI} < 0.02`, 3000);
+  await bekle(400);
+  return kapandi && sekme.degerlendir(`${PANEL_ORANI} < 0.02`);
+};
 const seciliPaketler = (sekme) =>
   sekme.degerlendir(
     `[...document.querySelectorAll(".secenek input:checked")].map((i) => i.closest("label").querySelector("b").textContent)`,
@@ -24,13 +37,31 @@ export const SENARYOLAR = [
       await sekme.git(`${kok}/fiyatlar`);
       await sekme.hazirBekle();
       await sekme.fareyle('header a[href="/hizmetler"]', false);
-      await bekle(400);
-      beklenti(await panelGorunur(sekme), "Fare üstündeyken açılır panel açılmalı");
+      beklenti(await panelAcildi(sekme), "Fare üstündeyken açılır panel açılmalı");
       await sekme.fareyle('header a[href="/hizmetler"]');
       beklenti(await sayfaAcildi(sekme, "/hizmetler"), `Hizmetler sayfası açılmalı (açılan: ${await adresi(sekme)})`);
-      await bekle(400);
-      beklenti(!(await panelGorunur(sekme)), "Yeni sayfada açılır panel kapalı olmalı (fare hâlâ üstünde)");
+      beklenti(await panelKapandi(sekme), "Yeni sayfada açılır panel kapalı olmalı (fare hâlâ üstünde)");
       beklenti((await sekme.degerlendir("scrollY")) === 0, "Yeni sayfa baştan başlamalı");
+    },
+  },
+  {
+    ad: "Tıklayıp fareyi sayfa geçişi sürerken çeken, “Hizmetler”e dönünce paneli ilk gelişte açık bulur",
+    genislik: 1440,
+    async calistir(sekme, kok, beklenti) {
+      const git = (x, y) => sekme.gonder("Input.dispatchMouseEvent", { type: "mouseMoved", x, y });
+      for (const ara of [30, 150, 400]) {
+        await git(700, 850);
+        await sekme.git(`${kok}/`);
+        await sekme.hazirBekle();
+        await sekme.fareyle('header a[href="/hizmetler"]');
+        await bekle(ara);
+        await git(900, 600);
+        await git(905, 640);
+        beklenti(await sayfaAcildi(sekme, "/hizmetler"), `Hizmetler sayfası açılmalı (${ara} ms sonra çekilince)`);
+        beklenti(await panelKapandi(sekme), `Fare uzaktayken panel kapalı olmalı (${ara} ms)`);
+        await sekme.fareyle('header a[href="/hizmetler"]', false);
+        beklenti(await panelAcildi(sekme), `Geri gelince panel ilk seferde açılmalı (${ara} ms)`);
+      }
     },
   },
   {
@@ -40,14 +71,112 @@ export const SENARYOLAR = [
       await sekme.git(`${kok}/`);
       await sekme.hazirBekle();
       await sekme.fareyle('header a[href="/hizmetler"]', false);
-      await bekle(400);
+      beklenti(await sekme.olanaKadar(`${PANEL_ORANI} === 1`, 3000), "Panel açılmalı");
       await sekme.fareyle('.ust-panel a[href="/hizmetler/e-ticaret"]');
       beklenti(
         await sayfaAcildi(sekme, "/hizmetler/e-ticaret"),
         `E-ticaret sayfası açılmalı (açılan: ${await adresi(sekme)})`,
       );
-      await bekle(400);
-      beklenti(!(await panelGorunur(sekme)), "Açılır panel kapanmalı");
+      beklenti(await panelKapandi(sekme), "Açılır panel kapanmalı");
+    },
+  },
+  {
+    ad: "Üst menüde aynı anda tek kutu yanar: başka hücreye gelince “Teklif al” söner, ayrılınca yeniden yanar",
+    genislik: 1440,
+    async calistir(sekme, kok, beklenti) {
+      await sekme.git(`${kok}/`);
+      await sekme.hazirBekle();
+      const sonuk = `/[/,] 0\\)$/.test(getComputedStyle(document.querySelector(".ust-teklif")).backgroundColor)`;
+      beklenti(await sekme.olanaKadar(`!${sonuk}`, 2000), "Dururken “Teklif al” yanmalı");
+      await sekme.fareyle('header a[href="/fiyatlar"]', false);
+      beklenti(await sekme.olanaKadar(sonuk, 3000), "Fiyatlar'ın üstündeyken “Teklif al” sönmeli");
+      await sekme.fareyle("header .ust-teklif", false);
+      beklenti(await sekme.olanaKadar(`!${sonuk}`, 3000), "Kendi üstüne gelince “Teklif al” yeniden yanmalı");
+    },
+  },
+  {
+    ad: "“Hizmetler” paneli: fare geçerken açılmaz, eğik inerken kapanmaz, başka hücrede durunca ve Escape'le kapanır",
+    genislik: 1440,
+    async calistir(sekme, kok, beklenti) {
+      await sekme.git(`${kok}/`);
+      await sekme.hazirBekle();
+      const git = (x, y) => sekme.gonder("Input.dispatchMouseEvent", { type: "mouseMoved", x, y });
+      const [x, y] = await sekme.degerlendir(
+        `(() => { const k = document.querySelector('header a[href="/hizmetler"]').getBoundingClientRect(); return [k.x + k.width / 2, k.y + k.height / 2]; })()`,
+      );
+      // Fare "Hizmetler"in üstünden aşağı, sayfaya geçer. Bilgisayar yavaşken iki olayın arası açılabilir: hücrede geçen
+      // süre sayfanın kendi saatiyle ölçülür, uzun kaldıysa bu bir "geçiş" değildir ve yeniden denenir.
+      await sekme.degerlendir(`(() => {
+        const hucre = document.querySelector(".ust-acilir");
+        hucre.addEventListener("pointerenter", (o) => { window.__gecis = { giris: o.timeStamp }; });
+        hucre.addEventListener("pointerleave", (o) => { window.__gecis.sure = o.timeStamp - window.__gecis.giris; });
+        window.__enCok = 0;
+        const bak = () => { window.__enCok = Math.max(window.__enCok, ${PANEL_ORANI}); requestAnimationFrame(bak); };
+        bak();
+      })()`);
+      let gecti = false;
+      for (let deneme = 0; deneme < 6 && !gecti; deneme++) {
+        await sekme.degerlendir("window.__gecis = {}, window.__enCok = 0");
+        await Promise.all([git(x, y), git(x, y + 300)]);
+        await bekle(400);
+        gecti = await sekme.degerlendir("window.__gecis.sure < 70");
+        const enCok = await sekme.degerlendir("window.__enCok");
+        if (gecti)
+          beklenti(enCok < 0.02, `Fare yoldan geçerken panel görünmemeli (en çok %${Math.round(enCok * 100)})`);
+        await git(x, 880);
+        await bekle(700);
+      }
+      beklenti(gecti, "Farenin geçişi altı denemede de ölçülemedi");
+      await git(x, y);
+      beklenti(await panelAcildi(sekme), "Panel üzerinde durunca açılmalı");
+      // Yol, yandaki iki hücrenin üstünden geçip panelin son sütununa iner
+      for (const [k, dy] of [
+        [0.2, 8],
+        [0.4, 18],
+        [1, 90],
+      ])
+        await git(x + (1280 - x) * k, y + dy);
+      await bekle(500);
+      beklenti(
+        await sekme.degerlendir(
+          `document.querySelector('.ust-panel a[href="/hizmetler/mobil-uygulama"]').matches(":hover")`,
+        ),
+        "Eğik yolun sonunda son hizmetin üstünde olunmalı",
+      );
+      await sekme.fareyle('header a[href="/rehber"]', false);
+      beklenti(await panelKapandi(sekme), "Başka hücrede durunca panel kapanmalı");
+      await git(x, y);
+      beklenti(await panelAcildi(sekme), "Panele geri gelince yeniden açılmalı");
+      await sekme.tus("Escape", 27);
+      beklenti(await panelKapandi(sekme), "Escape fareyle açılan paneli kapatmalı");
+    },
+  },
+  {
+    ad: "Açık panel ekranda asılı kalmaz: kaydırınca çubukla gider, sağ tuşla basılan bağlantıdan fare çekilince kapanır",
+    genislik: 1440,
+    async calistir(sekme, kok, beklenti) {
+      const fare = (type, x, y, ek) => sekme.gonder("Input.dispatchMouseEvent", { type, x, y, ...ek });
+      const karartma = `getComputedStyle(document.querySelector("header.ust"), "::after").opacity`;
+      for (const adim of ["kaydir", "sag-tus"]) {
+        await sekme.git(`${kok}/hizmetler/e-ticaret`);
+        await sekme.hazirBekle();
+        const [x, y] = await sekme.degerlendir(
+          `(() => { const k = document.querySelector('header a[href="/hizmetler"]').getBoundingClientRect(); return [k.x + k.width / 2, k.y + k.height / 2]; })()`,
+        );
+        await fare("mouseMoved", x, y);
+        beklenti(await panelAcildi(sekme), `Panel üzerinde durunca açılmalı (${adim})`);
+        await fare("mouseMoved", x, y + 150);
+        if (adim === "kaydir") {
+          for (let i = 0; i < 3; i++)
+            await fare("mouseWheel", x, y + 150, { deltaX: 0, deltaY: 300 }).then(() => bekle(120));
+        } else {
+          for (const tur of ["mousePressed", "mouseReleased"])
+            await fare(tur, x, y + 150, { button: "right", clickCount: 1 });
+          await fare("mouseMoved", x, 860);
+        }
+        beklenti(await panelKapandi(sekme), `Panel ekranda asılı kalmamalı (${adim})`);
+        beklenti(await sekme.olanaKadar(`${karartma} === "0"`, 2000), `Sayfanın karartması kalkmalı (${adim})`);
+      }
     },
   },
   {
@@ -67,8 +196,7 @@ export const SENARYOLAR = [
       );
       await sekme.tus("Tab", 9); // logo
       await sekme.tus("Tab", 9); // Hizmetler
-      await bekle(400);
-      beklenti(await panelGorunur(sekme), "Hizmetler odaktayken panel açılmalı");
+      beklenti(await panelAcildi(sekme), "Hizmetler odaktayken panel açılmalı");
       await sekme.tus("Tab", 9);
       const icinde = await sekme.degerlendir(`!!document.activeElement.closest(".ust-panel")`);
       beklenti(icinde, "Sekme tuşu panelin içine girmeli");
@@ -106,6 +234,51 @@ export const SENARYOLAR = [
         if (d.kapali) kapananlar.push(d.ad);
       }
       beklenti(kapananlar.length === 0, `Odaktaki öğe görünmüyor: ${kapananlar.slice(0, 4).join(", ")}`);
+    },
+  },
+  {
+    ad: "Klavyeyle gelinen bağlantı kaydırma sahnelerinin arkasında kalmaz: sayfa sonu ve ilk ekran",
+    genislik: 1440,
+    async calistir(sekme, kok, beklenti) {
+      // Odaktaki bağlantının ortasında gerçekten kendisi mi var, yoksa üstünü başka bir bölüm mü örtüyor
+      const gorunur = () =>
+        sekme.degerlendir(`(() => {
+          const oge = document.activeElement;
+          const k = oge.getBoundingClientRect();
+          const ustteki = document.elementFromPoint(k.x + k.width / 2, k.y + k.height / 2);
+          return { ad: oge.textContent.trim().slice(0, 30), gorunur: !!ustteki && (oge.contains(ustteki) || ustteki.contains(oge)) };
+        })()`);
+      // Verilen seçicinin hemen öncesindeki son bağlantıya odaklanır
+      const oncesineOdaklan = (secici) =>
+        sekme.degerlendir(`(() => {
+          const hedef = document.querySelector(${JSON.stringify(secici)});
+          const onceki = [...document.querySelectorAll("a[href], button, summary, input")]
+            .filter((o) => o.offsetParent && hedef.compareDocumentPosition(o) & Node.DOCUMENT_POSITION_PRECEDING)
+            .at(-1);
+          onceki.scrollIntoView({ block: "center", behavior: "instant" });
+          onceki.focus({ preventScroll: true });
+        })()`);
+      for (const yol of ["/", "/fiyatlar"]) {
+        await sekme.git(`${kok}${yol}`);
+        await sekme.hazirBekle();
+        await oncesineOdaklan('[aria-labelledby="cagri-baslik"]');
+        for (let k = 0; k < 2; k++) {
+          await sekme.tus("Tab", 9);
+          await bekle(600);
+          const durum = await gorunur();
+          beklenti(durum.gorunur, `${yol}: sayfa sonundaki “${durum.ad}” klavyeyle gelince görünmeli`);
+        }
+      }
+      // İlk ekranın son hizmetinden geriye: önce kaidedeki adres, sonra bir önceki hizmet
+      await sekme.git(`${kok}/`);
+      await sekme.hazirBekle();
+      await oncesineOdaklan(".sahne-ana + *");
+      for (let k = 0; k < 2; k++) {
+        await sekme.tus("Tab", 9, { shift: true });
+        await bekle(600);
+        const durum = await gorunur();
+        beklenti(durum.gorunur, `İlk ekrandaki “${durum.ad}” klavyeyle gelince görünmeli`);
+      }
     },
   },
   {
@@ -340,7 +513,7 @@ export const SENARYOLAR = [
     },
   },
   {
-    ad: "Hareket azaltma tercihi: süreç sabitlenmeden dört adım alt alta, ateş yanmaz, her yazı görünür",
+    ad: "Hareket azaltma tercihi: süreç sabitlenmeden dört adım alt alta, ateş kımıldamaz, her yazı görünür",
     genislik: 1440,
     async calistir(sekme, kok, beklenti) {
       await sekme.gonder("Emulation.setEmulatedMedia", {
@@ -360,6 +533,18 @@ export const SENARYOLAR = [
       await bekle(500);
       const yumusak = await sekme.degerlendir(`document.documentElement.classList.contains("lenis")`);
       beklenti(!yumusak, "Hareket azaltmada yumuşak kaydırma çalışmamalı");
+      const ates = await sekme.degerlendir(`(async () => {
+        const bekle = (ms) => new Promise((coz) => setTimeout(coz, ms));
+        const t = document.querySelector(".sahne-ates");
+        t.scrollIntoView({ block: "center", behavior: "instant" });
+        await bekle(700);
+        const ilk = t.toDataURL();
+        const dolu = t.getContext("2d").getImageData(0, 0, t.width, t.height).data.some((v) => v > 0);
+        await bekle(300);
+        return { dolu, ayni: ilk === t.toDataURL() };
+      })()`);
+      beklenti(ates.dolu, "Ateş çizilmiş olmalı");
+      beklenti(ates.ayni, "Ateş kımıldamamalı");
       await sekme.gonder("Emulation.setEmulatedMedia", { features: [] });
     },
   },

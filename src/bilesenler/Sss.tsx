@@ -1,6 +1,6 @@
 import { Plus } from "@phosphor-icons/react/dist/ssr";
 import type { Soru } from "@/site/icerik";
-import { Satir } from "./RehberMetni";
+import Satir from "./Satir";
 
 /**
  * Sorular: <details> ile JavaScript'siz açılır. İlk soru açık gelir: en önemli cevap kapalı kutuda kalmasın. Başlık

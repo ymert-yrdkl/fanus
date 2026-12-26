@@ -133,8 +133,8 @@ Kurallar:
 6. **Telefon ve sosyal hesap**: `ayarlar.ts` › `telefon`, `whatsapp`, `instagram` dolunca hem sitede görünür hem
    yapılandırılmış veriye (telephone, sameAs) girer. Ad her yerde aynı yazılır: "fanussoft". 24 Aralık: şimdilik
    numara yok.
-7. **E-posta kutusu** (en acil): fanussoft.com'un MX kaydı yok, merhaba@fanussoft.com'a giden teklifler ulaşmıyor.
-   İHS ya da başka bir serviste kutu açılmalı (ya da `ayarlar.ts` › `eposta` çalışan bir adresle değiştirilmeli).
+7. **E-posta**: merhaba@fanussoft.com kendi sunucumuzda çalışıyor (26 Aralık 2026). Kalan adım ters DNS (PTR): o olmadan
+   Gmail'e giden postalar spam'e düşebilir.
 8. **Coolify'da http → https yönlendirmesi** 302 (geçici); 301/308 olmalı. Sunucu vekilinin ayarı, Ahmet'in onayıyla.
    HSTS açık olduğu için etkisi küçük.
 

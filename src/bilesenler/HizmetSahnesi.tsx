@@ -1,11 +1,13 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
-import { fiyatYaz, KDV_EKI, paketBul, type Hizmet } from "@/site/icerik";
+import { paketBul, type Hizmet } from "@/site/icerik";
 import { SAHNELER, SAYFA_SAHNELERI } from "@/site/sahneler";
+import Satir from "./Satir";
 import { dugmeSinifi } from "./dugme";
 import EnDusukFiyat from "./EnDusukFiyat";
 import Iz from "./Iz";
+import PaketFiyati from "./PaketFiyati";
 import SahneGorseli from "./SahneGorseli";
 import SahneHucresi from "./SahneHucresi";
 
@@ -38,7 +40,9 @@ export default function HizmetSahnesi({ hizmet }: { hizmet: Hizmet }) {
             <span className="baslik sahne-baslik">{satirlar(sag)}</span>
           </span>
         </h1>
-        <p className="sahne-sol sahne-metin">{hizmet.sayfaMetni}</p>
+        <p className="sahne-sol sahne-metin">
+          <Satir metin={hizmet.sayfaMetni} />
+        </p>
         <div className="sahne-sag sahne-eylem flex flex-wrap items-start gap-3">
           <Link
             href={paketler.length === 1 ? `/iletisim?paket=${paketler[0]!.kod}` : "/iletisim"}
@@ -52,7 +56,7 @@ export default function HizmetSahnesi({ hizmet }: { hizmet: Hizmet }) {
         </div>
       </div>
       <figure className="sahne-figur">
-        <SahneGorseli ad={hizmet.kod} alt={sahne.alt} dik="telefon" oncelikli />
+        <SahneGorseli ad={hizmet.kod} alt={sahne.alt} oncelikli />
         <a href={sahne.adres} target="_blank" rel="noopener" className="sahne-tabela">
           {sahne.is}
           <ArrowUpRight size="1em" weight="bold" aria-hidden="true" />
@@ -64,10 +68,7 @@ export default function HizmetSahnesi({ hizmet }: { hizmet: Hizmet }) {
         </SahneHucresi>
         {yenileme !== null && (
           <SahneHucresi ad="Yıllık yenileme" adres="/fiyatlar#yenileme">
-            <span className="rakam">
-              {fiyatYaz(yenileme)}
-              <small className="kdv">{KDV_EKI}</small>
-            </span>
+            <PaketFiyati fiyat={yenileme} />
           </SahneHucresi>
         )}
         {bilgiler.map((b) => (

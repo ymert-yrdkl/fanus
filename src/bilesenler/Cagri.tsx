@@ -7,7 +7,7 @@ import SahneHucresi from "./SahneHucresi";
 
 type Bag = { ad: string; adres: string };
 
-/** Sayfa sonundaki çağrı: ilk ekranla aynı sahne, fanus bu kez boş ve içinde ateş yanıyor. */
+/** Sayfa sonundaki çağrı: ilk ekrandaki fanus bu kez boş, kamera içinde yanan ateşe yaklaşmış. */
 export default function Cagri({
   sol = ["Sıradaki", "fanus"],
   sag = ["sizin", "olsun."],
@@ -15,6 +15,7 @@ export default function Cagri({
   birinci = { ad: "Teklif al", adres: "/iletisim" },
   ikinci = { ad: "Fiyatlar", adres: "/fiyatlar" },
   tabela = "Sizin işiniz",
+  sonuk = false,
   hizmetler = [],
   baslikSeviyesi: Baslik = "h2",
 }: {
@@ -26,6 +27,8 @@ export default function Cagri({
   birinci?: Bag;
   ikinci?: Bag;
   tabela?: string;
+  /** Fanusta ateş yanmaz (404) */
+  sonuk?: boolean;
   /** Altta duran öbür hizmetler (hizmet sayfası) */
   hizmetler?: Hizmet[];
   /** 404 sayfasında sahne sayfanın kendisidir: h1 */
@@ -53,7 +56,7 @@ export default function Cagri({
           </Link>
         </div>
       </div>
-      <AtesliFanus tabela={tabela} />
+      <AtesliFanus tabela={tabela} sonuk={sonuk} />
       {hizmetler.length > 0 && (
         <ul className="sahne-serit" aria-label="Diğer hizmetler">
           {hizmetler.map((h) => (

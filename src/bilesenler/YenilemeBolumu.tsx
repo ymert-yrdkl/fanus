@@ -24,7 +24,7 @@ export default function YenilemeBolumu() {
       </div>
       <ul className="izgara izgara-3 mt-10 md:mt-16">
         {YENILEMEYE_DAHIL.map((m) => (
-          <li key={m} className="baslik-3 max-md:py-5 md:min-h-[11rem]">
+          <li key={m} className="baslik-3 md:min-h-[11rem]">
             {m}
           </li>
         ))}

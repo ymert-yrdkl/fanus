@@ -11,11 +11,13 @@
   --serit: 8rem;
   position: relative;
   overflow: hidden;
+  overflow: clip;
   background: #02040a;
 }
 .sahne-figur {
   position: relative;
   overflow: hidden;
+  overflow: clip;
 }
 .sahne-figur img {
   width: 100%;
@@ -44,16 +46,38 @@
   color: #f4f7ff;
   transform: translate(-50%, 50%);
 }
+/* Forma yazılan uzun işletme adı üç noktayla biter (AtesliFanus.tsx) */
+.sahne-tabela-yazi {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.4;
+}
+/* Lambası logonun ortasındaki ışıkla aynı biçimdedir; tabelaya gelince ya da basınca adres de onunla yanar */
 .sahne-tabela::before {
   content: "";
-  width: 0.4375rem;
-  height: 0.4375rem;
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  margin-right: 0.125rem;
   background: #a9c4ff;
   box-shadow: 0 0 0.75rem 0.1875rem #2f72f5;
+  rotate: 45deg;
+  transition: scale 0.2s;
 }
-a.sahne-tabela:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.3em;
+a.sahne-tabela {
+  transition: color 0.2s;
+}
+a.sahne-tabela:is(:hover, :active) {
+  color: var(--color-vurgu);
+}
+a.sahne-tabela:is(:hover, :active)::before {
+  scale: 1.3;
+}
+/* 404: boş fanusta yanan bir şey yok */
+[data-sonuk] .sahne-tabela::before {
+  background: #3a4560;
+  box-shadow: none;
 }
 
 /* Başlık: --harf, en uzun sözcüğün eni (em). Sütuna sığan en büyük boy bundan çıkar. */
@@ -70,6 +94,9 @@ a.sahne-tabela:hover {
   line-height: 1.4;
   /* Ufkun en açık yerine denk gelir: tam beyaz olmadan yeterince okunmuyor */
   color: #ffffff;
+}
+.sahne-ana .sahne-ust {
+  text-wrap: balance;
 }
 .sahne-metin {
   font-size: var(--text-on);
@@ -119,12 +146,11 @@ a.sahne-tabela:hover {
     inset: 0 0 var(--serit);
   }
   .sahne-tabela {
-    font-size: clamp(0.875rem, calc((100cqh - var(--serit)) * 0.0195), 1.25rem);
+    font-size: clamp(0.875rem, calc((100cqh - var(--serit, 0rem)) * 0.0195), 1.25rem);
   }
   .sahne-yazi {
     --boy: calc(100cqh - var(--serit));
     --govde: max(calc(var(--boy) * 0.66), 24.6cqw);
-    --kenar: max(2.5rem, calc(50cqw - 55rem));
     --sutun: calc((100cqw - var(--govde)) / 2 - var(--kenar) - 1.25rem);
     position: absolute;
     inset: var(--ust-yukseklik) 0 var(--serit);
@@ -161,11 +187,19 @@ a.sahne-tabela:hover {
   }
   .sahne-ust {
     margin-bottom: 1.125rem;
+    font-size: clamp(1rem, 1.25vw, 1.25rem);
   }
+  /* Konum yolu bütün sayfalarda aynı çizgide (.sb, .ilt-yazi ile aynı pay) */
   .sahne-iz {
     position: absolute;
-    top: clamp(0.25rem, 2cqh, 1.25rem);
+    top: clamp(0.75rem, 2.2vw, 2.25rem);
     left: var(--kenar);
+  }
+  /* Alçak pencerede başlığa binmesin */
+  @media (max-height: 40rem) {
+    .sahne-iz {
+      top: 0.25rem;
+    }
   }
   .sahne-tek .sahne-metin {
     font-size: clamp(1.0625rem, 1.25cqw, 1.375rem);
@@ -177,35 +211,62 @@ a.sahne-tabela:hover {
     color: #ffffff;
   }
 
+  /* Sayfa sonundaki çağrı ilk ekranın kopyası değildir: kamera ateşe yaklaşır, kubbenin tepesi ekrandan çıkar. Ölçek
+     1,4'ü geçerse figürün yarısından azı görünür ve ateş hiç yanmaz (AtesliFanus.tsx › threshold). */
+  .sahne-seritsiz:not(:first-child) .sahne-yazi {
+    --govde: max(calc(var(--boy) * 0.84), 31.3cqw);
+  }
+  .sahne-seritsiz:not(:first-child) .sahne-figur {
+    transform: scale(1.28);
+    transform-origin: 50% 80.6%;
+  }
+  .sahne-seritsiz:not(:first-child) .sahne-tabela {
+    font-size: clamp(0.7rem, calc(100cqh * 0.0155), 1rem);
+  }
+  /* Kareye yakın yatay ekran (yatay tablet): yakın plan başlığa yer bırakmıyor, fanus uzakta kalır */
+  @media (max-aspect-ratio: 3/2) {
+    .sahne-seritsiz:not(:first-child) .sahne-yazi {
+      --govde: max(calc(var(--boy) * 0.66), 24.6cqw);
+    }
+    .sahne-seritsiz:not(:first-child) .sahne-figur {
+      transform: none;
+    }
+    .sahne-seritsiz:not(:first-child) .sahne-tabela {
+      font-size: clamp(0.875rem, calc(100cqh * 0.0195), 1.25rem);
+    }
+  }
+
   /* Konumlanmış olmaz: ana sayfada figürler bu listenin içinde ama yerlerini .sahne'ye göre alır */
   .sahne-serit {
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: minmax(0, 1fr);
     height: var(--serit);
+    padding-inline: var(--satir-yan);
     background: #04070f;
     border-top: 1px solid #1b2747;
   }
   .sahne-hucre {
     height: 100%;
-    padding: 0 1rem 0 1.5rem;
-    border-left: 1px solid #1b2747;
+    padding: 0 0.25rem 0 var(--hucre-pay);
     transition: background-color 0.25s;
+  }
+  /* Ayırıcı çizgi yer kaplamaz: yazıların arası piksel piksel eşit kalır */
+  * + * > .sahne-hucre {
+    box-shadow: inset 1px 0 #1b2747;
   }
   @media (max-width: 80rem) {
     .sahne-hucre > span:not(.rakam) {
       font-size: 0.875rem;
     }
-    .sahne-ana .sahne-serit {
-      grid-template-columns: 1.15fr repeat(4, minmax(0, 1fr));
-    }
     .sahne-ana .sahne-ok {
       display: none;
     }
   }
-  :first-child > .sahne-hucre {
-    border-left: 0;
-    padding-left: max(2.5rem, calc(50cqw - 55rem));
+  @media (max-width: 72rem) {
+    .sahne-hucre > span:not(.rakam) {
+      font-size: 0.8125rem;
+    }
   }
 
   /* Ana sayfa: üzerine gelinen hizmetin fanusu öne gelir, eskisi altında kalır (arada karanlık görünmez) */
@@ -241,8 +302,103 @@ a.sahne-tabela:hover {
   }
 }
 
+/* Üst menüde bir bağlantının üzerine gelince ilk sahnedeki fanusun tepesi yanar (yalnız sayfanın başında ve başlığın
+   fanusun iki yanında durduğu düzende: orada fanus hep aynı yerdedir) */
+@media (hover: hover) and (min-width: 64rem) and (min-aspect-ratio: 13/10) {
+  main > .sahne:first-of-type::after {
+    /* Görselin boyu: geniş ekranda görsel ene göre büyür (en/boy 2,68), tepesinden kırpılır */
+    --boy: calc(100cqh - var(--serit));
+    --resim: max(var(--boy), 37.3cqw);
+    content: "";
+    position: absolute;
+    top: calc(var(--boy) - var(--resim) * 0.83);
+    left: 50%;
+    z-index: 2;
+    width: calc(var(--resim) * 0.72);
+    height: calc(var(--resim) * 0.26);
+    background: radial-gradient(closest-side, var(--color-vurgu), transparent);
+    translate: -50% -50%;
+    mix-blend-mode: color;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s;
+  }
+  .ust:not([data-dolu]):has(.ust-hucre:hover) ~ main > .sahne:first-of-type::after {
+    opacity: 1;
+  }
+}
+
+/* ------------------------------------------------------------------ Kaydırma: giriş kapanır, son açılır.
+   İlk ekranda yazı akar, fanus yerinde kalır, hizmet şeridi üstüne kapanır. Sayfa sonunda beyaz sayfa perde gibi
+   kalkar: önce kaide ve yanan tabela, sonra başlık, en son ateş. `0px`: html'deki scroll-padding zaman çizelgesini
+   kısaltmasın. */
+[aria-labelledby="cagri-baslik"] {
+  view-timeline: --cagri block 0px;
+}
+@media (min-width: 64rem) and (min-aspect-ratio: 13/10) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .sahne-ana {
+      view-timeline: --ana block 0px;
+    }
+    /* Klavye, kaydırma çubuğu ve dokunmatik sayfayı tarayıcının kendi kanalından kaydırır: orada yalnız `translate` aynı
+       karede oynar, `clip-path` eklenince fanus titriyordu. Farenin yumuşak kaydırması (Lenis) sayfayı betikle kaydırır:
+       orada da tersine `clip-path`li hâli titremiyor. */
+    .sahne-ana .sahne-figur {
+      animation: fanus-durur linear both;
+      animation-timeline: --ana;
+      animation-range: exit 0% exit 100%;
+    }
+    .lenis-smooth .sahne-ana .sahne-figur {
+      animation-name: fanus-kalir;
+    }
+    /* Yerinde duran fanus şeridin arkasına girer */
+    .sahne-ana::before {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      z-index: 2;
+      height: var(--serit);
+      background: #04070f;
+      border-top: 1px solid #1b2747;
+    }
+    .sahne-ana .sahne-hucre {
+      z-index: 3;
+    }
+    .sahne-seritsiz:not(:first-child) > * {
+      animation: perde linear both;
+      animation-timeline: --cagri;
+      animation-range: entry 0% entry 100%;
+    }
+    /* Klavyeyle gelinen bağlantı ekrana kaydırılabilsin: odak içerideyken sahne olduğu yerde akar */
+    .sahne-ana .sahne-figur:has(:focus-visible),
+    .sahne-seritsiz:not(:first-child):has(:focus-visible) > * {
+      animation: none;
+    }
+  }
+}
+@keyframes fanus-durur {
+  to {
+    translate: 0 min(100cqh, 100svh);
+  }
+}
+@keyframes fanus-kalir {
+  from {
+    translate: 0 0;
+    clip-path: inset(0);
+  }
+  to {
+    translate: 0 min(100cqh, 100svh);
+    clip-path: inset(0 0 min(100cqh, 100svh));
+  }
+}
+@keyframes perde {
+  from {
+    translate: 0 calc(-1 * min(100cqh, 100svh));
+  }
+}
+
 /* ------------------------------------------------------------------ Dar düzen */
-@media (max-width: 63.99rem), (max-aspect-ratio: 13/10) {
+@media (max-width: 63.99rem), (aspect-ratio < 13/10) {
   .sahne {
     background: linear-gradient(#02040a, #030817 60%, #04070f);
   }
@@ -268,9 +424,11 @@ a.sahne-tabela:hover {
     font-size: 1rem;
   }
   .sahne-ana .sahne-serit {
+    --figur: clamp(17.5rem, calc(100svh - 30.5rem), 36rem);
     display: grid;
     grid-auto-flow: column;
-    grid-auto-columns: min(82%, 30rem);
+    /* Yatay telefonda kutu alçaktır: kare görsel kadar daralır */
+    grid-auto-columns: min(82%, 30rem, calc(1.24 * var(--figur)));
     margin-top: 1.5rem;
     overflow-x: auto;
     overscroll-behavior-x: contain;
@@ -285,8 +443,19 @@ a.sahne-tabela:hover {
   .sahne-oge + .sahne-oge {
     border-left: 1px solid #1b2747;
   }
+  /* Figür alçaktır: kare kesim, üstündeki ve altındaki boşluk kırpılarak kubbeden kaideye tam görünür */
   .sahne-ana .sahne-figur {
-    height: clamp(17.5rem, calc(100svh - 30.5rem), 36rem);
+    height: var(--figur);
+  }
+  .sahne-ana .sahne-figur img {
+    position: absolute;
+    inset: auto 0 -11.5%;
+    /* Uzun telefonda daha fazla büyümesin: kaide iki yandan taşıyordu */
+    height: clamp(111.5%, 116vw, 124%);
+    object-position: 50% 50%;
+  }
+  .sahne-ana .sahne-tabela {
+    bottom: 5%;
   }
   .sahne-hucre {
     flex: 1;
@@ -295,7 +464,10 @@ a.sahne-tabela:hover {
     border-top: 1px solid #1b2747;
   }
 
-  /* Tek fanuslu sahne: yazı üstte, fanus ekranın enini kaplar */
+  /* Tek fanuslu sahne: yazı üstte, fanus ekranın enini kaplar. Konum yolu bütün sayfalarda aynı yükseklikte (.sb) */
+  .sahne-iz {
+    margin-top: calc(clamp(0.75rem, 2.2vw, 2.25rem) - 1.25rem);
+  }
   .sahne-tek .sahne-metin {
     margin-top: 1.25rem;
     max-width: 32em;
@@ -314,7 +486,10 @@ a.sahne-tabela:hover {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     border-top: 1px solid #1b2747;
   }
+  /* Yan yana iki hücrede adlar üstte, fiyatlar altta aynı çizgide: rakamların boyu farklı olsa da */
   .sahne-tek .sahne-hucre {
+    grid-template-rows: 1fr auto;
+    align-content: stretch;
     height: 100%;
     padding-right: 0.625rem;
     border-top: 0;
@@ -324,7 +499,7 @@ a.sahne-tabela:hover {
     border-left: 1px solid #1b2747;
   }
 }
-@media (min-width: 48rem) and (max-width: 63.99rem), (min-width: 64rem) and (max-aspect-ratio: 13/10) {
+@media (min-width: 48rem) and (max-width: 63.99rem), (min-width: 64rem) and (aspect-ratio < 13/10) {
   .sahne-yazi {
     --bosluk: 2rem;
   }
@@ -333,6 +508,15 @@ a.sahne-tabela:hover {
   }
   .sahne-hucre {
     padding-left: 2rem;
+  }
+}
+/* Büyük dik tablet: öteki sayfalarla aynı sol kenar */
+@media (min-width: 64rem) and (aspect-ratio < 13/10) {
+  .sahne-yazi {
+    --bosluk: var(--kenar);
+  }
+  .sahne-hucre {
+    padding-left: var(--kenar);
   }
 }
 
@@ -365,4 +549,18 @@ a.sahne-tabela:hover {
 }
 [data-yaniyor] > .sahne-isik {
   opacity: 1;
+}
+/* Ateşin parlak kaideye düşen ışığı: onsuz ateş görsele yapıştırılmış duruyor */
+.sahne-figur[data-yaniyor]:not([data-sonuk])::before {
+  content: "";
+  position: absolute;
+  bottom: 25.2%;
+  left: 50%;
+  z-index: 1;
+  height: 7.5%;
+  aspect-ratio: 46 / 10;
+  background: radial-gradient(closest-side, rgb(150 190 255 / 0.85), rgb(63 100 255 / 0.38) 45%, transparent);
+  transform: translate(-50%, 50%);
+  mix-blend-mode: screen;
+  pointer-events: none;
 }

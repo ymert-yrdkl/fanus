@@ -4,12 +4,13 @@ import Alt from "@/bilesenler/Alt";
 import { IsletmeAdiSaglayici } from "@/bilesenler/IsletmeAdi";
 import UstMenu from "@/bilesenler/UstMenu";
 import YumusakKaydirma from "@/bilesenler/YumusakKaydirma";
-import { HizmetPaneli, MenuPenceresi } from "@/bilesenler/UstMenuIcerik";
+import { HizmetPaneli, MENU_BILGILERI, MenuIletisim, MenuPenceresi } from "@/bilesenler/UstMenuIcerik";
 import { SITE } from "@/site/ayarlar";
 import { YAZI_TIPI_DOSYALARI } from "@/site/yazitipleri";
 import { cekirdekVeri, jsonLd, MARKA } from "@/site/seo";
 import "./yazitipleri.css";
 import "./globals.css";
+import "./ust-menu.css";
 import "./sahne.css";
 import "./bolumler.css";
 import "./sayfalar.css";
@@ -67,7 +68,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <YumusakKaydirma />
         <IsletmeAdiSaglayici>
-          <UstMenu hizmetler={<HizmetPaneli />} pencere={<MenuPenceresi />} />
+          <UstMenu
+            bilgiler={MENU_BILGILERI}
+            hizmetler={<HizmetPaneli />}
+            iletisim={<MenuIletisim />}
+            pencere={<MenuPenceresi />}
+          />
           {/* Sayfa değişince tarayıcının kendi geçişi (globals.css › sayfa-gecisi) */}
           <ViewTransition default="sayfa-gecisi">{children}</ViewTransition>
           <Alt />

@@ -147,7 +147,7 @@ export default function Teklif() {
         <p id="teklif-mesaj" className="mt-2 bg-kart p-5 whitespace-pre-line">
           {mesaj}
         </p>
-        <div className="mt-4 flex flex-wrap gap-3">
+        <div className="teklif-eylem mt-4 flex flex-wrap gap-3">
           <a href={whatsapp} target="_blank" rel="noopener" className={dugmeSinifi.dolu}>
             <WhatsappLogo size={20} weight="fill" aria-hidden="true" />
             WhatsApp’tan gönder

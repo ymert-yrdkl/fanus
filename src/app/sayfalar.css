@@ -16,6 +16,11 @@
   margin-inline: 0.625rem;
   color: var(--color-silik);
 }
+/* Tek üst sayfa varsa yol değil geri bağlantısı gibi okunur */
+.iz li:only-child a::before {
+  content: "\2190";
+  margin-right: 0.5rem;
+}
 .iz a {
   display: inline-flex;
   min-height: 2.75rem;
@@ -33,6 +38,18 @@
 .sb[data-zemin="koyu"] {
   background: linear-gradient(#02040a, #050e2b 38%, #1138a6 82%, #1f55e6);
 }
+/* Mavi başlayan sayfa (fiyatlar) ilk ekranı doldurur, fiyat şeridi ekranın dibine oturur. Çok yüksek ekranda arada
+   boşluk büyümesin diye bir sınırı var. */
+@media (min-width: 64rem) and (min-aspect-ratio: 13/10) {
+  .sb[data-zemin="mavi"] {
+    display: flex;
+    flex-direction: column;
+    min-height: min(100svh, 68rem);
+  }
+  .sb[data-zemin="mavi"] > .sb-serit {
+    margin-top: auto;
+  }
+}
 .sb-ic {
   padding-block: clamp(1.25rem, 3vw, 3.25rem) clamp(2.5rem, 4.4vw, 5rem);
 }
@@ -44,7 +61,6 @@
   font-weight: 600;
   letter-spacing: 0;
   line-height: 1.4;
-  color: var(--color-soluk);
 }
 /* Rehber yazısının başlığı: cümle uzunluğunda, bir boy küçük */
 .sb-uzun {
@@ -95,15 +111,23 @@
     font-size: 1.125rem;
   }
 }
+/* Şeritler kırpılır: klavye çerçevesi hücrenin içinde durur (sahnenin şeridi de) */
+:is(.sb-hucre, .sahne-hucre):focus-visible {
+  outline-offset: -4px;
+}
 .sb-hucre span:not(.rakam) {
   color: var(--color-soluk);
+  text-wrap: pretty;
 }
-.sb-hucre:hover {
-  background: #ffffff;
-  color: #070b16;
-}
-.sb-hucre:hover span:not(.rakam) {
-  color: #434d63;
+/* Dokunmatikte :hover son basılan yerde takılı kalır: yalnız fareyle */
+@media (hover: hover) {
+  .sb-hucre:hover {
+    background: #ffffff;
+    color: #070b16;
+  }
+  .sb-hucre:hover span:not(.rakam) {
+    color: #434d63;
+  }
 }
 @media (min-width: 48rem) {
   .sb-hucre {
@@ -123,9 +147,8 @@
     font-size: clamp(2rem, 3.3vw, 4rem);
     letter-spacing: -0.05em;
   }
-  .sb-serit-fiyat .kdv {
+  .sb-serit-fiyat :is(.kdv, .fiyat-ek) {
     font-size: max(0.3em, 0.875rem);
-    letter-spacing: 0;
   }
   .sb-serit-fiyat > :nth-child(n + 5) {
     grid-column: span 2;
@@ -138,10 +161,6 @@
     padding-block: 1.25rem;
     border-top: 1px solid var(--color-cizgi);
   }
-  .sb-serit-fiyat > :nth-child(5) > .sb-hucre {
-    border-left: 0;
-    padding-left: max(2.5rem, calc(50vw - 55rem));
-  }
   .sb-serit-fiyat > :nth-child(n + 5) .rakam {
     margin-top: 0;
     font-size: var(--text-bas-4);
@@ -152,17 +171,46 @@
     grid-auto-flow: column;
     grid-template-columns: none;
     grid-auto-columns: minmax(0, 1fr);
+    padding-inline: var(--satir-yan);
+  }
+  /* İş adları öteki şeritlerin adlarıyla aynı boyda. Dar ekranda iki satıra bölünen ad, altındaki türü yanındakilerin
+     çizgisinden aşağı itmez */
+  .sb-hucre > .baslik-3 {
+    min-height: 2lh;
+    font-size: var(--text-bas-4);
   }
   .sb-hucre {
     min-height: 9.5rem;
-    padding: 1.5rem 1rem 1.75rem 1.5rem;
+    padding: 1.5rem 0.5rem 1.75rem var(--hucre-pay);
     border-bottom: 0;
   }
-  .sb-serit > * + * > .sb-hucre {
-    border-left: 1px solid var(--color-cizgi);
+  .sb-serit > :nth-child(even) > .sb-hucre {
+    border-left: 0;
   }
-  .sb-serit > :first-child > .sb-hucre {
-    padding-left: max(2.5rem, calc(50vw - 55rem));
+  .sb-serit > * + * > .sb-hucre {
+    box-shadow: inset 1px 0 var(--color-cizgi);
+  }
+  .sb-serit-fiyat > :nth-child(5) > .sb-hucre {
+    box-shadow: none;
+  }
+}
+/* Ortada toplanan şeridin (1920'den geniş ekran) ara çizgisi de ekran boyunca uzanır */
+@media (min-width: 120.0625rem) {
+  .sb-serit-fiyat > :nth-child(n + 5) > .sb-hucre {
+    border-top-color: transparent;
+  }
+  .sb-serit-fiyat > :nth-child(5) {
+    position: relative;
+  }
+  .sb-serit-fiyat > :nth-child(5)::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: calc(-1 * var(--satir-yan));
+    z-index: 1;
+    width: 100cqw;
+    border-top: 1px solid var(--color-cizgi);
+    pointer-events: none;
   }
 }
 
@@ -188,6 +236,55 @@
 .liste-bos > li::before {
   background: none;
   box-shadow: inset 0 0 0 1.5px var(--color-soluk);
+}
+
+/* ------------------------------------------------------------------ Kısa tanım (hizmet sayfası): sorunun cevabı büyük,
+   ayrıntısı altında iki sütun */
+.nedir,
+.nedir > div {
+  display: grid;
+  gap: 2rem;
+}
+.nedir > div {
+  gap: 1.25rem;
+  font-size: var(--text-on);
+  line-height: 1.5;
+}
+.nedir p + p {
+  color: var(--color-soluk);
+}
+@media (min-width: 64rem) {
+  .nedir {
+    grid-template-columns: 5fr 7fr;
+    column-gap: 4rem;
+  }
+  .nedir > div {
+    gap: 1.5rem;
+  }
+  .nedir p:first-child {
+    grid-column: 1 / -1;
+    font-size: clamp(1.25rem, 1.78vw, 2.125rem);
+    line-height: 1.34;
+  }
+  .nedir p + p {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-cizgi);
+    font-size: clamp(1.0625rem, 0.95vw, 1.125rem);
+  }
+}
+/* Dizüstünde ayrıntı tek sütun: iki dar sütun bölümü uzatıyor, yanında yarım ekran boş bırakıyordu */
+@media (min-width: 64rem) and (max-width: 89.99rem) {
+  .nedir p + p + p {
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+/* Geniş ekranda uzun paragraf geniş sütunda, "Kimler için" dar sütunda: ikisi aynı hizaya yakın biter */
+@media (min-width: 90rem) {
+  .nedir > div {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
+    gap: 2.25rem 3rem;
+  }
 }
 
 /* ------------------------------------------------------------------ Kutulu ızgara (kapsam, yenileme): araları tek
@@ -218,17 +315,19 @@
   .izgara-4 {
     grid-template-columns: repeat(4, 1fr);
   }
+  .izgara {
+    padding-inline: var(--satir-yan);
+  }
   .izgara > * {
-    border-left: 1px solid var(--color-cizgi);
+    padding-left: var(--hucre-pay);
+    box-shadow: inset 1px 0 var(--color-cizgi);
+  }
+  .izgara > :nth-child(even) {
+    border-left: 0;
   }
   .izgara-3 > :nth-child(3n + 1),
   .izgara-4 > :nth-child(4n + 1) {
-    padding-left: max(2.5rem, calc(50vw - 55rem));
-    border-left: 0;
-  }
-  .izgara-3 > :nth-child(3n),
-  .izgara-4 > :nth-child(4n) {
-    padding-right: max(2.5rem, calc(50vw - 55rem));
+    box-shadow: none;
   }
 }
 
@@ -252,9 +351,8 @@
   font-size: clamp(min(3.25rem, 12.7vw), 6.4vw, 7.25rem);
   letter-spacing: -0.055em;
 }
-.paket-fiyat .kdv {
+.paket-fiyat :is(.kdv, .fiyat-ek) {
   font-size: max(0.24em, 1rem);
-  letter-spacing: 0;
 }
 .paket-alt {
   margin-top: 0.875rem;
@@ -269,19 +367,32 @@
   }
 }
 @media (min-width: 48rem) and (max-width: 63.99rem) {
+  /* Tablet: solda ad, fiyat ve pakette olmayanlar, sağda içindekiler */
   .paket {
     grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr;
   }
   .paket > * {
     padding-inline: 2rem;
   }
-  .paket-ana {
-    grid-column: 1 / -1;
+  .paket > :nth-child(2) {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    padding-top: 1.75rem;
   }
 }
 @media (min-width: 64rem) {
   .paket {
     grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr);
+    padding-inline: var(--satir-yan);
+  }
+  /* Dışında kalanı olmayan pakette içindekiler iki sütuna yayılır */
+  .paket-iki {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+  .paket-iki .liste {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 3rem;
   }
   .paket > * {
     padding: 2.5rem 2rem 3.25rem;
@@ -289,11 +400,11 @@
   .paket > * + * {
     border-left: 1px solid var(--color-cizgi);
   }
-  .paket > :first-child {
-    padding-left: max(2.5rem, calc(50vw - 55rem));
+  .paket > * {
+    padding-left: var(--hucre-pay);
   }
   .paket > :last-child {
-    padding-right: max(2.5rem, calc(50vw - 55rem));
+    padding-right: var(--hucre-pay);
   }
   .paket-ana .dugme {
     margin-top: auto;
@@ -304,11 +415,6 @@
 .tablo {
   overflow-x: auto;
   overscroll-behavior-x: contain;
-}
-.tablo caption {
-  padding-bottom: 1rem;
-  text-align: left;
-  font-weight: 600;
 }
 .tablo table {
   width: 100%;
@@ -339,6 +445,48 @@
 .tablo tbody tr:last-child > * {
   border-bottom: 2px solid var(--color-yazi);
 }
+.tablo thead a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.32em;
+  text-decoration-color: var(--color-cizgi-guclu);
+}
+/* Dört paketi karşılaştıran tablo: karar burada verilir, paket adı ile fiyat öne çıkar, satır adları geri çekilir */
+@media (min-width: 64rem) {
+  /* Dört paketin sütunu eşit, sayfanın başındaki fiyat şeridi gibi */
+  .tablo-bes table {
+    table-layout: fixed;
+  }
+  .tablo-bes thead th:first-child {
+    width: clamp(9.5rem, 11.6cqw, 12.75rem);
+  }
+  .tablo-bes thead th {
+    padding-block: 0 1.5rem;
+    font-family: var(--font-baslik);
+    font-size: clamp(1.375rem, 1.8cqw, 2.125rem);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    vertical-align: bottom;
+  }
+  .tablo-bes tbody th {
+    font-weight: 400;
+    color: var(--color-soluk);
+  }
+  .tablo-bes tbody tr:last-child > * {
+    padding-block: 1.5rem 1.75rem;
+    vertical-align: baseline;
+  }
+  .tablo-bes tbody .rakam {
+    font-size: clamp(1.75rem, 2.1cqw, 2.5rem);
+    letter-spacing: -0.045em;
+  }
+  .tablo-bes :is(.kdv, .fiyat-ek) {
+    font-size: 0.9375rem;
+  }
+  .tablo-bes :is(th, td) + :is(th, td) {
+    border-left: 0;
+  }
+}
 /* Dar ekranda tablo yana kayarken satır başlıkları yerinde kalır */
 .tablo tr > :first-child {
   position: sticky;
@@ -354,7 +502,7 @@
   .tablo table {
     min-width: 0;
   }
-  .tablo :is(table, tbody, tr, th, td, caption) {
+  .tablo :is(table, tbody, tr, th, td) {
     display: block;
   }
   .tablo thead {
@@ -375,6 +523,18 @@
   .tablo td {
     margin-top: 0.75rem;
   }
+  /* Dört paketi karşılaştıran tablo: her satırın altında iki sütun */
+  .tablo-bes tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.25rem;
+  }
+  .tablo-bes tbody tr > :first-child {
+    grid-column: 1 / -1;
+  }
+  .tablo-bes tbody tr > td {
+    margin-top: 0;
+  }
   .tablo td::before {
     content: attr(data-baslik);
     display: block;
@@ -391,12 +551,26 @@
 .iss-eylem {
   margin-top: 2rem;
 }
+/* Telefonda iki düğme yan yana ve eşit, hizmet bağlantısı altlarında */
+@media (max-width: 47.99rem) {
+  .iss-eylem {
+    gap: 0.75rem;
+  }
+  .iss-eylem > .dugme {
+    flex: 1 1 0;
+    padding-inline: 0.75rem;
+    white-space: nowrap;
+  }
+  .iss-eylem > .bag {
+    flex-basis: 100%;
+  }
+}
 .iss-goruntu {
   position: relative;
   overflow: hidden;
   overflow: clip;
   height: min(128vw, 40rem);
-  background: linear-gradient(#030716, #0d2b8f 20%, #2a63ff 44%, #1a3fb0 44%, #07112e 80%, #04070f);
+  background: var(--vitrin);
   view-timeline: --is block;
 }
 .iss-goruntu img {
@@ -417,7 +591,18 @@
     height: 78vw;
   }
   .iss-goruntu .is-masaustu {
+    --ust-bosluk: 2rem;
     display: block;
+    inset: var(--ust-bosluk) 2rem auto;
+  }
+  /* Ekran yukarı kayarken üstündeki boşluk kapanmasın */
+  .iss-goruntu:has(> .is-masaustu)::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    height: 2rem;
+    background: var(--vitrin);
   }
   .iss-goruntu .is-masaustu ~ .is-dar-ekran {
     display: none;
@@ -428,41 +613,67 @@
     display: grid;
     grid-template-columns: 5fr 7fr;
   }
-  .iss + .iss {
-    border-top: 1px solid var(--color-cizgi);
-  }
   .iss-bilgi {
     position: sticky;
     top: 0;
     display: flex;
     flex-direction: column;
     align-self: start;
-    min-height: 100svh;
-    padding: calc(var(--ust-yukseklik) + 2rem) 3rem 2.75rem max(2.5rem, calc(50vw - 55rem));
+    /* Dik tablette satır ekran boyu kadar uzamasın */
+    min-height: min(100svh, 100vw);
+    padding: calc(var(--ust-yukseklik) + 2rem) 3rem 2.75rem var(--kenar);
   }
-  .iss-bilgi .iss-eylem {
+  /* Üstte ad ve özet, altta maddeler ve düğmeler: ikisinin arası her işte aynı */
+  .iss-bilgi .liste {
     margin-top: auto;
     padding-top: 2rem;
   }
+  .iss-bilgi .iss-eylem {
+    margin-top: 0;
+    padding-top: 2rem;
+  }
   .iss-goruntu {
-    height: max(125svh, 62vw);
+    height: min(max(125svh, 62vw), 100vw);
+  }
+  .iss-goruntu .is-masaustu {
+    --ust-bosluk: 3.5rem;
+    inset-inline: 3.5rem var(--kenar);
+  }
+  /* Dar bilgisayarda fazla kayınca ekranın altında boşluk açılıyordu */
+  @media (min-width: 80rem) {
+    .iss-goruntu .is-masaustu {
+      --kay: 40;
+    }
+  }
+  .iss-goruntu:has(> .is-masaustu)::before {
+    height: 3.5rem;
   }
   .iss-baslik {
     font-size: clamp(min(3rem, 12.7vw), 5.4vw, 6.25rem);
   }
-  /* Mobil uygulama: üç ekran çapraz iner */
+  /* Mobil uygulama: üç ekran çapraz iner. Kutunun boyunu ekranlar belirler, üstteki ve alttaki boşluk eşit kalır */
+  .iss-goruntu:has(.uc-ekran) {
+    display: grid;
+    align-content: center;
+    height: auto;
+  }
   .iss-goruntu .uc-ekran {
-    gap: 1.5%;
+    position: relative;
+    inset: auto;
+    gap: 3.5%;
+    height: auto;
+    margin-right: var(--satir-yan);
+    padding-block: 3.5rem;
   }
   .iss-goruntu .uc-ekran picture {
-    width: 31%;
-    margin-top: 8%;
+    width: 27%;
+    margin-top: 0;
   }
   .iss-goruntu .uc-ekran picture + picture {
-    margin-top: 28%;
+    margin-top: 20%;
   }
   .iss-goruntu .uc-ekran picture + picture + picture {
-    margin-top: 48%;
+    margin-top: 40%;
   }
 }
 
@@ -474,6 +685,7 @@
 .hs-gorsel {
   position: relative;
   overflow: hidden;
+  overflow: clip;
   min-height: min(118vw, 34rem);
 }
 .hs-gorsel img {
@@ -506,13 +718,54 @@
     order: 1;
   }
   .hs-yazi {
-    padding: 4.5rem max(2.5rem, calc(50vw - 55rem)) 3.5rem clamp(2.5rem, 4.5vw, 5.5rem);
+    --ic-pay: clamp(2.5rem, 4.5vw, 5.5rem);
+    padding: 4.5rem var(--kenar) 3.5rem var(--ic-pay);
   }
   .hs:nth-child(even) .hs-yazi {
-    padding-inline: max(2.5rem, calc(50vw - 55rem)) clamp(2.5rem, 4.5vw, 5.5rem);
+    padding-inline: var(--kenar) var(--ic-pay);
+  }
+  /* "Özel yazılım / ve otomasyon": en uzun satır 7,1 harf boyu, sütuna sığsın ki ad üç satıra bölünmesin */
+  .hs-yazi h2 {
+    font-size: min(var(--text-bas-1), calc((50cqw - var(--kenar) - var(--ic-pay)) / 7.15));
+  }
+  /* Kare görsel kutuyu doldurur: tabelanın yeri uzun kenardan hesaplanır */
+  .hs-gorsel {
+    container-type: size;
+  }
+  .hs-gorsel .sahne-tabela {
+    bottom: calc(max(100cqw, 100cqh) * 0.194);
+  }
+  /* Maddeler çizgili satırlar olarak fiyatın üstüne oturur; boşluk başlıkla liste arasında kalır (en az 2 rem). Kısa
+     ekranda satırların payı küçülür ki fiyat ve düğme aynı ekrana girsin */
+  .hs-yazi .liste {
+    --ara: min(0.9375rem, 1.55svh);
+    width: 100%;
+    margin-block: auto 0;
+    padding-top: 2rem;
+    gap: 0;
+    font-size: var(--text-on);
+  }
+  .hs-yazi .liste > li {
+    padding-block: var(--ara);
+    border-top: 1px solid var(--color-cizgi);
+  }
+  .hs-yazi .liste > li::before {
+    top: calc(var(--ara) + 0.53em);
   }
   .hs-eylem {
-    margin-top: auto;
+    margin-top: 0;
+    padding-top: min(2.25rem, 3.6svh);
+    border-top: 1px solid var(--color-cizgi);
+  }
+}
+/* Beş satır beş aynı fotoğraf olmasın: uzak, yakın, uzak, yakın, uzak. Yakın planda içerideki iş okunur. Kutu çok geniş
+   ya da çok darsa büyütme yok: birinde ekranın tepesi, ötekinde camın iki yanı kesiliyordu. */
+@media (min-width: 80rem) and (min-aspect-ratio: 3/2) {
+  @container (min-aspect-ratio: 4/5) and (max-aspect-ratio: 6/5) {
+    .hs:nth-child(even) .hs-gorsel img {
+      transform: scale(1.33);
+      transform-origin: 50% calc(100% - max(100cqw, 100cqh) * 0.194);
+    }
   }
 }
 /* Fiyat ve düğme: alt alta; geniş ekranda aynı satırda */
@@ -522,6 +775,35 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 1.5rem;
+}
+/* Dik tablet: görsel ile yazı yan yana, fanus tam görünür */
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .hs {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hs:nth-child(even) .hs-gorsel {
+    order: 1;
+  }
+  .hs-gorsel {
+    min-height: 0;
+    background: #04070f;
+  }
+  .hs-gorsel img {
+    inset: auto 0 0;
+    height: min(100%, 76vw);
+    -webkit-mask-image: linear-gradient(transparent, #000 22%);
+    mask-image: linear-gradient(transparent, #000 22%);
+  }
+  .hs-gorsel .sahne-tabela {
+    bottom: calc(76vw * 0.155);
+  }
+  .hs-yazi {
+    padding: 2.75rem 2rem;
+  }
+  .hs-eylem {
+    margin-top: auto;
+    padding-top: 1.75rem;
+  }
 }
 .hs-eylem .dugme {
   flex-shrink: 0;
@@ -563,12 +845,50 @@
   }
 }
 @media (min-width: 64rem) {
+  /* Her karoda yazı ve ok kutunun kenarına aynı uzaklıkta; ekranın kenarına dayanan yan sayfa kenarına hizalı */
+  .mozaik {
+    --ic: min(var(--kenar), 5rem);
+  }
   .mozaik > :nth-child(odd) .rk {
-    padding-left: max(2.5rem, calc(50vw - 55rem));
+    padding-left: var(--kenar);
+    padding-right: calc(var(--ic) + 2.5rem);
+  }
+  .mozaik > :nth-child(odd) .rk-ok {
+    right: var(--ic);
+  }
+  .mozaik > :nth-child(even) .rk {
+    padding-left: var(--ic);
+    padding-right: calc(var(--kenar) + 2.5rem);
   }
   .mozaik > :nth-child(even) .rk-ok,
   .mozaik > :last-child:nth-child(odd) .rk-ok {
-    right: max(2.5rem, calc(50vw - 55rem));
+    right: var(--kenar);
+  }
+}
+
+/* Yazı ve iş sayfalarının sonunda yan yana duran karolar da şeritlerle aynı hizada. Pay karonun içinde: çok geniş
+   ekranda renk kenara kadar uzanır, yazı hizada kalır */
+@media (min-width: 64rem) {
+  .rk-sira .rk {
+    padding-left: var(--hucre-pay);
+    padding-right: calc(var(--hucre-pay) + 2.5rem);
+  }
+  .rk-sira .rk-ok {
+    right: var(--hucre-pay);
+  }
+  .rk-sira > :first-child .rk {
+    padding-left: calc(var(--satir-yan) + var(--hucre-pay));
+  }
+  .rk-sira > :last-child .rk {
+    padding-right: calc(var(--satir-yan) + var(--hucre-pay) + 2.5rem);
+  }
+  .rk-sira > :last-child .rk-ok {
+    right: calc(var(--satir-yan) + var(--hucre-pay));
+  }
+}
+@media (min-width: 120rem) {
+  .rk-sira:has(> :nth-child(3)) {
+    grid-template-columns: calc(var(--satir-yan) + 40rem) 40rem minmax(0, 1fr);
   }
 }
 
@@ -671,6 +991,13 @@
     gap: 3rem;
   }
 }
+/* Küçük dizüstü: kenar sütunları daralır, yazının içindeki tablolar kesilmeden sığar */
+@media (min-width: 80rem) and (max-width: 89.99rem) {
+  .yazi {
+    grid-template-columns: 12.5rem minmax(0, 44rem) 17rem;
+    gap: 2.5rem;
+  }
+}
 
 /* ------------------------------------------------------------------ İletişim: solda fanus sahnesi, sağda form */
 .ilt {
@@ -679,12 +1006,13 @@
 .ilt-sahne {
   position: relative;
   overflow: hidden;
+  overflow: clip;
   background: #02040a;
 }
 .ilt-yazi {
   position: relative;
   z-index: 2;
-  padding: calc(var(--ust-yukseklik) + 0.25rem) 1.25rem 0;
+  padding: calc(var(--ust-yukseklik) + clamp(0.75rem, 2.2vw, 2.25rem)) 1.25rem 0;
 }
 .ilt-sahne .sahne-figur {
   height: min(88vw, 26rem);
@@ -707,8 +1035,8 @@
 @media (min-width: 64rem) {
   /* Sayfanın sağ yarısı beyaz: üst menü baştan dolu durur */
   body:has(.ilt) .ust {
+    --cizgi: var(--color-cizgi);
     background: #04070f;
-    box-shadow: 0 1px 0 var(--color-cizgi);
   }
   .ilt {
     grid-template-columns: 1fr 1fr;
@@ -720,26 +1048,54 @@
     min-height: 40rem;
   }
   .ilt-yazi {
-    padding: calc(var(--ust-yukseklik) + 0.75rem) 2rem 0 max(2.5rem, calc(50vw - 55rem));
+    padding: calc(var(--ust-yukseklik) + clamp(0.75rem, 2.2vw, 2.25rem)) 2rem 0 var(--kenar);
   }
   .ilt-yazi .sb-ust {
-    margin-top: 0.5rem;
+    margin-top: clamp(0.5rem, 3svh, 1.75rem);
   }
   .ilt-sahne .sahne-figur {
     position: absolute;
     inset: auto 0 0;
-    height: calc(100% - 11.5rem - min(9.4vw, 11rem));
+    height: calc(100% - 13rem - min(9.4vw, 11rem));
     -webkit-mask-image: linear-gradient(transparent, #000 26%);
     mask-image: linear-gradient(transparent, #000 26%);
   }
   .ilt-form {
-    padding: calc(var(--ust-yukseklik) + 2.5rem) max(2.5rem, calc(50vw - 55rem)) 4rem clamp(2.5rem, 4vw, 5rem);
+    padding: calc(var(--ust-yukseklik) + 2.5rem) var(--kenar) 4rem clamp(2.5rem, 4vw, 5rem);
   }
 }
-/* Doğrudan adresler: uzun e-posta dar telefonda da tek satıra sığar */
+/* Doğrudan adresler: uzun e-posta dar telefonda da tek satıra sığar; rakamlar eş enli, iki numara alt alta hizalı */
 .ilt-adres {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   font-size: min(6.2vw, var(--text-bas-2));
+  font-feature-settings: "lnum", "tnum";
   white-space: nowrap;
+}
+.ilt-numara {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  align-items: center;
+  column-gap: clamp(1rem, 5vw, 2rem);
+}
+.ilt-numara + .ilt-numara {
+  margin-top: 0.75rem;
+}
+/* Düğmeler yalnız alt alta dizildikleri yerde satırı doldurur: yan yanayken en önemsizi en uzun oluyordu */
+@media (max-width: 47.99rem), (min-width: 64rem) and (max-width: 79.99rem) {
+  .teklif-eylem .dugme {
+    flex: 1 1 100%;
+  }
+}
+@media (max-width: 47.99rem) {
+  /* Numaralar ilk ekrana girsin */
+  .ilt-sahne .sahne-figur {
+    height: min(64vw, 26rem);
+  }
+  .ilt-form {
+    padding-top: 1.75rem;
+  }
 }
 .ilt-baslik {
   max-width: 8em;
@@ -804,6 +1160,10 @@
   border: 1.5px solid var(--color-cizgi-guclu);
   color: transparent;
 }
+/* Yüksek karşıtlık saydam rengi görünür yapar: işaret yalnız seçiliyken çizilir */
+.secenek:not(:has(:checked)) .secenek-im svg {
+  visibility: hidden;
+}
 .secenek b {
   display: block;
 }
@@ -816,6 +1176,7 @@
   background: var(--color-kart);
 }
 .secenek:has(:checked) {
+  --odak: #ffffff;
   background: #1f55e6;
   color: #ffffff;
 }
@@ -829,8 +1190,8 @@
 }
 .secenek:has(:focus-visible) {
   z-index: 1;
-  outline: 3px solid var(--color-yazi);
-  outline-offset: 2px;
+  outline: 2px solid var(--odak);
+  outline-offset: -3px;
 }
 .secenek input:focus-visible {
   outline: none;
@@ -857,11 +1218,12 @@
   display: grid;
   place-items: end center;
   padding: 3rem 1.25rem 0;
-  background: linear-gradient(#030716, #0d2b8f 20%, #2a63ff 44%, #1a3fb0 44%, #07112e 80%, #04070f);
+  background: var(--vitrin);
 }
 .canli-ekran {
   position: relative;
   overflow: hidden;
+  overflow: clip;
   width: min(100%, 24.375rem);
   height: 40rem;
   background: #04070f;
@@ -908,23 +1270,26 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 4.5rem 3rem 4.5rem max(2.5rem, calc(50vw - 55rem));
+    padding: 4.5rem 3rem 4.5rem var(--kenar);
   }
 }
 
 /* ------------------------------------------------------------------ Bir işin sayfası (isler/[is]): sayfa başındaki
    maviden sitenin kendisi yükselir; altında her satırın yarısı yazı, yarısı sitenin gerçek ekranı */
-.sb-olgu:hover {
-  background: none;
-  color: inherit;
-}
-.sb-olgu:hover span:not(.rakam) {
-  color: var(--color-soluk);
+@media (hover: hover) {
+  .sb-olgu:hover {
+    background: none;
+    color: inherit;
+  }
+  .sb-olgu:hover span:not(.rakam) {
+    color: var(--color-soluk);
+  }
 }
 /* Bir işin olguları: telefonda alt satır bölününce değerler üst çizgide hizalı kalır */
 @media (max-width: 47.99rem) {
   .sb-serit-is .rakam {
     margin-top: 0;
+    font-size: clamp(1.125rem, 5.1vw, 1.5rem);
     white-space: normal;
   }
 }
@@ -971,7 +1336,7 @@
   position: relative;
   overflow: hidden;
   overflow: clip;
-  background: linear-gradient(#030716, #0d2b8f 20%, #2a63ff 44%, #1a3fb0 44%, #07112e 80%, #04070f);
+  background: var(--vitrin);
 }
 .yakin-ekran {
   display: block;
@@ -988,6 +1353,13 @@
   .vk-uc .uc-ekran picture {
     flex-basis: 66%;
   }
+  /* Telefonda da ekran bizim sayfamızla karışmasın: çerçevesiyle gece zeminde durur, alttan kesilir */
+  .vk-gorsel:not(.vk-uc) {
+    padding: 2.5rem 2.25rem 0;
+  }
+  .yakin-ekran {
+    box-shadow: 0 0 0 0.375rem #04070f;
+  }
 }
 .vk-benzer {
   display: grid;
@@ -997,14 +1369,45 @@
 .vk-tablo .tablo table {
   min-width: 0;
 }
+/* Telefonda iki sütunlu tablo: başlık bir kez yazılır, değer sağda durur */
+@media (max-width: 47.99rem) {
+  .vk-tablo .tablo thead {
+    display: block;
+  }
+  .vk-tablo .tablo tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 7.5rem;
+    gap: 1.25rem;
+  }
+  .vk-tablo .tablo thead th {
+    padding: 0 0 0.75rem;
+    border: 0;
+    font-size: 0.9375rem;
+    color: var(--color-soluk);
+  }
+  .vk-tablo .tablo tbody tr {
+    padding-block: 1rem;
+    border-top-width: 1px;
+  }
+  .vk-tablo .tablo tbody tr:first-child {
+    border-top-width: 2px;
+  }
+  .vk-tablo .tablo tbody tr > * {
+    margin-top: 0;
+    font-size: 1.0625rem;
+    line-height: 1.35;
+  }
+  .vk-tablo .tablo td::before {
+    content: none;
+  }
+}
 .vk-fiyat {
   margin-top: 0.75rem;
   font-size: clamp(min(3rem, 12.7vw), 5.6vw, 6.5rem);
   letter-spacing: -0.055em;
 }
-.vk-fiyat .kdv {
+.vk-fiyat :is(.kdv, .fiyat-ek) {
   font-size: max(0.24em, 1rem);
-  letter-spacing: 0;
 }
 @media (min-width: 48rem) {
   .vk-ekran {
@@ -1017,6 +1420,9 @@
   }
   .vk-yazi {
     padding-inline: 2rem;
+  }
+  .vk-gorsel:not(.vk-uc) {
+    padding: 2rem;
   }
   .yakin-ekran {
     aspect-ratio: 5 / 4;
@@ -1041,7 +1447,7 @@
 }
 @media (min-width: 64rem) {
   .vk-ekran {
-    padding: 4rem max(2.5rem, calc(50vw - 55rem)) 0;
+    padding: 4rem var(--kenar) 0;
   }
   .vk-cerceve {
     height: min(52vw, 60rem);
@@ -1056,14 +1462,20 @@
   .vk:nth-of-type(odd) .vk-gorsel {
     order: -1;
   }
+  .vk-gorsel:not(.vk-uc) {
+    padding: 3.5rem var(--kenar) 3.5rem 3.5rem;
+  }
+  .vk:nth-of-type(odd) .vk-gorsel:not(.vk-uc) {
+    padding-inline: var(--kenar) 3.5rem;
+  }
   .vk-yazi {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 4rem clamp(2.5rem, 4.5vw, 5.5rem) 4rem max(2.5rem, calc(50vw - 55rem));
+    padding: 4rem clamp(2.5rem, 4.5vw, 5.5rem) 4rem var(--kenar);
   }
   .vk:nth-of-type(odd) .vk-yazi {
-    padding-inline: clamp(2.5rem, 4.5vw, 5.5rem) max(2.5rem, calc(50vw - 55rem));
+    padding-inline: clamp(2.5rem, 4.5vw, 5.5rem) var(--kenar);
   }
   .yakin-ekran {
     height: 100%;
@@ -1073,25 +1485,47 @@
     height: auto;
     aspect-ratio: 5 / 4;
   }
+  /* Dev fiyat, soldaki başlığın son satırıyla aynı çizgide; tablonun ikinci sütunu fiyatla aynı kenarda başlar */
   .vk-benzer {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: 4rem;
-    align-items: end;
+    grid-template: repeat(4, auto) / minmax(0, 7fr) minmax(0, 5fr);
+    gap: 0 4rem;
   }
-  .vk-tablo {
+  .vk-benzer > div {
+    display: grid;
+    grid-row: 1 / span 3;
+    grid-template-rows: subgrid;
+  }
+  .vk-benzer h2 {
+    grid-row: 1 / span 2;
+    align-self: last baseline;
+  }
+  .vk-benzer .vk-fiyat {
+    align-self: last baseline;
+  }
+  .vk-benzer > .vk-tablo {
+    display: block;
     grid-column: 1 / -1;
+    grid-row: 4;
+    margin-top: 4rem;
     font-size: 1.125rem;
+  }
+  .vk-tablo table {
+    table-layout: fixed;
+  }
+  .vk-tablo thead th:first-child {
+    width: calc((100cqw - 2 * var(--kenar) - 4rem) * 7 / 12 + 2.75rem);
   }
 }
 
-/* Rehber yazısının içindeki gerçek ekran: fanus sahnesinin ufkunda durur, alttan keskin kesilir */
+/* Rehber yazısının içindeki gerçek ekran: düz gece zeminde durur, alttan keskin kesilir */
 .yazi-ekran {
   margin-top: 2.25rem;
 }
 .yazi-ekran > div {
   overflow: hidden;
+  overflow: clip;
   padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1.25rem, 3vw, 2.5rem) 0;
-  background: linear-gradient(#030716, #0d2b8f 20%, #2a63ff 44%, #1a3fb0 44%, #07112e 80%, #04070f);
+  background: var(--vitrin);
 }
 .yazi-ekran figcaption {
   margin-top: 0.75rem;

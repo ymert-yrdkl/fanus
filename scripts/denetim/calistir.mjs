@@ -30,7 +30,7 @@ const EKRANLAR = hizli
   ? [[390], [1440]]
   : [
       [390, 320],
-      [1440, 1920, 1152, 1024, 820, 768],
+      [1440, 1920, 2560, 1152, 1024, 820, 768],
     ];
 const GENISLIKLER = EKRANLAR.flat().sort((a, b) => a - b);
 const AYNI_ANDA = 3;

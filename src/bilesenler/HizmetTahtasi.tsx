@@ -3,6 +3,7 @@ import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { HIZMETLER, YILLIK_YENILEME } from "@/site/icerik";
 import EnDusukFiyat from "./EnDusukFiyat";
 import PaketFiyati from "./PaketFiyati";
+import Satir from "./Satir";
 
 /** Ana sayfada hizmetler ve fiyatları: dolu mavi zeminde altı kutu. Paketlerin tam içeriği /fiyatlar sayfasında. */
 export default function HizmetTahtasi() {
@@ -27,7 +28,9 @@ export default function HizmetTahtasi() {
                 {h.ad}
               </Link>
             </h3>
-            <p className="tahta-metin">{h.metin}</p>
+            <p className="tahta-metin">
+              <Satir metin={h.metin} />
+            </p>
             <p className="tahta-fiyat">
               <EnDusukFiyat adres={h.adres} />
             </p>

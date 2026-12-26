@@ -1,6 +1,7 @@
 // Referans sitelerin gerçek ekran görüntülerini `public/isler/` altına çeker.
 //   node scripts/referans-gorselleri.mjs
-// Her site için: masaüstü tam sayfa (1440 genişlik) ve telefon ilk ekranları (390 genişlik, 2x).
+// Her site için: masaüstü tam sayfa (1440 genişlik, 1,5x: iş sayfasında 1760 piksel eninde durur, bulanık kalmasın) ve
+// telefon ilk ekranları (390 genişlik, 2x).
 // Çerez bandı ve sohbet balonu gibi sabit katmanlar yalnız görüntüde gizlenir; sitede hiçbir şey kabul edilmez.
 
 import { ekranGoruntusu, KATMANLARI_GIZLE } from "./ekran.mjs";
@@ -20,6 +21,7 @@ for (const site of SITELER.filter((s) => !secilen || s.ad === secilen)) {
     cikti: `public/isler/${site.ad}-masaustu.webp`,
     genislik: 1440,
     yukseklik: 900,
+    olcek: 1.5,
     tam: true,
     enCokYukseklik: 5200,
     bekle: 6000,

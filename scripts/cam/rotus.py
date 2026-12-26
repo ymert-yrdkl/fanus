@@ -29,7 +29,8 @@ for bolen, pay in ((200, 0.5), (60, 0.3), (20, 0.2)):
     isima += cv2.GaussianBlur(np.minimum(L, 3.0), (0, 0), L.shape[1] / bolen) * pay
 L = L * 0.88 + isima * 0.12
 
-L = np.where(L > 0.8, 0.8 + 0.2 * (1 - np.exp(-(L - 0.8) / 0.45)), L)
+# Yalnız camın parıltısı sıkışır: ekranlar 0,9'un altında kalır ve sitelerin kendi rengini taşır
+L = np.where(L > 0.9, 0.9 + 0.1 * (1 - np.exp(-(L - 0.9) / 0.225)), L)
 S = np.where(L <= 0.0031308, L * 12.92, 1.055 * np.maximum(L, 1e-9) ** (1 / 2.4) - 0.055)
 resim = (S.clip(0, 1) * 255 + 0.5).astype(np.uint8)
 resim = cv2.fastNlMeansDenoisingColored(resim, None, 2.4, 2.4, 5, 13)

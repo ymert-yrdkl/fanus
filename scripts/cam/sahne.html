@@ -98,7 +98,8 @@ vec3 izle(vec3 o, vec3 d){
       if(b>6){ float z=clamp(max(g.r,max(g.g,g.b)),.05,1.); if(r1()>z) break; g/=z; } continue; }
     if(mal==0.){ // zemin: parlak yüzey
       float ci=clamp(-d.y,0.,1.), F=clamp((.04+.96*pow(1.-ci,5.))*yansi,0.,1.);
-      if(r1()<F){ vec3 n=normalize(vec3(0.,1.,0.)+puruz*kure()*vec3(1.,.0,1.)); d=reflect(d,n); if(d.y<0.) d.y=-d.y; d=normalize(d); }
+      if(r1()<F){ float pz=puruz*smoothstep(0.,.13,ci); // ufukta pürüzsüz: duvarla zemin arasında çizgi kalmaz
+        vec3 n=normalize(vec3(0.,1.,0.)+pz*kure()*vec3(1.,.0,1.)); d=reflect(d,n); if(d.y<0.) d.y=-d.y; d=normalize(d); }
       else { g*=zemin*(sahne==0?1.:.92); d=kos(vec3(0.,1.,0.)); dagildi=true; }
       o=q+vec3(0.,1e-3,0.); }
     else { vec3 n=nKati(q); float ci=clamp(dot(-d,n),0.,1.), F=.045+.955*pow(1.-ci,5.);

@@ -5,6 +5,4 @@ export const dugmeSinifi = {
   dolu: "dugme dugme-dolu",
   /** İkincil: ince çerçeve. */
   cerceve: "dugme dugme-cerceve",
-  /** Menüdeki küçük düğme. */
-  kucuk: "dugme dugme-dolu dugme-kucuk",
 };

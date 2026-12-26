@@ -6,7 +6,8 @@ import Cagri from "@/bilesenler/Cagri";
 import EnDusukFiyat from "@/bilesenler/EnDusukFiyat";
 import IlgiliIs from "@/bilesenler/IlgiliIs";
 import RehberKarti from "@/bilesenler/RehberKarti";
-import RehberMetni, { Satir } from "@/bilesenler/RehberMetni";
+import RehberMetni from "@/bilesenler/RehberMetni";
+import Satir from "@/bilesenler/Satir";
 import SayfaBasi from "@/bilesenler/SayfaBasi";
 import Sss from "@/bilesenler/Sss";
 import { dugmeSinifi } from "@/bilesenler/dugme";
@@ -186,7 +187,7 @@ export default async function RehberYazisiSayfasi({ params }: PageProps<"/rehber
         <h2 id="diger-yazilar" className="kap baslik-2 pb-8 md:pb-12">
           Sıradaki yazılar
         </h2>
-        <ul className="grid lg:grid-cols-3">
+        <ul className="rk-sira grid lg:grid-cols-3">
           {digerleri.map((d, i) => (
             <li key={d.adres}>
               <RehberKarti yazi={d} buyuk zemin={(["mavi", undefined, "koyu"] as const)[i]} />

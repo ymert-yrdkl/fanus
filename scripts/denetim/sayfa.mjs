@@ -81,6 +81,54 @@ const TASMA = `(() => {
 })()`;
 
 /**
+ * Yan yana duran şerit hücreleri: aynı satırdakilerin eni ve yazısının kenara uzaklığı eşit olmalı, yazı hücresinden
+ * taşmamalı (geniş ekranda ilk hücrenin payı büyüyüp yazıyı komşusunun üstüne itmişti).
+ */
+const SERITLER = `(() => {
+  const sonuc = [];
+  for (const serit of document.querySelectorAll(".sahne-serit, .surec-serit, .sb-serit, .izgara, .tahta")) {
+    if (!serit.getClientRects().length) continue;
+    const satirlar = new Map();
+    for (const hucre of serit.children) {
+      const r = hucre.getBoundingClientRect();
+      if (!r.width) continue;
+      const gezgin = document.createTreeWalker(hucre, NodeFilter.SHOW_TEXT);
+      let sol = Infinity;
+      let sag = 0;
+      while (gezgin.nextNode()) {
+        if (!gezgin.currentNode.textContent.trim() || gezgin.currentNode.parentElement.closest(".sahne-figur, .sr-only")) continue;
+        const a = document.createRange();
+        a.selectNodeContents(gezgin.currentNode);
+        const y = a.getBoundingClientRect();
+        // Dev fiyatın ₺ işareti, mürekkebi yazılarla hizalansın diye bilerek birkaç piksel solda durur
+        const fiyat = gezgin.currentNode.parentElement.closest(".fiyat");
+        if (y.width) { sol = fiyat ? sol : Math.min(sol, y.left); sag = Math.max(sag, y.right); }
+      }
+      if (sol === Infinity) continue;
+      const satir = Math.round(r.top);
+      satirlar.set(satir, [...(satirlar.get(satir) ?? []), { en: r.width, pay: sol - r.left, bosluk: r.right - sag }]);
+    }
+    const ad = "." + serit.className.split(" ")[0];
+    const fark = (d) => Math.max(...d) - Math.min(...d);
+    for (const h of satirlar.values()) {
+      if (fark(h.map((x) => x.en)) > 1.5) sonuc.push(ad + " hücrelerinin eni eşit değil: " + h.map((x) => Math.round(x.en)).join(", "));
+      if (fark(h.map((x) => x.pay)) > 1.5) sonuc.push(ad + " hücrelerinde yazının sol payı eşit değil: " + h.map((x) => Math.round(x.pay)).join(", "));
+      if (h.some((x) => x.bosluk < -1)) sonuc.push(ad + " hücresindeki yazı komşusuna taşıyor");
+    }
+  }
+  return sonuc;
+})()`;
+
+/**
+ * İçinde bağlantı ya da düğme olan kırpılmış kutu `overflow: clip` olmalı: `hidden` yine bir kaydırma kabıdır, Tab ile
+ * gezerken tarayıcı içini kaydırır ve ziyaretçi onu geri alamaz.
+ */
+const IC_KAYMA = `[...new Set([...document.querySelectorAll("body *")].filter((e) => {
+  const s = getComputedStyle(e);
+  return [s.overflowX, s.overflowY].includes("hidden") && e.querySelector("a[href], button, input, textarea, summary");
+}).map((e) => e.className || e.tagName.toLowerCase()))]`;
+
+/**
  * @param {object} sekme cdp.mjs › sekmeAc
  * @param {string} adres tam adres
  * @param {{ genislikler: number[], seo: boolean, koken: string, asilAdres: string }} secenek Sayfa ilk genişlikte
@@ -91,7 +139,7 @@ export async function sayfayiDenetle(sekme, adres, secenek) {
   let genislik = secenek.genislikler[0];
   const ekle = (onem, tur, mesaj) => bulgular.push({ onem, tur, mesaj, genislik });
   const koken = secenek.koken;
-  const yukseklik = (g) => (g < 768 ? 844 : 900);
+  const yukseklik = (g) => (g < 768 ? 844 : g > 2000 ? 1300 : 900);
 
   await sekme.gonder("Page.enable");
   await sekme.gonder("Runtime.enable");
@@ -148,6 +196,8 @@ export async function sayfayiDenetle(sekme, adres, secenek) {
       if (tasma.sayfaGenis) ekle("hata", "Taşma", "Sayfa ekrandan geniş: yana kaydırma çıkıyor");
       tasma.tasanlar.forEach((t) => ekle("hata", "Taşma", `Ekran dışına taşan öğe: ${t}`));
       tasma.tasanYazilar.forEach((t) => ekle("hata", "Taşma", `Kutusundan taşan yazı: ${t}`));
+      if (genislik >= 1024) (await sekme.degerlendir(SERITLER)).forEach((s) => ekle("hata", "Şerit", s));
+      (await sekme.degerlendir(IC_KAYMA)).forEach((k) => ekle("hata", "İç kayma", `overflow: clip olmalı: ${k}`));
     }
     genislik = secenek.genislikler[0];
     if (secenek.genislikler.length > 1) {

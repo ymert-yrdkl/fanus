@@ -1,14 +1,14 @@
 # Açık kararlar (Yusuf)
 
 Sitede yer tutucu olan ya da onay bekleyen bilgiler. İletişim değerleri `src/site/ayarlar.ts`, fiyat ve paket metinleri
-`src/site/icerik.ts` içinde. Son güncelleme 25 Aralık 2026 (yeni tasarım).
+`src/site/icerik.ts` içinde. Son güncelleme 26 Aralık 2026.
 
 ## Önce bunlar
 
-| Konu                | Şu an                                             | Not                                                                                      |
-| ------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| E-posta kutusu      | `merhaba@fanussoft.com`, alan adının MX kaydı yok | Siteden gönderilen teklifler ulaşmıyor. Kutu açılmalı ya da çalışan bir adres yazılmalı. |
-| Telefon ve WhatsApp | 0552 577 14 11 ve 0552 553 43 40 (26 Aralık 2026) | İkisinde de WhatsApp var. Teklif formu ilk numaraya gider (`telefonlar` sırası).         |
+| Konu                | Şu an                                                                | Not                                                                                                                                       |
+| ------------------- | -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| E-posta             | `merhaba@fanussoft.com` kendi sunucumuzda çalışıyor (26 Aralık 2026) | Ters DNS (PTR) `mail.fanussoft.com` olarak ayarlanmalı (Hostinger; Yusuf ya da Ahmet). O olmadan Gmail'e giden postalar spam'e düşebilir. |
+| Telefon ve WhatsApp | 0552 577 14 11 ve 0552 553 43 40 (26 Aralık 2026)                    | İkisinde de WhatsApp var. Teklif formu ilk numaraya gider (`telefonlar` sırası).                                                          |
 
 ## Metinlerdeki taahhütler
 

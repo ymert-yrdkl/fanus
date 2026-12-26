@@ -1,19 +1,32 @@
-/** Görselin ortasından dik kesimi hangi ekranlarda kullanılır. "dar": başlığın fanusun üstünde durduğu bütün ekranlar
-    (sahne.css ile aynı koşul); "telefon": yalnız telefon. Alçak ve geniş yerde dik kesim fanusun kubbesini keser. */
-const DIK_KOSUL = {
-  dar: "(max-width: 63.99rem), (max-aspect-ratio: 13/10)",
-  telefon: "(max-width: 47.99rem)",
+/**
+ * Dar ekranda çizimin ortasından alınan kesim ve kullanıldığı ekranlar.
+ *   kare  başlığın fanusun üstünde durduğu bütün ekranlar (sahne.css'teki dar düzenin koşulu): alçak kutuda fanusun
+ *         kubbesi kesilmez. Ana sayfanın ilk ekranı.
+ *   dik   yalnız telefon: fanus ekranın enini kaplar, kutu yüksektir
+ *   yok   telefonda da yatay çizim: kutu alçak ve geniş (iletişim sayfası)
+ */
+const KESIMLER = {
+  kare: {
+    kosul: "(max-width: 63.99rem), (aspect-ratio < 13/10)",
+    enler: [750, 1120],
+    boyut: "min(45rem, max(82vw, calc((100vh - 30.5rem) * 1.24)))",
+  },
+  dik: {
+    kosul: "(max-width: 47.99rem)",
+    enler: [560, 830],
+    boyut: "max(82vw, calc((100vh - 27rem) * 0.74))",
+  },
 };
 /** Görsel istenmediğinde yerini tutan saydam nokta */
 const BOS = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
 
 const GENIS = [1500, 2250, 3000];
-const DIK = [560, 830];
+const UZANTILAR = ["avif", "webp"];
 const liste = (ad: string, enler: number[], uzanti: string) =>
   enler.map((en) => `/sahne/${ad}-${en}.${uzanti} ${en}w`).join(", ");
 
 /**
- * Fanus sahnesi (scripts/gorsel-uret.mjs › sahne). Geniş ekranda 3000 x 1120 çizim, dar ekranda ortasından dik kesim.
+ * Fanus sahnesi (scripts/gorsel-uret.mjs › sahne). Geniş ekranda 3000 x 1120 çizim, dar ekranda ortasından bir kesim.
  * `genis={false}` iken geniş ekranda dosya inmez: ana sayfadaki öbür dört hizmet ancak ilgi görünce yüklenir.
  */
 export default function SahneGorseli({
@@ -21,29 +34,40 @@ export default function SahneGorseli({
   alt,
   oncelikli = false,
   genis = true,
-  dik = "dar",
+  kesim = "dik",
   darBoyut = "118rem",
+  yakin = 1,
   onYuklendi,
 }: {
   ad: string;
   alt: string;
   oncelikli?: boolean;
   genis?: boolean;
-  /** Dik kesimin kullanıldığı ekranlar; "yok": telefonda da yatay çizim */
-  dik?: "dar" | "telefon" | "yok";
+  kesim?: keyof typeof KESIMLER | "yok";
   /** Yatay çizimin dar ekrandaki eni (yüksekliğinin 2,68 katı) */
   darBoyut?: string;
+  /** Geniş ekranda kameranın yaklaşma oranı (CSS ölçeği): görsel o kadar büyük seçilir */
+  yakin?: number;
   onYuklendi?: () => void;
 }) {
-  const dikBoyut = "max(82vw, calc((100vh - 27rem) * 0.74))";
-  const genisBoyut = `(max-width: 63.99rem) ${darBoyut}, (max-aspect-ratio: 13/10) ${darBoyut}, max(100vw, calc((100vh - 8rem) * 2.68))`;
-  const kosul = dik === "yok" ? null : DIK_KOSUL[dik];
+  const genisBoyut = `(max-width: 63.99rem) ${darBoyut}, (aspect-ratio < 13/10) ${darBoyut}, max(${Math.round(100 * yakin)}vw, calc((100vh - 8rem) * ${(2.68 * yakin).toFixed(2)}))`;
+  const dar = kesim === "yok" ? null : KESIMLER[kesim];
   return (
     <picture>
-      {kosul && <source media={kosul} type="image/avif" srcSet={liste(`${ad}-dik`, DIK, "avif")} sizes={dikBoyut} />}
-      {kosul && <source media={kosul} type="image/webp" srcSet={liste(`${ad}-dik`, DIK, "webp")} sizes={dikBoyut} />}
-      {genis && <source type="image/avif" srcSet={liste(ad, GENIS, "avif")} sizes={genisBoyut} />}
-      {genis && <source type="image/webp" srcSet={liste(ad, GENIS, "webp")} sizes={genisBoyut} />}
+      {dar &&
+        UZANTILAR.map((uzanti) => (
+          <source
+            key={uzanti}
+            media={dar.kosul}
+            type={`image/${uzanti}`}
+            srcSet={liste(`${ad}-${kesim}`, dar.enler, uzanti)}
+            sizes={dar.boyut}
+          />
+        ))}
+      {genis &&
+        UZANTILAR.map((uzanti) => (
+          <source key={uzanti} type={`image/${uzanti}`} srcSet={liste(ad, GENIS, uzanti)} sizes={genisBoyut} />
+        ))}
       <img
         src={genis ? `/sahne/${ad}-1500.webp` : BOS}
         alt={alt}

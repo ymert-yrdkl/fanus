@@ -1,19 +1,16 @@
 import type { ReactNode } from "react";
 
-/** Sade tablo: ilk sütun satır başlığı. Telefonda her satır alt alta bir kutu olur. */
+/** Sade tablo: ilk sütun satır başlığı. Telefonda her satır alt alta bir kutu olur (beş sütunluda değerler ikişerli). */
 export default function Tablo({
   basliklar,
   satirlar,
   etiket,
-  aciklama,
   darBasliklar,
 }: {
   basliklar: ReactNode[];
   satirlar: ReactNode[][];
   /** Ekran okuyucuya tablonun adı */
   etiket: string;
-  /** Tablonun üstünde görünen açıklama (caption) */
-  aciklama?: string;
   /** Başlıklar düz yazı değilse telefonda kullanılacak karşılıkları */
   darBasliklar?: string[];
 }) {
@@ -24,9 +21,13 @@ export default function Tablo({
     return darBasliklar?.[j] ?? (typeof baslik === "string" ? baslik : undefined);
   };
   return (
-    <div className="tablo" tabIndex={0} role="region" aria-label={etiket}>
+    <div
+      className={`tablo ${basliklar.length === 5 ? "tablo-bes" : ""}`}
+      tabIndex={0}
+      role="region"
+      aria-label={etiket}
+    >
       <table role="table">
-        {aciklama && <caption>{aciklama}</caption>}
         <thead>
           <tr role="row">
             {basliklar.map((b, i) => (

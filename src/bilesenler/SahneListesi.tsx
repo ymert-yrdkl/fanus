@@ -53,6 +53,7 @@ export default function SahneListesi({ ogeler }: { ogeler: SahneOgesi[] }) {
               alt={o.alt}
               oncelikli={i === 0}
               genis={i === 0 || uyanik}
+              kesim="kare"
               onYuklendi={() => indi(i)}
             />
             <a href={o.adres} target="_blank" rel="noopener" className="sahne-tabela">

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { fiyatYaz, KDV_EKI, type Paket } from "@/site/icerik";
+import Satir from "./Satir";
 import { dugmeSinifi } from "./dugme";
 import PaketFiyati from "./PaketFiyati";
 
@@ -16,7 +17,12 @@ export default function PaketSatiri({
   zemin?: "koyu" | "mavi" | "gri";
 }) {
   return (
-    <article id={paket.kod} data-zemin={zemin} aria-labelledby={`paket-${paket.kod}`} className="paket">
+    <article
+      id={paket.kod}
+      data-zemin={zemin}
+      aria-labelledby={`paket-${paket.kod}`}
+      className={`paket ${paket.disinda ? "" : "paket-iki"}`}
+    >
       <div className="paket-ana">
         <h3 id={`paket-${paket.kod}`} className="baslik-3">
           {paket.ad}
@@ -52,22 +58,24 @@ export default function PaketSatiri({
         <h4 className="font-semibold">Pakette olanlar</h4>
         <ul className="liste mt-5">
           {paket.maddeler.map((m) => (
-            <li key={m}>{m}</li>
+            <li key={m}>
+              <Satir metin={m} />
+            </li>
           ))}
         </ul>
       </div>
-      <div>
-        {paket.disinda && (
-          <>
-            <h4 className="font-semibold">{paket.disinda.baslik}</h4>
-            <ul className="liste liste-bos mt-5 text-soluk">
-              {paket.disinda.maddeler.map((m) => (
-                <li key={m}>{m}</li>
-              ))}
-            </ul>
-          </>
-        )}
-      </div>
+      {paket.disinda && (
+        <div>
+          <h4 className="font-semibold">{paket.disinda.baslik}</h4>
+          <ul className="liste liste-bos mt-5 text-soluk">
+            {paket.disinda.maddeler.map((m) => (
+              <li key={m}>
+                <Satir metin={m} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </article>
   );
 }

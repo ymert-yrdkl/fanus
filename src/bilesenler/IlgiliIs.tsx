@@ -32,7 +32,7 @@ export default function IlgiliIs({ kod }: { kod: string }) {
           <YakinEkran kod={sayfa.bolumler[0]!.ekran} boyut={boyut} />
         </div>
       ) : (
-        <div className="vk-gorsel vk-uc is-sinir">
+        <div className="vk-gorsel vk-uc">
           {is.uygulama ? (
             <UcEkran ekranlar={is.uygulama} />
           ) : (

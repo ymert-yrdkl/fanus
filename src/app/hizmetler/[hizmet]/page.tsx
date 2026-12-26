@@ -6,6 +6,7 @@ import HizmetIsleri from "@/bilesenler/HizmetIsleri";
 import HizmetSahnesi from "@/bilesenler/HizmetSahnesi";
 import PaketSatiri from "@/bilesenler/PaketSatiri";
 import RehberListesi from "@/bilesenler/RehberListesi";
+import Satir from "@/bilesenler/Satir";
 import Sss from "@/bilesenler/Sss";
 import { SITE } from "@/site/ayarlar";
 import { duzMetin, fiyatYaz, HIZMETLER, hizmetBul, paketBul } from "@/site/icerik";
@@ -81,15 +82,17 @@ export default async function HizmetSayfasi({ params }: PageProps<"/hizmetler/[h
       <HizmetSahnesi hizmet={h} />
 
       {/* Kısa tanım: aranan soruya ilk paragrafta cevap (Google ve yapay zekâ aramaları bu bloğu alıntılar) */}
-      <section aria-labelledby="nedir" className="kap bolum grid gap-x-16 gap-y-8 lg:grid-cols-[5fr_7fr]">
+      <section aria-labelledby="nedir" className="kap bolum nedir">
         <h2 id="nedir" className="baslik-2 max-w-[12em]">
           {h.nedir.baslik}
         </h2>
-        <div className="grid max-w-[46rem] gap-5 text-(length:--text-on) leading-normal">
+        <div>
           {h.nedir.paragraflar.map((p) => (
-            <p key={p}>{p}</p>
+            <p key={p}>
+              <Satir metin={p} />
+            </p>
           ))}
-          <p className="text-soluk">
+          <p>
             <b className="text-yazi">Kimler için:</b> {h.kimlerIcin.join(", ")}.
           </p>
         </div>
@@ -105,7 +108,9 @@ export default async function HizmetSayfasi({ params }: PageProps<"/hizmetler/[h
               <h3 className="baslik-3">{g.baslik}</h3>
               <ul className="liste mt-6">
                 {g.maddeler.map((m) => (
-                  <li key={m}>{m}</li>
+                  <li key={m}>
+                    <Satir metin={m} />
+                  </li>
                 ))}
               </ul>
             </li>
@@ -116,8 +121,7 @@ export default async function HizmetSayfasi({ params }: PageProps<"/hizmetler/[h
       <section id="fiyat" data-zemin="mavi" aria-labelledby="fiyat-baslik" className="pt-[clamp(4.5rem,8.5vw,9.5rem)]">
         <div className="kap bas pb-10 md:pb-16">
           <h2 id="fiyat-baslik">
-            <span className="sb-ust">{h.ad} fiyatı</span>{" "}
-            <span className="baslik-1 block max-w-[9em]">{fiyatBasligi}</span>
+            <span className="sb-ust">{h.ad} fiyatı</span> <span className="baslik-2 block">{fiyatBasligi}</span>
           </h2>
           <div>
             <p className="on-yazi">Teklifte olmayan bir kalem sonradan faturaya eklenmez.</p>

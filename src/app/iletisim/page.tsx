@@ -104,7 +104,7 @@ export default function IletisimSayfasi() {
             <div>
               <dt className="text-soluk">Telefon ve WhatsApp</dt>
               {SITE.telefonlar.map((t) => (
-                <dd key={t} className="flex flex-wrap items-center gap-x-8">
+                <dd key={t} className="ilt-numara">
                   <Telefon numara={t} className={ADRES} />
                   <a
                     href={whatsappBaglantisi(t)}

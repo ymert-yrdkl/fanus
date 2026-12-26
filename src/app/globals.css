@@ -23,9 +23,6 @@
   --color-dugme-ust: #070b16;
   --color-dugme-ust-yazi: #ffffff;
   /* Zemine göre değişmeyenler */
-  --color-gece: #04070f;
-  --color-mavi: #1f55e6;
-  --color-beyaz: #ffffff;
   --color-logo: #4080ff; /* logodaki "soft": düz mavi, gecede okunacak kadar açık */
   /* Işık: işaretin noktası, tabeladaki lamba, fanustaki ateş */
   --color-isik: #7f93ff;
@@ -47,7 +44,17 @@
 }
 
 :root {
-  --ust-yukseklik: 4.75rem;
+  /* Üst menü. Fanusun tepesi, sahnenin (ekran eksi 8rem'lik şerit) yüzde 12,4'ünde durur: menü ondan önce biter */
+  --ust-yukseklik: clamp(3.5rem, calc((100svh - 8rem) * 0.1), 5rem);
+  /* Sayfanın yan boşluğu; içerik en çok 1760 piksel. cqw kaydırma çubuğunu saymaz; vw sayar ve Windows'ta bölümler
+     başlıktan 7 piksel kayardı. Bu yüzden main bir ölçü kabıdır (aşağıda container-type). */
+  --kenar: max(2.5rem, calc(50cqw - 55rem));
+  /* Eşit hücreli satırlar (şeritler, .tahta, .izgara): her hücrenin iç payı aynıdır, böylece yazılar da çizgiler de
+     eşit aralıklı durur ve ilk yazı başlıkla hizalıdır. 1920 pikselden geniş ekranda satır ortada toplanır. */
+  --hucre-pay: min(var(--kenar), 5rem);
+  --satir-yan: max(0rem, calc(50cqw - 60rem));
+  /* Yayındaki işlerin ekranları her sayfada bu düz gece zeminde durur */
+  --vitrin: #0a1124;
   --odak: #1f55e6;
   interpolate-size: allow-keywords;
 }
@@ -55,6 +62,14 @@
   :root {
     --ust-yukseklik: 3.875rem;
   }
+}
+@media (max-width: 72rem) {
+  :root {
+    --hucre-pay: 1.5rem;
+  }
+}
+main {
+  container-type: inline-size;
 }
 
 [data-zemin="koyu"] {
@@ -133,6 +148,16 @@ body {
 b,
 strong {
   font-weight: 600;
+}
+/* Son satırda tek sözcük kalmasın */
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+.liste li,
+.tablo td {
+  text-wrap: balance;
 }
 
 ::selection {
@@ -227,17 +252,23 @@ strong {
   line-height: 1;
   white-space: nowrap;
 }
-/* Fiyatın yanındaki "+KDV" */
-.fiyat-ek {
-  font-size: max(0.5em, 0.8125rem);
-  letter-spacing: 0;
-}
+/* Fiyatın ekleri ("’dan" ve "+KDV"): her yerde birbirinin boyunda, rakamdan küçük */
+.fiyat-ek,
 .kdv {
   font-family: var(--font-govde);
   font-size: max(0.42em, 0.8125rem);
   font-weight: 600;
   letter-spacing: 0;
-  margin-left: 0.4em;
+}
+.fiyat-ek {
+  /* Kesme işareti rakama bitişik: "₺9.999'dan" */
+  margin-left: 0.08em;
+}
+.kdv {
+  margin-left: 0.5em;
+}
+.fiyat-ek + .kdv {
+  margin-left: 0.35em;
 }
 
 /* ------------------------------------------------------------------ Düğme (sınıf adları: src/bilesenler/dugme.ts) */
@@ -271,15 +302,9 @@ strong {
   box-shadow: inset 0 0 0 1px var(--color-cizgi-guclu);
 }
 .dugme-cerceve:hover {
-  background: var(--color-yazi);
-  color: var(--color-zemin);
-  box-shadow: inset 0 0 0 1px var(--color-yazi);
-}
-.dugme-kucuk {
-  min-height: 2.875rem;
-  padding-inline: 1.25rem;
-  font-size: 1rem;
-  white-space: nowrap;
+  background: var(--cerceve-ust, var(--color-yazi));
+  color: var(--cerceve-ust-yazi, var(--color-zemin));
+  box-shadow: none;
 }
 /* Metin bağlantısı: altı çizgili, üzerine gelince mavi */
 .bag {
@@ -311,146 +336,71 @@ strong {
   outline-offset: -4px;
 }
 
-/* ------------------------------------------------------------------ Üst menü (UstMenu.tsx): her sayfa gece zeminle
-   başlar; menü başta saydam, kaydırınca gece zemin */
-.ust {
-  position: fixed;
-  inset: 0 0 auto;
-  z-index: 50;
-  height: var(--ust-yukseklik);
-  transition:
-    transform 0.45s var(--ease-yay),
-    background-color 0.25s,
-    box-shadow 0.25s;
+/* ------------------------------------------------------------------ Altbilgi (Alt.tsx) */
+.alt {
+  container-type: inline-size;
+  border-top: 1px solid var(--color-cizgi);
 }
-.ust[data-zemin] {
-  background: transparent;
-}
-@media (max-width: 22.4rem) {
-  /* En dar telefonlar (320 piksel): işaret, düğme ve menü yan yana sığsın */
-  .ust .baslik {
-    font-size: 1.3125rem;
-  }
-  .ust .dugme-kucuk {
-    padding-inline: 0.875rem;
-  }
-}
-.ust[data-dolu],
-.ust:has(.ust-acilir:hover),
-.ust:has(.ust-panel:focus-within) {
-  background: #04070f;
-  box-shadow: 0 1px 0 var(--color-cizgi);
-}
-/* Mavi başlayan sayfada (fiyatlar) saydam menünün işaretindeki ışık beyazdır: mavi üstünde mavi görünmez */
-body:has(main > .sb[data-zemin="mavi"]) .ust:not([data-dolu]) :is(.isaret-isik, .isaret-hale) {
-  fill: #ffffff;
-}
-body:has(main > .sb[data-zemin="mavi"]) .ust:not([data-dolu]) {
-  --color-logo: var(--color-soluk);
-}
-.ust[data-gizli]:not(:focus-within) {
-  transform: translateY(-105%);
-}
-.ust[data-gizli]:not(:focus-within) .ust-panel {
-  visibility: hidden;
-}
-.ust-bag {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 0.375rem;
-  height: var(--ust-yukseklik);
-  padding-inline: 0.9375rem;
-}
-.ust-bag::after {
-  content: "";
-  position: absolute;
-  inset: auto 0.9375rem 0;
-  height: 3px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-  transition: transform 0.35s var(--ease-yay);
-}
-.ust-bag:hover::after,
-.ust-bag[aria-current="page"]::after {
-  transform: none;
-}
-/* Tablette beş bağlantı ve düğme tek satıra sığsın */
-@media (max-width: 63.99rem) {
-  .ust-bag {
-    padding-inline: 0.5rem;
-  }
-  .ust-bag::after {
-    inset-inline: 0.5rem;
-  }
-}
-/* "Hizmetler" açılınca menünün altında ekranın enini kaplayan beş sütun */
-.ust-panel {
-  position: absolute;
-  inset: 100% 0 auto;
-  background: #04070f;
-  box-shadow:
-    inset 0 1px 0 var(--color-cizgi),
-    0 1px 0 var(--color-cizgi);
-}
-.ust-panel ul {
+.alt-izgara {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem 1.5rem;
+  padding: 4rem 1.25rem 3.5rem;
 }
-.ust-panel a {
-  display: flex;
-  flex-direction: column;
-  gap: 0.375rem;
-  height: 100%;
-  padding: 1.75rem 1.5rem 1.875rem;
-  border-left: 1px solid var(--color-cizgi);
-  transition: background-color 0.2s;
+.alt-izgara > .alt-kimlik,
+.alt-izgara > .alt-hizmetler {
+  grid-column: 1 / -1;
 }
-.ust-panel li:first-child a {
-  border-left: 0;
+.alt-son {
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding-block: 1.5rem 2rem;
+  border-top: 1px solid var(--color-cizgi);
+  font-size: 0.9375rem;
+  color: var(--color-silik);
 }
-.ust-panel a:hover,
-.ust-panel a:focus-visible {
-  background: #1f55e6;
+.alt-son > .alt-cerez {
+  grid-row: 2;
+  grid-column: 1 / -1;
 }
-.ust-panel a:hover *,
-.ust-panel a:focus-visible * {
-  color: #ffffff;
+.alt-son > a {
+  justify-self: end;
 }
-
-/* Telefon menüsü: gece zemin yukarıdan iner */
-.menu-pencere {
-  width: 100%;
-  max-width: none;
-  height: 100dvh;
-  max-height: none;
-  margin: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-.menu-pencere::backdrop {
-  background: transparent;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .menu-pencere {
-    transform: translateY(-100%);
-    transition:
-      transform 0.5s var(--ease-yay),
-      display 0.5s allow-discrete,
-      overlay 0.5s allow-discrete;
+@media (min-width: 48rem) {
+  .alt-izgara {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 5rem 2rem 4rem;
   }
-  .menu-pencere[open] {
-    transform: none;
+  .alt-izgara > .alt-hizmetler {
+    grid-column: auto;
   }
-  @starting-style {
-    .menu-pencere[open] {
-      transform: translateY(-100%);
-    }
+  .alt-son {
+    padding-block: 1.5rem 2rem;
+  }
+  .alt-son > .alt-cerez {
+    grid-row: auto;
+    grid-column: auto;
   }
 }
-html:has(.menu-pencere[open]) {
-  overflow: hidden;
+@media (min-width: 64rem) {
+  /* Son sütun en uzun iş adını tek satırda taşır */
+  .alt-izgara {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(16.5rem, 1fr);
+    column-gap: 0;
+    padding-inline: var(--satir-yan);
+  }
+  .alt-izgara > * {
+    padding: 0 0.5rem 0 var(--hucre-pay);
+  }
+  .alt-izgara > .alt-kimlik {
+    grid-column: span 2;
+  }
+  .alt-son > .alt-cerez {
+    grid-column: 3 / span 2;
+  }
+  .alt-son > a {
+    justify-self: start;
+  }
 }
 
 /* ------------------------------------------------------------------ SSS: <details> yumuşak açılır (desteklemeyen
@@ -484,8 +434,10 @@ li:last-child > .sss {
 .sss summary::-webkit-details-marker {
   display: none;
 }
-.sss summary:hover {
-  color: var(--color-vurgu);
+@media (hover: hover) {
+  .sss summary:hover {
+    color: var(--color-vurgu);
+  }
 }
 .sss-isaret {
   flex: none;
@@ -514,6 +466,14 @@ li:last-child > .sss {
 ::view-transition {
   pointer-events: none;
   background: #04070f;
+}
+/* İki sayfa birbirine karışırken aralarından gövdenin beyazı değil gece görünür: koyu sayfalar arasında geçiş bir an
+   grileşiyordu. Beyaz bölümlerin zemini sayfanın kendisinde. */
+::view-transition-group(root) {
+  display: none;
+}
+main {
+  background: var(--color-zemin);
 }
 ::view-transition-old(.sayfa-gecisi) {
   animation: sayfa-son 0.14s ease-in both;
@@ -549,27 +509,5 @@ li:last-child > .sss {
   ::view-transition-group(*) {
     animation-duration: 0s !important;
     animation-delay: 0s !important;
-  }
-}
-
-/* Üst menü geçişte yerinde kalır, sayfa altından değişir */
-.ust {
-  view-transition-name: ust-menu;
-}
-::view-transition-group(ust-menu) {
-  animation: none;
-  z-index: 100;
-}
-::view-transition-old(ust-menu) {
-  display: none;
-}
-::view-transition-new(ust-menu) {
-  animation: none;
-}
-
-/* JavaScript kapalıyken üst menü zemin alamaz: sayfanın başında kalır, yazıların üstüne binmez */
-@media (scripting: none) {
-  .ust {
-    position: absolute;
   }
 }

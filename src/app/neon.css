@@ -3,12 +3,13 @@
   neonluyu"). Asıl tasarımın üstüne biner: layout.tsx'teki import satırı silinirse site mavi hâline döner.
 
   Kural: fanusun ışığı neondur, "yanan" her şey de o renktedir.
-    ışık     logonun ortası, tabelanın lambası, süreçte yürüyen ışık çizgisi
-    etkin    bulunulan sayfa, seçili hizmet, açık soru, işaretli kutu, sayfanın asıl düğmesi ("Teklif al")
-    fiyat    gece ve mavi zemindeki rakamlar
-    üzeri    fareyle üzerine gelinen kutu, düğme ve bağlantı: neon zemin, koyu yazı
-  Dururken yalnız küçük yerler neondur; ekranın enini tutan rakam ve karo bütünüyle yanmaz.
-  Kutunun üst kenarında neon çizgi olmaz: seçili kutu baştan aşağı düz mavidir (Yusuf beğenmedi).
+    ışık     logonun ortası, tabelanın lambası, süreçte yürüyen ışık çizgisi, bulunulan sayfanın imi
+    etkin    seçili hizmetin fiyatı ve oku, süreçte bulunulan adımın adı, açık sorunun artısı, işaretli kutunun imi
+    düğme    sayfanın asıl düğmesi; aynı ekranda yalnız biri yanar
+    fiyat    gece ve mavi zeminde yazılı fiyatın rakamı ve kutuların oku ("+KDV", "'dan" ve "Teklifle" beyazdır)
+    üzeri    fareyle üzerine gelinen, telefonda basılan: neon zemin, koyu yazı
+  Dururken yalnız küçük yerler neondur; ekranın enini tutan rakam ve kutu bütünüyle yanmaz.
+  Kutunun kenarında neon çizgi olmaz: seçili kutu baştan aşağı düz mavidir (Yusuf beğenmedi).
   Beyaz zeminde neon yazı olmaz (kontrast 1,2): orada yalnız koyu yazının ya da işaretin arkasında durur.
 */
 :root {
@@ -16,16 +17,24 @@
   --neon-yazi: #070b16;
   --neon-hale: rgb(198 255 26 / 0.5);
 }
-:is([data-zemin="koyu"], [data-zemin="mavi"]) {
-  --color-vurgu: var(--neon);
+/* Üzerine gelinen düğme her zeminde yanar */
+:root,
+[data-zemin] {
   --color-dugme-ust: var(--neon);
   --color-dugme-ust-yazi: var(--neon-yazi);
-  --odak: var(--neon);
-  --fiyat: var(--neon);
 }
-/* Gecenin içindeki beyaz parçada fiyat yine koyu yazılır */
+/* --yanan: fiyatın ve okun rengi; yalnız gecede ve mavide neon. Gecenin içindeki beyaz parçada yine koyu yazılır. */
+:is([data-zemin="koyu"], [data-zemin="mavi"]) {
+  --color-vurgu: var(--neon);
+  --odak: var(--neon);
+  --yanan: var(--neon);
+  --cerceve-ust: var(--neon);
+  --cerceve-ust-yazi: var(--neon-yazi);
+}
 :is([data-zemin="acik"], [data-zemin="gri"]) {
-  --fiyat: initial;
+  --yanan: initial;
+  --cerceve-ust: initial;
+  --cerceve-ust-yazi: initial;
 }
 ::selection {
   background: var(--neon);
@@ -33,8 +42,7 @@
 }
 
 /* ------------------------------------------------------------------ Işık */
-:is(.isaret-isik, .isaret-hale),
-body:has(main > .sb[data-zemin="mavi"]) .ust:not([data-dolu]) :is(.isaret-isik, .isaret-hale) {
+:is(.isaret-isik, .isaret-hale) {
   fill: var(--neon);
 }
 .sahne-tabela::before {
@@ -46,18 +54,13 @@ body:has(main > .sb[data-zemin="mavi"]) .ust:not([data-dolu]) :is(.isaret-isik, 
   background: var(--neon);
   box-shadow: 0 0 2rem 0.375rem var(--neon-hale);
 }
+:is(.ust-bag, .menu-sayfa, .menu-hizmet)[aria-current="page"]::before,
+.menu-tabela::before,
+.surec-adim:last-child .surec-gorsel::after {
+  box-shadow: 0 0 0.75rem 0.125rem var(--neon-hale);
+}
 
 /* ------------------------------------------------------------------ Etkin olan */
-.ust-bag::after {
-  background: var(--neon);
-}
-/* Sayfanın asıl düğmesi: üst menüde, telefon menüsünde ve sayfa sonunda (orada üst menü gizlenir) */
-.ust .dugme-kucuk,
-.menu-pencere .dugme-dolu,
-[aria-labelledby="cagri-baslik"] .dugme-dolu {
-  background: var(--neon);
-  color: var(--neon-yazi);
-}
 /* Açık sorunun artısı dönünce işaretteki eşkenar dörtgene benzer */
 .sss-isaret {
   box-sizing: content-box;
@@ -68,8 +71,7 @@ body:has(main > .sb[data-zemin="mavi"]) .ust:not([data-dolu]) :is(.isaret-isik, 
     background-color 0.2s,
     color 0.2s;
 }
-.sss[open] .sss-isaret,
-.sss summary:hover .sss-isaret {
+.sss[open] .sss-isaret {
   background: var(--neon);
   color: var(--neon-yazi);
 }
@@ -78,87 +80,179 @@ body:has(main > .sb[data-zemin="mavi"]) .ust:not([data-dolu]) :is(.isaret-isik, 
   background: var(--neon);
   color: var(--neon-yazi);
 }
-/* Rehber yazısı: kısa cevabın kenarı */
-.kisa-cevap {
-  border-left-color: var(--neon);
+
+/* ------------------------------------------------------------------ Asıl düğme: üst menüde ve telefon menüsünde
+   "Teklif al", sayfa sonundaki çağrı, teklif formunun gönder düğmesi */
+.ust-teklif:not([aria-current]),
+.menu-teklif,
+.ilt-form .dugme-dolu,
+[aria-labelledby="cagri-baslik"] .dugme-dolu {
+  --color-dugme: var(--neon);
+  --color-dugme-yazi: var(--neon-yazi);
+  --color-dugme-ust: #ffffff;
+}
+.ilt-form .dugme-dolu {
+  --color-dugme-ust: var(--color-yazi);
+  --color-dugme-ust-yazi: #ffffff;
+}
+/* Çağrıda asıl düğme zaten yanar: ikincinin üzerine gelince o beyaz dolar */
+[aria-labelledby="cagri-baslik"] {
+  --cerceve-ust: initial;
+  --cerceve-ust-yazi: initial;
+}
+/* Üst menüde aynı anda tek kutu yanar: başka bir hücreye gelince "Teklif al" söner. Çağrının düğmesi ekrana girince de
+   söner, ışık sayfanın kendi düğmesine geçer (--cagri: sahne.css). --sonuk 0: yanar, 1: komşu hücreler gibi düzdür.
+   Kaydırma yalnız anahtarı çevirir (.ust), sönüş kendi süresinde biter: yarı yolda durunca yazı zeminine karışıyordu. */
+@property --sonuk {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+.ust-teklif:not([aria-current]) {
+  --oran: calc(var(--sonuk) * 100%);
+  --color-dugme: color-mix(in srgb, transparent var(--oran), var(--neon));
+  --color-dugme-yazi: color-mix(in srgb, #ffffff var(--oran), var(--neon-yazi));
+  box-shadow: inset 1px 0 color-mix(in srgb, var(--cizgi) var(--oran), #04070f);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (timeline-scope: none) {
+    body {
+      timeline-scope: --cagri;
+    }
+    .ust {
+      animation: teklif-soner step-end both;
+      animation-timeline: --cagri;
+      animation-range: entry 47% entry 48%;
+    }
+  }
+}
+@media (hover: hover) {
+  .ust-teklif:hover {
+    --sonuk: 0;
+  }
+  .ust:has(.ust-hucre:not(.ust-teklif):hover) .ust-teklif:not([aria-current]) {
+    --sonuk: 1;
+  }
+}
+@keyframes teklif-soner {
+  to {
+    --sonuk: 1;
+  }
 }
 
-/* ------------------------------------------------------------------ Fiyat ve oklar (yalnız gece ve mavi zeminde) */
-.rakam {
-  color: var(--fiyat, inherit);
+/* ------------------------------------------------------------------ Fiyat ve oklar */
+.fiyat,
+:is(.is-ok, .tahta-ok, .rk-ok),
+.sb-serit-is a .rakam {
+  color: var(--yanan, inherit);
 }
-/* Fiyatlar sayfasındaki dev yenileme rakamı beyaz kalır: o boyda neon, sayfadaki her şeyi bastırıyordu */
-#yenileme {
-  --fiyat: initial;
-}
-[data-zemin="koyu"] .is-ok,
-.rk:is([data-zemin="koyu"], [data-zemin="mavi"]) .rk-ok {
-  color: var(--neon);
+.fiyat :is(.kdv, .fiyat-ek) {
+  color: var(--yanan-ek, var(--color-yazi));
 }
 :is(.tahta-kutu, .sb-hucre) .rakam {
   transition: color 0.25s;
 }
-:is(.is-ok, .rk-ok) {
+:is(.is-ok, .tahta-ok) {
   transition:
     color 0.25s,
     transform 0.35s var(--ease-yay);
 }
 /* Fanus sahnesinin altındaki şerit: beş rakam birden yanmaz. Ana sayfada seçili hizmetin, hizmet sayfasında ilk
    hücrenin (hizmetin kendi fiyatı) rakamı neon; telefonda kartlar tek tek görüldüğü için hepsi */
-.sahne-tek[aria-labelledby="sayfa-basligi"] li:first-child .rakam {
-  color: var(--neon);
+.sahne-hucre .fiyat {
+  color: #f4f7ff;
+}
+.sahne-tek[aria-labelledby="sayfa-basligi"] li:first-child .fiyat {
+  color: var(--yanan, var(--neon));
 }
 @media (min-width: 64rem) and (min-aspect-ratio: 13/10) {
   [data-secili] > .sahne-hucre :is(.rakam, .sahne-ok) {
     color: var(--neon);
   }
 }
-@media (max-width: 63.99rem), (max-aspect-ratio: 13/10) {
-  .sahne-ana .sahne-hucre :is(.rakam, .sahne-ok) {
+@media (max-width: 63.99rem), (aspect-ratio < 13/10) {
+  .sahne-ana .sahne-hucre :is(.fiyat, .sahne-ok) {
+    color: var(--neon);
+  }
+}
+/* Süreç şeridi de aynı dilde: mavi hücrelerden yalnız bulunulan adımınki yanar */
+@media (min-width: 64rem) and (min-aspect-ratio: 13/10) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .surec-serit li b {
+      animation: surec-yan linear both;
+      animation-timeline: --surec;
+      animation-range: contain calc((var(--i) - 1) * 25%) contain calc(var(--i) * 25%);
+    }
+    .surec-serit li:last-child b {
+      animation-name: surec-yan-son;
+    }
+  }
+}
+@keyframes surec-yan {
+  0% {
+    color: #8d9bbd;
+  }
+  20%,
+  94% {
+    color: var(--neon);
+  }
+  100% {
+    color: #ffffff;
+  }
+}
+@keyframes surec-yan-son {
+  0% {
+    color: #8d9bbd;
+  }
+  20%,
+  100% {
     color: var(--neon);
   }
 }
 
 /* ------------------------------------------------------------------ Üzerine gelince: neon zemin, koyu yazı */
-.is-kutu:is(:hover, :focus-within) .is-isim {
+/* Yanan kutunun içindeki fiyat ve ok, kutunun koyu yazısına uyar */
+.duvar:not(.duvar-tek) .is-kutu:is(:hover, :focus-within) .is-isim {
+  --yanan: currentColor;
   background: var(--neon);
   color: var(--neon-yazi);
 }
-.is-kutu:is(:hover, :focus-within) :is(.is-isim p, .is-ok) {
-  color: var(--neon-yazi);
-}
-.ust-panel a:is(:hover, :focus-visible) {
-  background: var(--neon);
-}
-.ust-panel a:is(:hover, :focus-visible) * {
-  color: var(--neon-yazi);
+.duvar:not(.duvar-tek) .is-kutu:is(:hover, :focus-within) .is-isim p {
+  color: inherit;
 }
 @media (hover: hover) {
-  .ust .dugme-kucuk:hover,
-  [aria-labelledby="cagri-baslik"] .dugme-dolu:hover {
-    background: #ffffff;
-  }
-  .dugme-dolu:hover {
-    background: var(--neon);
-    color: var(--neon-yazi);
-  }
   .tahta-kutu:hover,
   .sb-hucre:not(.sb-olgu):hover {
     background: var(--neon);
     color: var(--neon-yazi);
   }
-  .tahta-kutu:hover :is(.tahta-metin, .tahta-not, .rakam),
-  .sb-hucre:not(.sb-olgu):hover :is(.rakam, span) {
+  .tahta-kutu:hover,
+  .sb-hucre:not(.sb-olgu):hover {
+    --yanan: currentColor;
+    --yanan-ek: currentColor;
+  }
+  .tahta-kutu:hover :is(.tahta-metin, .tahta-not),
+  .sb-hucre:not(.sb-olgu):hover span {
+    color: inherit;
+  }
+  .secenek:not(:has(:checked)):hover {
+    background: var(--neon);
     color: var(--neon-yazi);
   }
-  /* Rehber karosu büyüktür, tamamı yanmaz: rengi asıl tasarımdaki gibi değişir, yalnız oku neon olur */
-  .rk:hover .rk-ok {
-    color: var(--neon);
+  .secenek:not(:has(:checked)):hover small {
+    color: inherit;
   }
-  /* Bağlantı: üstünden fosforlu kalem geçmiş gibi */
+  /* Bağlantı: üstünden fosforlu kalem geçmiş gibi; yanlardaki pay satırı kaydırmaz */
+  /* Cümle içindeki bağlantıda pay yok: yanındaki noktalama neonun altında kalıyordu */
+  .bag.inline-flex:hover {
+    box-shadow:
+      0.375rem 0 0 var(--neon),
+      -0.375rem 0 0 var(--neon);
+  }
   .bag:hover,
   .yazi-govde a:not(.dugme):hover,
-  .icindekiler a:hover {
+  .icindekiler a:hover,
+  .tablo thead a:hover {
     background: var(--neon);
     color: var(--neon-yazi);
     text-decoration-color: currentColor;
@@ -166,15 +260,54 @@ body:has(main > .sb[data-zemin="mavi"]) .ust:not([data-dolu]) :is(.isaret-isik, 
   .sss summary:hover {
     color: inherit;
   }
-  footer[data-zemin="koyu"] a:not(.bag):hover {
+  .sss summary:hover .sss-isaret {
+    background: var(--neon);
+    color: var(--neon-yazi);
+  }
+  footer[data-zemin="koyu"] a:not(.bag):hover,
+  .ilt-adres:hover {
     color: var(--neon);
   }
 }
 @media (hover: hover) and (min-width: 64rem) and (min-aspect-ratio: 13/10) {
   .sahne-tek .sahne-hucre:hover {
+    --yanan-ek: currentColor;
     background: var(--neon);
   }
   .sahne-tek li .sahne-hucre:hover > :is(.rakam, span) {
+    color: var(--neon-yazi);
+  }
+}
+
+/* ------------------------------------------------------------------ Telefonda basınca: fare yok, kutu parmağın altında
+   yanar. Fiyat ve rehber kutusu ekranı doldurduğu için bütünü değil, oku yanar; yoksa kaydırırken ekran parlar. */
+.tahta-ok {
+  box-sizing: content-box;
+  margin: -0.5rem;
+  padding: 0.5rem;
+}
+@media (hover: none) {
+  :is(.sahne-hucre, .sb-hucre:not(.sb-olgu), .dugme, .ust-hucre, .menu-pencere a):active {
+    --yanan: currentColor;
+    --yanan-ek: currentColor;
+    background: var(--neon);
+    color: var(--neon-yazi);
+    transition-duration: 0s;
+  }
+  :is(.sahne-hucre, .sb-hucre:not(.sb-olgu), .menu-pencere a):active :is(b, span, small, svg) {
+    color: inherit;
+  }
+  .duvar .is-kutu:active .is-isim {
+    --yanan: currentColor;
+    background: var(--neon);
+    color: var(--neon-yazi);
+  }
+  .is-kutu:active .is-isim p {
+    color: inherit;
+  }
+  .tahta-kutu:active .tahta-ok,
+  .rk:active .rk-ok {
+    background: var(--neon);
     color: var(--neon-yazi);
   }
 }

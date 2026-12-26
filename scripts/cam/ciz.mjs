@@ -16,8 +16,11 @@ const CHROME = process.env.CHROME_YOLU ?? "C:/Program Files/Google/Chrome/Applic
 
 // Camın içindeki levhalar: [x, y, z, ekran sırası, en, boy, köşe yarıçapı, kalınlık, dönüş (derece), arkaya yatış,
 // ayak yüksekliği, parlaklık]
-const BILGISAYAR = (yon) => [0.16 * yon, 0.06, -0.34, 0, 1.36, 1.1, 0.02, 0.02, -8 * yon, 3, 0.03, 1];
-const TELEFON = (yon) => [-0.98 * yon, 0.03, 0.66, 1, 0.4, 0.86, 0.07, 0.018, 18 * yon, 3, 0.03, 1];
+// Gerçek işin ekranı 1,2 parlaklıkta: 1'de yanındaki beyaz başlıktan sönük kalıyor; 1,3'te sitelerin krem zemini griye
+// dönüyor, açık gri kutular siliniyordu (rotus.py 0,9'un üstünü sıkıştırır, ekran bunun altında kalsın).
+const ISIK = 1.2;
+const BILGISAYAR = (yon, isik = ISIK) => [0.16 * yon, 0.06, -0.34, 0, 1.36, 1.1, 0.02, 0.02, -8 * yon, 3, 0.03, isik];
+const TELEFON = (yon, isik = ISIK) => [-0.98 * yon, 0.03, 0.66, 1, 0.4, 0.86, 0.07, 0.018, 18 * yon, 3, 0.03, isik];
 
 /** ufuk: arka ışığın rengi; serit: camın kenarındaki yansıma; gece: köşelerin karanlığı */
 const SAHNELER = {
@@ -30,8 +33,8 @@ const SAHNELER = {
     gece: "03030c",
     ekranlar: ["qrmenu-masaustu", "qrmenu-telefon", "qrmenu-stand"],
     levhalar: [
-      [0.12, 0.06, -0.46, 0, 1.34, 1.085, 0.02, 0.02, -6, 3, 0.03, 1],
-      [-0.78, 0.03, 0.62, 1, 0.43, 0.925, 0.07, 0.018, 16, 3, 0.03, 1],
+      [0.12, 0.06, -0.46, 0, 1.34, 1.085, 0.02, 0.02, -6, 3, 0.03, ISIK],
+      [-0.78, 0.03, 0.62, 1, 0.43, 0.925, 0.07, 0.018, 16, 3, 0.03, ISIK],
       [0.92, 0.03, 0.8, 2, 0.34, 0.443, 0.02, 0, -20, 8, 0.02, 0.92],
     ],
   },
@@ -42,12 +45,13 @@ const SAHNELER = {
     gece: "05030c",
     ekranlar: ["mobil-1", "mobil-2", "mobil-3"],
     levhalar: [
-      [0, 0.03, 0.42, 0, 0.52, 1.125, 0.08, 0.02, 0, 3, 0.03, 1],
-      [-1, 0.03, -0.22, 1, 0.47, 1.015, 0.075, 0.02, 26, 3, 0.03, 1],
-      [1, 0.03, -0.22, 2, 0.47, 1.015, 0.075, 0.02, -26, 3, 0.03, 1],
+      [0, 0.03, 0.42, 0, 0.52, 1.125, 0.08, 0.02, 0, 3, 0.03, ISIK],
+      [-1, 0.03, -0.22, 1, 0.47, 1.015, 0.075, 0.02, 26, 3, 0.03, ISIK],
+      [1, 0.03, -0.22, 2, 0.47, 1.015, 0.075, 0.02, -26, 3, 0.03, ISIK],
     ],
   },
-  plan: { ufuk: "2a63ff", serit: "9fc0ff", gece: "02040a", levhalar: [BILGISAYAR(1), TELEFON(1)] },
+  // Taslak bilerek daha sönük: süreçte ardından gelen gerçek site parlayarak açılır
+  plan: { ufuk: "2a63ff", serit: "9fc0ff", gece: "02040a", levhalar: [BILGISAYAR(1, 1), TELEFON(1, 1)] },
   bos: { ufuk: "2a63ff", serit: "9fc0ff", gece: "02040a", ekranlar: [], levhalar: [] },
 };
 

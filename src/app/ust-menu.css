@@ -1,0 +1,771 @@
+/*
+  Üst menü (UstMenu.tsx, UstMenuIcerik.tsx; 26 Aralık 2026, Yusuf: "header çok standart duruyor"). Sahnenin altındaki
+  şeridin ikizi: ekran on eşit parçaya bölünür, alttaki beş hücrenin her birine tam iki parça düşer, çizgiler üstte ve
+  altta aynı piksele oturur.
+    bulunulan sayfa  hücre baştan aşağı düz mavi, köşesinde logodaki ışık
+    üzerine gelinen  ışık hücreye alttan dolar, sayfanın kısa bilgisi çıkar; ilk ekranda fanusun tepesi de yanar.
+                     Aynı anda tek hücre yanar: o sırada "Teklif al" söner (neon.css)
+    Hizmetler        beş hizmet, her biri kendi fanusuyla: bakılan yanar ve büyür, altı şeritteki gibi düz mavi olur,
+                     ötekiler kararır. Panel açıkken hücrenin adı yanar; mavi olsa bulunulan sayfayla karışırdı
+  Sayfanın başında zeminsizdir (sahne arkasından görünür), kaydırınca gece zemin alır.
+*/
+.ust {
+  --cizgi: rgb(158 187 255 / 0.28);
+  --ic: clamp(0.875rem, 1.25cqw, 1.5rem);
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  container-type: inline-size;
+  height: var(--ust-yukseklik);
+  box-shadow: 0 1px 0 var(--cizgi);
+}
+.ust[data-zemin] {
+  background: transparent;
+}
+.ust[data-dolu],
+.ust:has(.ust-acilir:not([data-kapali]):is([data-fare="acik"], :hover:not([data-fare]), :focus-within)),
+body:has(main > .sb[data-zemin="mavi"]) .ust {
+  --cizgi: var(--color-cizgi);
+  background: #04070f;
+}
+/* Çok geniş ekranda fanusun tepesi menünün arkasına girer: camın parlak yeri yazıya gelmesin, menü baştan gecedir */
+@media (min-aspect-ratio: 5/2), (min-width: 185rem) {
+  .ust[data-zemin] {
+    --cizgi: var(--color-cizgi);
+    background: #04070f;
+  }
+}
+/* Mavi başlayan sayfa (fiyatlar): menü baştan gecedir, bulunulan sayfanın mavi hücresi alttaki maviye açılır */
+body:has(main > .sb[data-zemin="mavi"]) .ust:not([data-dolu]) {
+  box-shadow: none;
+}
+.ust[data-gizli]:not(:focus-within) {
+  transform: translateY(-105%);
+}
+
+/* ------------------------------------------------------------------ Hücreler */
+.ust-izgara {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+}
+.ust-logo {
+  display: flex;
+  align-items: center;
+  height: var(--ust-yukseklik);
+  padding-left: 1.25rem;
+}
+.ust-hucre {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: var(--ust-yukseklik);
+  padding-inline: var(--ic);
+  background: linear-gradient(var(--color-dugme-ust), var(--color-dugme-ust)) 50% 100% / 100% 0% no-repeat;
+  box-shadow: inset 1px 0 var(--cizgi);
+  /* Alttaki şeritte hizmet adları neyse burada da o boy */
+  font-size: clamp(1rem, 1.2cqw, 1.375rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ust-bag > span {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.ust-hucre > svg {
+  flex: none;
+}
+.ust-logo:focus-visible,
+.ust-hucre:focus-visible {
+  outline-offset: -0.5rem;
+}
+@media (hover: hover) {
+  .ust-hucre:hover {
+    background-size: 100% 100%;
+    color: var(--color-dugme-ust-yazi);
+    --odak: currentColor;
+  }
+}
+.ust-baglar,
+.ust-tel,
+.ust-wa {
+  display: none;
+}
+.ust-tel,
+.ust-wa {
+  font-size: clamp(0.9375rem, 0.95cqw, 1.125rem);
+  color: var(--color-soluk);
+}
+.ust-ac,
+.menu-kapat {
+  justify-content: center;
+  min-width: 4.75rem;
+  padding: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+/* Bulunulan sayfa: yalnız renge kalmayan işaret, logonun ortasındaki ışık. Köşede durur, yazıyı yerinden oynatmaz */
+.ust-bag[aria-current="page"] {
+  background-color: #1f55e6;
+}
+.ust-bag[aria-current="page"]::before,
+:is(.menu-sayfa, .menu-hizmet)[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  top: 0.625rem;
+  right: 0.625rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--color-vurgu);
+  rotate: 45deg;
+}
+/* Yüksek karşıtlık zemin renklerini siler: köşedeki ışık sistemin seçim rengiyle kalır */
+@media (forced-colors: active) {
+  :is(.ust-bag, .menu-sayfa, .menu-hizmet)[aria-current="page"]::before {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+}
+/* Panel açıkken adı yanar: hangi hücrenin açıldığı belli olur */
+.ust-acilir:not([data-kapali]):is([data-fare="acik"], :hover:not([data-fare]), :focus-within) > .ust-bag:not(:hover) {
+  color: var(--color-vurgu);
+}
+/* Sayfanın kısa bilgisi üzerine gelince adının altında çıkar */
+@media (min-width: 80rem) and (hover: hover) {
+  .ust-bag::after {
+    content: attr(data-bilgi);
+    content: attr(data-bilgi) / "";
+    position: absolute;
+    top: calc(50% + 0.375rem);
+    left: var(--ic);
+    font-size: min(0.8125rem, 0.94cqw);
+    line-height: 1.2;
+    letter-spacing: 0;
+    opacity: 0;
+    translate: 0 0.375rem;
+  }
+  .ust-bag:is(:hover, :focus-visible)::after {
+    opacity: 1;
+    translate: none;
+  }
+  .ust-bag:is(:hover, :focus-visible) > span {
+    translate: 0 -0.5625rem;
+  }
+}
+@media (hover: hover) {
+  .ust-bag[aria-current="page"]:hover::before {
+    opacity: 0;
+  }
+}
+.ust-teklif {
+  justify-content: space-between;
+  background-color: var(--color-dugme);
+  color: var(--color-dugme-yazi);
+  /* Yanındaki hücre de yanınca iki parlak kutu birbirine karışmaz */
+  box-shadow: inset 1px 0 #04070f;
+  --odak: currentColor;
+}
+/* İletişim sayfasında zaten oradasınız: düğme sakin durur, asıl düğme formun altındakidir */
+.ust-teklif[aria-current="page"] {
+  --color-dugme: transparent;
+  --color-dugme-yazi: var(--color-yazi);
+  box-shadow: inset 1px 0 var(--cizgi);
+}
+@media (max-width: 47.99rem) {
+  .ust-teklif {
+    padding-inline: 1.25rem;
+  }
+  .ust-teklif > svg {
+    display: none;
+  }
+}
+@media (max-width: 22.4rem) {
+  /* En dar telefonlar (320 piksel): işaret, düğme ve menü yan yana sığsın; yazıların hizası değişmez */
+  :is(.ust-logo, .menu-bas) .baslik {
+    font-size: 1.3125rem;
+  }
+  .ust-teklif {
+    padding-inline: 0.875rem;
+  }
+  .ust-ac,
+  .menu-kapat {
+    min-width: 4rem;
+  }
+}
+
+/* Tablet: hücre enleri yazıya göre, kalan yer eşit dağılır */
+@media (min-width: 48rem) {
+  .ust-izgara,
+  .ust-baglar {
+    display: flex;
+  }
+  .ust-logo {
+    flex: 1 1 auto;
+    padding-left: 2rem;
+  }
+  .ust-baglar {
+    flex: 4 1 auto;
+  }
+  .ust-baglar > li {
+    flex: 1 1 auto;
+  }
+  .ust-ac {
+    display: none;
+  }
+}
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .ust {
+    --ic: 0.75rem;
+  }
+  .ust-hucre {
+    gap: 0.375rem;
+    font-size: 0.9375rem;
+  }
+  .ust-teklif > svg {
+    display: none;
+  }
+}
+@media (min-width: 48rem) and (max-width: 79.99rem) {
+  .ust-logo .baslik {
+    font-size: 1.375rem;
+  }
+}
+
+/* Bilgisayar: on eşit parça. Logo iki, bağlantılar ve numara birer; 1280'den dar ekranda bağlantılar 1,2 parça */
+@media (min-width: 64rem) {
+  .ust-izgara {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 6fr) minmax(0, 0.6fr) minmax(0, 1.4fr);
+    padding-inline: var(--satir-yan);
+  }
+  .ust-logo {
+    padding-left: calc(var(--kenar) - var(--satir-yan));
+  }
+  .ust-baglar {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .ust-wa {
+    display: flex;
+    justify-content: center;
+    padding: 0;
+  }
+  .ust-wa > span {
+    display: none;
+  }
+}
+@media (min-width: 80rem) {
+  /* Logo iki parçalık hücresini doldurur */
+  .ust-logo .baslik {
+    font-size: 1.875rem;
+  }
+  .ust-logo svg {
+    width: 2rem;
+    height: 2rem;
+  }
+  .ust-izgara {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 5fr) minmax(0, 1fr) minmax(0, 0.6fr) minmax(0, 1.4fr);
+  }
+  .ust-tel {
+    display: flex;
+    padding-right: 0;
+  }
+}
+@media (min-width: 90rem) {
+  .ust-izgara {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 5fr) repeat(3, minmax(0, 1fr));
+  }
+  .ust-wa {
+    justify-content: flex-start;
+    padding-inline: var(--ic);
+  }
+  .ust-wa > span {
+    display: inline;
+  }
+}
+
+/* ------------------------------------------------------------------ Hizmetler paneli: menünün altında, ekranın eninde.
+   Kapalıyken display: none olduğu için görselleri inmez. */
+.ust-panel {
+  position: absolute;
+  inset: 100% 0 auto;
+  display: none;
+}
+.ust-acilir:not([data-kapali]):is([data-fare="acik"], :hover:not([data-fare]), :focus-within) > .ust-panel {
+  display: block;
+}
+.ust-panel > ul {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding-inline: var(--satir-yan);
+  background: #04070f;
+  box-shadow: 0 1px 0 var(--color-cizgi);
+}
+.ust-panel a {
+  position: relative;
+  display: block;
+  height: 100%;
+}
+/* Ayırıcı çizgi yer kaplamaz: beş fanus da aynı boyda kalır */
+.ust-panel li + li a::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 1;
+  width: 1px;
+  background: var(--color-cizgi);
+}
+/* Odak çerçevesi fanusun ve mavi kutunun üstünde: bağlantının kendi çerçevesi altlarında kalıyordu */
+.ust-panel a:focus-visible {
+  outline: none;
+}
+.ust-panel a:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 0.5rem;
+  z-index: 2;
+  outline: 2px solid var(--odak);
+  pointer-events: none;
+}
+.menu-fanus {
+  position: relative;
+  display: block;
+  container-type: size;
+  overflow: hidden;
+  overflow: clip;
+  /* Görsel inene kadar boş delik değil, sahnenin mavisi */
+  background: linear-gradient(#0d2a86, #04070f 85%);
+}
+.menu-fanus img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Kutu görselden dar ve uzun: görselin boyu tam görünür, yalnız yanları kırpılır */
+.ust-panel .menu-fanus {
+  aspect-ratio: 10 / 11;
+  max-height: calc(100svh - var(--ust-yukseklik) - 8.5rem);
+}
+/* Tabela kaidenin ön yüzündedir: görselin tepesinden yüzde 83,5. Alçak kutuda kaideye sığmaz, yazmaz. */
+.menu-tabela {
+  position: absolute;
+  top: 83.5%;
+  left: 50%;
+  display: none;
+  align-items: center;
+  gap: 0.5em;
+  translate: -50% -50%;
+  font-size: clamp(0.75rem, 3.8cqh, 1rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: #f4f7ff;
+}
+.menu-tabela::before {
+  content: "";
+  width: 0.4375rem;
+  height: 0.4375rem;
+  background: var(--color-vurgu);
+  rotate: 45deg;
+}
+@container (min-height: 16.5rem) {
+  .menu-tabela {
+    display: flex;
+  }
+}
+.ust-panel-yazi {
+  position: relative;
+  display: grid;
+  gap: 0.25rem;
+  padding: 1.25rem 0.25rem 1.5rem var(--hucre-pay);
+}
+.ust-panel-yazi > svg {
+  position: absolute;
+  top: 1.375rem;
+  right: 1.25rem;
+  color: var(--color-vurgu);
+  opacity: 0;
+}
+/* Bakılan hizmet, alttaki şeridin seçili hücresi gibi düz mavidir; kimseye bakılmıyorsa bulunulan sayfa mavi durur */
+.ust-panel a:is(:hover, :focus-visible) .ust-panel-yazi,
+.ust-panel > ul:not(:has(a:is(:hover, :focus-visible))) a[aria-current="page"] .ust-panel-yazi {
+  background: #1f55e6;
+}
+.ust-panel a:is(:hover, :focus-visible) .ust-panel-yazi > svg {
+  opacity: 1;
+}
+.ust-panel > ul:has(a:is(:hover, :focus-visible)) a:not(:hover, :focus-visible) :is(img, .menu-tabela) {
+  opacity: 0.35;
+}
+@media (max-width: 63.99rem) {
+  .ust-panel-yazi {
+    padding: 1rem 0.25rem 1.25rem 0.875rem;
+  }
+  .ust-panel .baslik-4 {
+    font-size: min(1.125rem, 2cqw);
+  }
+}
+/* Dar hücrede ok adın üstüne binerdi; bakılan hücre zaten mavi ve fanusu yanık */
+@media (max-width: 74.99rem) {
+  .ust-panel-yazi > svg {
+    display: none;
+  }
+}
+/* Panel açıkken sayfa arkada kararır */
+@media (min-width: 48rem) {
+  .ust::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    z-index: -1;
+    height: 100vh;
+    background: rgb(2 4 10 / 0.86);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .ust:has(.ust-acilir:not([data-kapali]):is([data-fare="acik"], :hover:not([data-fare]), :focus-within))::after {
+    opacity: 1;
+  }
+}
+
+/* ------------------------------------------------------------------ Telefon menüsü: aynı hücreler, ekranı doldurur;
+   gece zemin yukarıdan iner */
+.menu-pencere {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.menu-pencere::backdrop {
+  background: transparent;
+}
+html:has(.menu-pencere[open]) {
+  overflow: hidden;
+}
+.menu-govde {
+  --yan: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+.menu-govde :is(a, button):focus-visible {
+  outline-offset: -0.375rem;
+}
+.menu-bas {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  flex: none;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  height: var(--ust-yukseklik);
+  padding-left: var(--yan);
+  background: var(--color-zemin);
+  border-bottom: 1px solid var(--color-cizgi);
+}
+.menu-kapat {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  border-left: 1px solid var(--color-cizgi);
+}
+.menu-sayfa {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 0.25rem;
+  height: 100%;
+  min-height: 4.25rem;
+  padding: 0.5rem 0.5rem 0.5rem var(--yan);
+}
+.menu-sayfa > b {
+  font-size: clamp(1.25rem, 6.2vw, 1.625rem);
+}
+.menu-sayfa > small {
+  font-size: 0.9375rem;
+  color: var(--color-soluk);
+}
+:is(.menu-sayfa, .menu-hizmet)[aria-current="page"] {
+  background: #1f55e6;
+}
+.menu-sayfa[aria-current="page"] > small {
+  color: inherit;
+}
+.menu-ilk {
+  flex: none;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  height: auto;
+  min-height: 3.25rem;
+  padding-right: var(--yan);
+}
+/* Bir hizmet sayfasındayken yalnız o hizmetin satırı yanar, başlık satırı değil */
+.menu-govde:has(.menu-hizmet[aria-current="page"]) .menu-ilk {
+  background: none;
+}
+.menu-govde:has(.menu-hizmet[aria-current="page"]) .menu-ilk::before {
+  display: none;
+}
+.menu-govde:has(.menu-hizmet[aria-current="page"]) .menu-ilk > small {
+  color: var(--color-soluk);
+}
+/* Beş hizmet beş satır: fanus sol kenara dayalı, ad ortada, fiyatlar sağda aynı çizgide; hepsi ilk bakışta görünür.
+   Artan boyun çoğu bu satırlara gider: menü her telefonda ekranı tam doldurur. 360 x 640'ta kaydırmadan sığar. */
+.menu-hizmetler {
+  display: grid;
+  flex: 5 0 auto;
+  grid-auto-rows: minmax(3.375rem, 1fr);
+}
+.menu-hizmetler > li {
+  border-top: 1px solid var(--color-cizgi);
+}
+.menu-hizmet {
+  display: grid;
+  position: relative;
+  grid-template-columns: clamp(3.75rem, 21vw, 6.5rem) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(0.625rem, 3.2vw, 0.875rem);
+  height: 100%;
+  padding-right: var(--yan);
+}
+.menu-hizmet > .menu-fanus {
+  align-self: stretch;
+}
+.menu-hizmet img {
+  object-position: 50% 62%;
+}
+.menu-hizmet > b {
+  font-size: clamp(0.9375rem, 4.6vw, 1.25rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.menu-hizmet > .rakam {
+  font-size: clamp(0.9375rem, 4.4vw, 1.125rem);
+}
+.menu-sayfalar > :nth-child(even),
+.menu-telefonlar > :nth-child(even) {
+  box-shadow: inset 1px 0 var(--color-cizgi);
+}
+.menu-sayfalar,
+.menu-telefonlar {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.menu-sayfalar {
+  flex: 1 0 auto;
+}
+.menu-sayfalar > li,
+.menu-telefonlar > li {
+  border-top: 1px solid var(--color-cizgi);
+}
+.menu-telefonlar > li {
+  display: flex;
+  justify-content: space-between;
+}
+.menu-telefonlar a {
+  display: flex;
+  align-items: center;
+  min-height: 3.25rem;
+  font-size: clamp(0.875rem, 3.9vw, 1rem);
+  font-weight: 600;
+}
+.menu-telefonlar a:first-child {
+  flex: 1;
+  padding-left: var(--yan);
+}
+.menu-wa {
+  justify-content: center;
+  width: 2.75rem;
+}
+.menu-teklif {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3.75rem;
+  padding-inline: var(--yan);
+  background: var(--color-dugme);
+  color: var(--color-dugme-yazi);
+  font-size: 1.25rem;
+  font-weight: 600;
+  --odak: currentColor;
+}
+@media (max-width: 22.4rem) {
+  .menu-wa {
+    width: 2rem;
+  }
+  .menu-telefonlar a {
+    font-size: 0.8125rem;
+  }
+}
+
+/* Ekrana sabit duranlar yazıcıda her kâğıda yeniden basılır, satırların üstüne binerdi */
+@media print {
+  .ust {
+    position: absolute;
+  }
+  .atla {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------ Hareket */
+@media (prefers-reduced-motion: no-preference) {
+  .ust {
+    transition:
+      transform 0.45s var(--ease-yay),
+      background-color 0.25s,
+      box-shadow 0.25s;
+  }
+  .ust::after {
+    transition: opacity 0.3s;
+  }
+  .ust-hucre {
+    transition:
+      background-size 0.3s var(--ease-yay),
+      background-color 0.25s,
+      color 0.15s;
+  }
+  .ust-bag > span,
+  .ust-bag::after {
+    transition:
+      opacity 0.2s,
+      translate 0.3s var(--ease-yay);
+  }
+  .ust-acilir > .ust-bag svg {
+    transition: rotate 0.3s var(--ease-yay);
+  }
+  .ust-acilir:not([data-kapali]):is([data-fare="acik"], :hover:not([data-fare]), :focus-within) > .ust-bag svg {
+    rotate: 180deg;
+  }
+  .menu-fanus img {
+    transition:
+      opacity 0.35s,
+      scale 0.5s var(--ease-yay);
+  }
+  /* Bakılan fanus kaidesinin üstünde büyür: tabelanın yeri değişmez */
+  .ust-panel img {
+    transform-origin: 50% 83.5%;
+  }
+  .ust-panel a:is(:hover, :focus-visible) img {
+    scale: 1.1;
+  }
+  .menu-tabela {
+    transition: opacity 0.35s;
+  }
+  /* Panel çizgiden aşağı iner. İnen yalnız içindeki liste, kutusu ilk andan tam boy: yavaş bilgisayarda panelden önce
+     aşağı varan fare dışarı çıkmış sayılmaz. JavaScript yokken kapanmadan bir an bekler: fare çaprazlama inerken elden
+     kaçmaz (varken beklemeyi UstMenu.tsx yapar) */
+  .ust-acilir {
+    --bekle: 0.1s;
+  }
+  .ust-acilir[data-fare] {
+    --bekle: 0s;
+  }
+  .ust-panel {
+    pointer-events: none;
+    transition: display calc(0.22s + var(--bekle)) allow-discrete;
+  }
+  .ust-panel > ul {
+    clip-path: inset(0 0 100%);
+    transition: clip-path 0.22s var(--bekle) var(--ease-yay);
+  }
+  .ust-acilir:not([data-kapali]):is([data-fare="acik"], :hover:not([data-fare]), :focus-within) > .ust-panel {
+    pointer-events: auto;
+    transition: display 0.22s allow-discrete;
+  }
+  .ust-acilir:not([data-kapali]):is([data-fare="acik"], :hover:not([data-fare]), :focus-within) > .ust-panel > ul {
+    clip-path: inset(0 0 -1px);
+    transition: clip-path 0.4s var(--ease-yay);
+  }
+  @starting-style {
+    .ust-acilir:not([data-kapali]):is([data-fare="acik"], :hover:not([data-fare]), :focus-within) > .ust-panel > ul {
+      clip-path: inset(0 0 100%);
+    }
+  }
+  .menu-pencere {
+    transform: translateY(-100%);
+    transition:
+      transform 0.5s var(--ease-yay),
+      display 0.5s allow-discrete,
+      overlay 0.5s allow-discrete;
+  }
+  .menu-pencere[open] {
+    transform: none;
+  }
+  @starting-style {
+    .menu-pencere[open] {
+      transform: translateY(-100%);
+    }
+  }
+}
+/* Sayfa geçişinde menü yerinde kalır, sayfa altından değişir */
+.ust {
+  view-transition-name: ust-menu;
+}
+::view-transition-group(ust-menu) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(ust-menu) {
+  display: none;
+}
+::view-transition-new(ust-menu) {
+  animation: none;
+}
+/* JavaScript kapalıyken menü zemin alamaz: sayfanın başında kalır, yazıların üstüne binmez. Telefonda menü penceresi de
+   açılamaz: beş bağlantı logonun altına ikinci satır olur. */
+@media (scripting: none) {
+  .ust {
+    position: absolute;
+  }
+}
+@media (scripting: none) and (max-width: 47.99rem) {
+  .ust[data-zemin] {
+    position: relative;
+    height: auto;
+    background: #04070f;
+  }
+  .ust-izgara {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .ust-ac,
+  .ust-bag svg,
+  .ust-acilir > .ust-panel {
+    display: none !important;
+  }
+  .ust-baglar {
+    order: 1;
+    grid-column: 1 / -1;
+    display: flex;
+    border-top: 1px solid var(--cizgi);
+  }
+  .ust-baglar > li {
+    flex: 1 1 auto;
+  }
+  .ust-bag {
+    justify-content: center;
+    height: 2.75rem;
+    padding-inline: 0.25rem;
+    font-size: 0.8125rem;
+  }
+  /* Hücre dar: ışık yazıya değmesin */
+  .ust-bag[aria-current="page"]::before {
+    top: 0.3125rem;
+    right: 0.3125rem;
+    width: 0.3125rem;
+    height: 0.3125rem;
+  }
+}

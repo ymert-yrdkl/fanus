@@ -3,10 +3,10 @@
   çizilir, CSS büyütür. Yöntem: damla biçimli bir gövdenin "ısısı" hesaplanır; yukarı akan
   gürültü gövdeyi kıvırır ve üstünü dillere böler; ısı renge çevrilir (kenar mor, gövde mavi, taban beyaz-mavi).
 
-  Yük: WebGL ve görsel yok. Döngü yalnız ateş yanarken döner; kimse dokunmadıysa hiçbir şey çalışmaz.
+  Yük: WebGL ve görsel yok. Döngü yalnız ateş yanarken döner; fanus ekranda değilse hiçbir şey çalışmaz.
 */
 
-// Tuval 14 x 18 birimdir (fanus.css › .fanus-ates); bir birim `nokta` piksel
+// Tuval 14 x 18 birimdir (sahne.css › .sahne-ates); bir birim `nokta` piksel
 /** Ateşin tabanı: ışık noktasının merkezi, tuvalin üstünden birim olarak. */
 const TABAN = 14.67;
 /** Dillerin ulaştığı en büyük yükseklik (birim). */
@@ -66,7 +66,6 @@ export function atesKur(tuval: HTMLCanvasElement, nokta = 10) {
   let renkler: Uint8ClampedArray;
   let guc = 0; // 0 sönük, 1 harlı; hedefe yumuşak gider
   let hedef = 0;
-  let ruzgar = 0; // -1 sol, 1 sağ
   let saat = 0;
   let sonZaman = 0;
   let kare = 0;
@@ -80,12 +79,11 @@ export function atesKur(tuval: HTMLCanvasElement, nokta = 10) {
       if (y < -0.16 || y > 1) continue;
       const yukari = Math.max(y, 0);
       const genislik = 1.15 * guc * Math.sqrt(Math.min(1, (y + 0.16) / 0.34)) * Math.pow(1 - yukari, 0.38) + 0.001;
-      const savrulma = ruzgar * 1.3 * Math.pow(yukari, 1.4);
       const kivrim = 1.4 * Math.pow(yukari, 0.8);
       const ucSonmesi = Math.min(1, (1 - yukari) / 0.2);
       const soguma = yukari * 0.95 + Math.max(0, -y) * 6; // uçta ve ışık noktasının altında soğur
       for (let sutun = 0; sutun < EN; sutun++) {
-        const x = (sutun / nokta - 7) / 4 - savrulma;
+        const x = (sutun / nokta - 7) / 4;
         if (Math.abs(x) > genislik + kivrim) continue;
         const n1 = gurultu(x * 1.5 + 11, y * 2.6 + saat * 2.4);
         const n2 = gurultu(x * 3.4 + 37, y * 5 + saat * 4);
@@ -119,28 +117,31 @@ export function atesKur(tuval: HTMLCanvasElement, nokta = 10) {
     }
   };
 
+  const hazirla = () => {
+    if (c) return true;
+    tuval.width = EN;
+    tuval.height = BOY;
+    c = tuval.getContext("2d");
+    if (!c) return false;
+    resim = c.createImageData(EN, BOY);
+    renkler = renkTablosu();
+    return true;
+  };
+
   return {
     yak() {
-      if (!c) {
-        tuval.width = EN;
-        tuval.height = BOY;
-        c = tuval.getContext("2d");
-        if (!c) return;
-        resim = c.createImageData(EN, BOY);
-        renkler = renkTablosu();
-      }
+      if (!hazirla()) return;
       hedef = 1;
       if (!kare) kare = requestAnimationFrame(dongu);
     },
     sondur() {
       hedef = 0;
     },
-    ruzgarVer(yeni: number) {
-      ruzgar = yeni;
-    },
-    temizle() {
-      cancelAnimationFrame(kare);
-      kare = 0;
+    /** Kımıldamayan ateş: hareket azaltma tercihinde */
+    tekKare() {
+      if (!hazirla()) return;
+      guc = 1;
+      boya();
     },
   };
 }

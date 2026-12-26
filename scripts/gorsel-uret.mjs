@@ -1,7 +1,7 @@
 // Sitede kullanılan görselleri ekran boylarına göre küçültüp AVIF ve WebP yazar: npm run gorseller [sahne|isler] [ad]
 //   kaynak/sahne/*.webp → public/sahne/<ad>-<en>.*       fanus sahnelerinin geniş hâli (3000 x 1120, scripts/cam)
 //                         public/sahne/<ad>-dik-<en>.*   dar ekran için ortasından dik kesim (830 x 1120)
-//                         public/sahne/<ad>-kare-<en>.*  hizmetler sayfasının yarım ekranlık kareleri (1120 x 1120)
+//                         public/sahne/<ad>-kare-<en>.*  hizmetler sayfasının ve üst menünün kareleri (1120 x 1120)
 //   public/isler/*.webp → public/isler/<ad>-<en>.*       referansların ekran görüntüleri (npm run referanslar)
 // Boyları kullanan bileşenler: SahneGorseli.tsx, EkranGorseli.tsx.
 import { mkdirSync, readdirSync, statSync } from "node:fs";
@@ -39,15 +39,22 @@ if (!secilen || secilen === "sahne") {
   for (const d of dosyalar("kaynak/sahne", /\.webp$/)) {
     await yaz(d, "public/sahne", [1500, 2250, 3000], kalite);
     await yaz(d, "public/sahne", [560, 830], { ...kalite, kes: 830, ek: "-dik" });
-    await yaz(d, "public/sahne", [750, 1120], { ...kalite, kes: 1120, ek: "-kare" });
+    // Kare kesim yalnız beş hizmetin: ilk ekran, menü paneli, hizmetler sayfası
+    if (!/(bos|plan)\.webp$/.test(d))
+      await yaz(d, "public/sahne", [480, 750, 1120], { ...kalite, kes: 1120, ek: "-kare" });
   }
 }
 if (!secilen || secilen === "isler") {
   const kalite = { avif: { quality: 52, effort: 6 }, webp: { quality: 74, effort: 6 } };
   // Üretilenlerin adı "-<en>" ile biter; yalnız asılları al
   const asil = (d) => !/-\d{3,}\.webp$/.test(d);
-  for (const d of dosyalar("public/isler", /-masaustu\.webp$/).filter(asil))
+  for (const d of dosyalar("public/isler", /-masaustu\.webp$/).filter(asil)) {
     await yaz(d, "public/isler", [720, 1440], { ...kalite, kirp: 2.6 });
+    // En büyük boy yalnız kendi sitesinin sayfasında ve sık pikselli ekranda iner
+    const { width } = await sharp(d).metadata();
+    const hafif = { avif: { quality: 44, effort: 6 }, webp: { quality: 66, effort: 6 } };
+    if (width >= 2160) await yaz(d, "public/isler", [2160], { ...hafif, kirp: 2.6 });
+  }
   for (const d of dosyalar("public/isler", /-telefon\.webp$/).filter(asil))
     await yaz(d, "public/isler", [390, 780], { ...kalite, kirp: 4.6 });
   for (const d of dosyalar("public/isler", /^patiskor-\d\.webp$/)) await yaz(d, "public/isler", [390, 616], kalite);

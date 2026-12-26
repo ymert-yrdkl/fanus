@@ -7,7 +7,7 @@ import Cagri from "@/bilesenler/Cagri";
 import Gorsel from "@/bilesenler/Gorsel";
 import IsKutusu from "@/bilesenler/IsKutusu";
 import RehberKarti from "@/bilesenler/RehberKarti";
-import { Satir } from "@/bilesenler/RehberMetni";
+import Satir from "@/bilesenler/Satir";
 import PaketFiyati from "@/bilesenler/PaketFiyati";
 import SayfaBasi from "@/bilesenler/SayfaBasi";
 import Tablo from "@/bilesenler/Tablo";
@@ -112,7 +112,7 @@ export default async function IsinSayfasi({ params }: PageProps<"/isler/[is]">) 
             <div className="is-kay" style={{ "--kay": 34 } as CSSProperties}>
               <Gorsel
                 yol={is.masaustu!}
-                boylar={[720, 1440]}
+                boylar={[720, 1440, 2160]}
                 boyut="(min-width: 48rem) 94vw, 74vw"
                 telefon={{ yol: is.telefon!.yol, boylar: [390, 780], boyut: "74vw" }}
                 alt={`${is.ad} sitesinin kendi ekranı`}
@@ -139,7 +139,9 @@ export default async function IsinSayfasi({ params }: PageProps<"/isler/[is]">) 
             {b.maddeler && (
               <ul className="liste">
                 {b.maddeler.map((m) => (
-                  <li key={m}>{m}</li>
+                  <li key={m}>
+                    <Satir metin={m} />
+                  </li>
                 ))}
               </ul>
             )}
@@ -191,7 +193,7 @@ export default async function IsinSayfasi({ params }: PageProps<"/isler/[is]">) 
           <IsKutusu is={digerleri[1]!} bicim="dar" className="is-son lg:col-span-4" />
         </div>
         {yazilar.length > 0 && (
-          <ul aria-label="İlgili rehber yazıları" className="grid md:grid-cols-2">
+          <ul aria-label="İlgili rehber yazıları" className="rk-sira grid md:grid-cols-2">
             {yazilar.map((y, i) => (
               <li key={y.adres}>
                 <RehberKarti yazi={y} buyuk zemin={i === 0 ? "mavi" : undefined} />

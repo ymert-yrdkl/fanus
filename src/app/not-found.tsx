@@ -14,6 +14,7 @@ export default function BulunamadiSayfasi() {
         birinci={{ ad: "Ana sayfaya dön", adres: "/" }}
         ikinci={{ ad: "Hizmetler", adres: "/hizmetler" }}
         tabela="404"
+        sonuk
       />
     </main>
   );

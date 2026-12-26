@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import Cagri from "@/bilesenler/Cagri";
 import EnDusukFiyat from "@/bilesenler/EnDusukFiyat";
 import Gorsel from "@/bilesenler/Gorsel";
+import Satir from "@/bilesenler/Satir";
 import SayfaBasi from "@/bilesenler/SayfaBasi";
 import { dugmeSinifi } from "@/bilesenler/dugme";
 import { HIZMETLER, SUREC } from "@/site/icerik";
@@ -35,6 +37,11 @@ const yapilandirilmisVeri = {
   ],
 };
 
+// Kare görsel kutuyu doldurur: çizildiği boy kutunun uzun kenarıdır, çift satırlarda bir de 1,33 kat büyür
+// (sayfalar.css › .hs-gorsel). Yalnız en yazılırsa tarayıcı küçük dosyayı seçer ve içerideki iş yumuşak görünür.
+const TEK_SATIR = "(min-width: 64rem) max(50vw, 100vh), (min-width: 48rem) 76vw, 100vw";
+const BOYUTLAR = [TEK_SATIR, `(min-width: 80rem) max(67vw, 133vh), ${TEK_SATIR}`];
+
 export default function HizmetlerSayfasi() {
   return (
     <main id="icerik">
@@ -66,7 +73,7 @@ export default function HizmetlerSayfasi() {
                 <Gorsel
                   yol={`/sahne/${h.kod}-kare`}
                   boylar={[750, 1120]}
-                  boyut="(min-width: 64rem) 50vw, 100vw"
+                  boyut={BOYUTLAR[i % 2]}
                   alt={sahne.alt}
                   width={1120}
                   height={1120}
@@ -74,16 +81,21 @@ export default function HizmetlerSayfasi() {
                 />
                 <a href={sahne.adres} target="_blank" rel="noopener" className="sahne-tabela">
                   {sahne.is}
+                  <ArrowUpRight size="1em" weight="bold" aria-hidden="true" />
                 </a>
               </figure>
               <div className="hs-yazi">
                 <h2 id={`h-${h.kod}`} className="baslik-1">
                   {h.ad}
                 </h2>
-                <p className="on-yazi mt-6 max-w-[34em]">{h.metin}</p>
+                <p className="on-yazi mt-6 max-w-[34em]">
+                  <Satir metin={h.metin} />
+                </p>
                 <ul className="liste mt-8 mb-10">
                   {h.maddeler.map((m) => (
-                    <li key={m}>{m}</li>
+                    <li key={m}>
+                      <Satir metin={m} />
+                    </li>
                   ))}
                 </ul>
                 <div className="hs-eylem">

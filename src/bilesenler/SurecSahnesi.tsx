@@ -7,8 +7,8 @@ const GORSELLER = ["bos", "plan", "eticaret", "eticaret"];
 const sira = (i: number) => ({ "--i": i + 1 }) as CSSProperties;
 
 /**
- * Dört adım. Geniş ekranda sahne sabit durur, sayfa kaydıkça boş fanusa önce plan, sonra gerçek site gelir; hareket
- * yalnız CSS'tir (bolumler.css › .surec, kaydırma zaman çizelgesi). Dar ekranda dört satır, her birinin kendi görseli.
+ * Dört adım. Geniş ekranda sahne sabit durur, sayfa kaydıkça boş fanusa önce plan, sonra gerçek site gelir ve
+ * kamera ona yaklaşır; hareket yalnız CSS'tir (bolumler.css › .surec, kaydırma zaman çizelgesi). Dar ekranda dört satır, her birinin kendi görseli.
  */
 export default function SurecSahnesi() {
   return (
@@ -24,7 +24,7 @@ export default function SurecSahnesi() {
           {SUREC.map((adim, i) => (
             <li key={adim.fiil} className="surec-adim" style={sira(i)}>
               <div className="surec-gorsel">
-                <SahneGorseli ad={GORSELLER[i]} alt="" />
+                <SahneGorseli ad={GORSELLER[i]} alt="" darBoyut="70rem" yakin={1.34} />
               </div>
               <div className="surec-yazi">
                 <h3 className="baslik-3">{adim.fiil}</h3>
@@ -43,7 +43,7 @@ export default function SurecSahnesi() {
         <ul className="surec-serit">
           {SUREC.map((adim, i) => (
             <li key={adim.fiil} style={sira(i)}>
-              <span className="text-[0.9375rem] text-[#e3ebff]">Elinizde olan</span>
+              <span className="text-[0.9375rem]">Elinizde olan</span>
               <b>{adim.elinizde}</b>
             </li>
           ))}

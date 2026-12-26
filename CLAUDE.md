@@ -22,7 +22,8 @@ PatiSkor (App Store). Hedef seviye: ziyaretçi "keşke bende de olsa" desin.
    (`view-timeline`), `<ViewTransition>`, IntersectionObserver.
    - Her animasyon `@supports` ve `prefers-reduced-motion: no-preference` içinde; ikisi de yoksa içerik durağan ve tam
      görünür. JavaScript kapalıyken de her şey okunur.
-   - `overflow: hidden` zaman çizelgesini dondurur: yanına `overflow: clip` yaz.
+   - `overflow: hidden` zaman çizelgesini dondurur, Tab ile gezerken de kutu kendi içinde kayar: yanına `overflow: clip`
+     yaz (denetim ölçer).
    - Fiyatı ya da tabloyu taşıyan ızgara sütunu `minmax(0, 1fr)`; 320 piksele kadar taşma olmaz (denetim ölçer).
    - Sınıf adında tek başına "ad" parçası olmaz (reklam engelleyici gizler).
 5. Sunucu (Coolify) Ahmet'in; dağıtım ve DNS değişikliği Yusuf/Ahmet onayıyla. Commit mesajları Türkçe.
@@ -33,7 +34,7 @@ PatiSkor (App Store). Hedef seviye: ziyaretçi "keşke bende de olsa" desin.
 
 - `npm run dev` (:3300) · `npm run build` · `npm run lint` · `npm run typecheck` · `npm run format`. Yeni dinamik sayfadan
   sonra tip hatası çıkarsa `npx next typegen`.
-- `npm run denetim [-- <adres>] [--hizli | --sayfa=/isler | --senaryo]`: bütün sayfalar 8 genişlikte (320-1920) ve 17
+- `npm run denetim [-- <adres>] [--hizli | --sayfa=/isler | --senaryo]`: bütün sayfalar 9 genişlikte (320-2560) ve 22
   etkileşim senaryosu, yaklaşık 2-3 dakika; rapor `.denetim/rapor.md`. Yerelde üretim derlemesine karşı: `npm run build` +
   launch.json `fanus-uretim` (:3400). Her değişiklikten sonra 0 hata. `npm run denetim:lighthouse -- <adres>`.
 - Görseller: `npm run referanslar [kod]` (yayındaki sitelerin uzun ekranları, `public/isler/`), `npm run yakinlar [ad]` (iş
@@ -52,8 +53,8 @@ gelir) · 404.
 
 İçerik dosyaları: fiyat, paket, hizmet, referans, soru `src/site/icerik.ts`; rehber `src/site/rehber/<yazı>.ts`; iş
 sayfaları `src/site/isler/<iş>.ts`; sahneler `src/site/sahneler.ts`; arama ve yapılandırılmış veri `src/site/seo.ts`.
-Stil: `globals.css` (token, ortak sınıflar, menü), `sahne.css` (fanus sahneleri), `bolumler.css` (ana sayfa),
-`sayfalar.css` (iç sayfalar).
+Stil: `globals.css` (token, ortak sınıflar, altbilgi), `ust-menu.css` (üst menü ve telefon menüsü; sayfa listesi
+`src/site/menu.ts`), `sahne.css` (fanus sahneleri), `bolumler.css` (ana sayfa), `sayfalar.css` (iç sayfalar), `neon.css`.
 
 ## Durum
 
@@ -63,7 +64,8 @@ Stil: `globals.css` (token, ortak sınıflar, menü), `sahne.css` (fanus sahnele
   son sürümü `c768545`. Rakip analizi ve çalışma notları git dışında: `.ekran/yeni-tasarim/`.
 - SEO kuralı: değişiklikler tek pakette çıkar, sonra bir ay dokunulmaz. Son paket yeni tasarımla 25 Aralık 2026'da çıktı;
   sonraki en erken 25 Ocak 2027 (yanlış bilgi, kırık bağlantı gibi düzeltmeler beklemez). Günlük `seo/olcum-tablosu.md`.
-- fanussoft.com'un MX kaydı yok: merhaba@fanussoft.com'a giden teklifler ulaşmıyor (Yusuf'ta).
+- E-posta: merhaba@fanussoft.com kendi sunucumuzda çalışıyor (26 Aralık 2026, `../posta-sunucusu`). Ters DNS (PTR)
+  bekliyor (Yusuf/Ahmet, Hostinger): o olmadan Gmail'e giden postalar spam'e düşebilir.
 - Yayına alma: push sonrası Coolify'da elle Deploy, sonra `npm run indexnow` ve PageSpeed; ayrıntı `docs/yayina-alma.md`.
 - Google hesapları: softfanus@gmail.com (Chrome'un ayrı profili). Search Console mülkü https://fanussoft.com/; doğrulama
   kodu `ayarlar.ts` › `dogrulama.google`, silinmesin.
@@ -72,5 +74,8 @@ Stil: `globals.css` (token, ortak sınıflar, menü), `sahne.css` (fanus sahnele
 - Neon ışık YAYINDA (26 Aralık 2026, Yusuf: "yayına alsana neonluyu"): tek dosya `src/app/neon.css`, kuralı
   `docs/tasarim-dili.md`. Mavi hâle dönüş: `layout.tsx`'teki import satırı, sekme simgesi ve paylaşım görseli; mavi hâlin son
   sürümü `8db28e8`. `neon` dalı ana dala katıldı, klasörü `../fanus-neon` artık yalnız kopya.
-- Sırada: Yusuf'tan beklenenler (`docs/acik-kararlar.md`: e-posta kutusu, Hakkımızda bilgisi, iş sayfaları için izin),
+- Tasarım gözden geçirmesi (26 Aralık 2026, Yusuf: "komple gözden geçir", "header'a güzel bir revize"): hücreli üst menü,
+  eşit şeritler ve dolan bar, yeniden çizilen fanuslar, kaydırma sahneleri. Kuralları `docs/tasarim-dili.md`'de. `main`'de
+  kayıtlı, YAYINDA DEĞİL: yayın Yusuf'un onayını bekliyor (canlı sürüm `02d8668`).
+- Sırada: Yusuf'tan beklenenler (`docs/acik-kararlar.md`: ters DNS, Hakkımızda bilgisi, iş sayfaları için izin),
   hesap gerektiren SEO adımları (`docs/seo.md`), sosyal medya görsel dili.
