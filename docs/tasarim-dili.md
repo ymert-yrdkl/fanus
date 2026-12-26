@@ -37,6 +37,25 @@ Bileşenler her zeminde aynı token adlarını kullanır (`zemin`, `kart`, `cizg
 `dugme`…); değerler zemine göre değişir. Sayfa başlarının ve sahnelerin arkası "ufuk": geceden maviye geçen dikey
 ışık. Bütün yazı çiftleri WCAG AA'yı geçer (en az 4,5:1); görselin üstüne düşen yazılar da ölçüldü.
 
+## Neon teması (yalnız `neon` dalında, yayında değil)
+
+Yusuf, 26 Aralık 2026: "mavi, beyaz, siyah fazla düz kalıyor", "neonu serpiştir, temanın farklı bir versiyonu gibi
+olsun". Tek dosya: `src/app/neon.css`; `layout.tsx`'teki import satırı silinince site mavi hâline döner.
+
+Kural: fanusun ışığı neon yeşil (`--neon` #c6ff1a), "yanan" her şey de o renkte.
+
+| Ne    | Nerede                                                                                                                       |
+| ----- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Işık  | logonun ortası, tabelanın lambası, süreçte yürüyen ışık çizgisi                                                              |
+| Etkin | menüde bulunulan sayfa, seçili hizmet, açık soru, işaretli kutu, asıl düğme (üst menü, telefon menüsü, sayfa sonu)           |
+| Fiyat | gece ve mavi zemindeki rakamlar; en yakın `data-zemin` karar verir (`--fiyat`)                                               |
+| Üzeri | fareyle gelinen kutu, düğme, bağlantı: neon zemin, koyu yazı. Rehber karosu büyük olduğu için yalnız üst kenarı ve oku yanar |
+
+- Dururken küçük kalır: sayfaların alanının binde 1 ile 5'i. Fiyatlar sayfasındaki dev yenileme rakamı bu yüzden beyaz.
+- Beyaz zeminde neon yazı yok (kontrast 1,2); orada yalnız koyu yazının ya da işaretin arkasında durur.
+- Kontrast: gecede 17, mavide 5,1; neonun üstündeki koyu yazı 16,6. Neon turuncu mavide 1,9 çıktı, elendi.
+- Yayına alınırsa sekme simgesi (`icon.svg`, `npm run simgeler`) ve paylaşım görseli de yenilenir; ikisi hâlâ mavi.
+
 ## Yazı
 
 Tek aile, **Pathway Extreme** (SIL OFL), kendi sunucumuzdan üç dosya (`scripts/yazitipi-uret.py`): başlıkta büyük boy

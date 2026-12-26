@@ -1,0 +1,195 @@
+/*
+  Neon teması (Yusuf, 26 Aralık 2026: "mavi, beyaz, siyah fazla düz kalıyor", "neonu serpiştir, temanın farklı bir
+  versiyonu gibi olsun"). Asıl tasarımın üstüne biner: layout.tsx'teki import satırı silinirse site mavi hâline döner.
+
+  Kural: fanusun ışığı neondur, "yanan" her şey de o renktedir.
+    ışık     logonun ortası, tabelanın lambası, süreçte yürüyen ışık çizgisi
+    etkin    bulunulan sayfa, seçili hizmet, açık soru, işaretli kutu, sayfanın asıl düğmesi ("Teklif al")
+    fiyat    gece ve mavi zemindeki rakamlar
+    üzeri    fareyle üzerine gelinen kutu, düğme ve bağlantı: neon zemin, koyu yazı
+  Dururken yalnız küçük yerler neondur; ekranın enini tutan rakam ve karo bütünüyle yanmaz.
+  Beyaz zeminde neon yazı olmaz (kontrast 1,2): orada yalnız koyu yazının ya da işaretin arkasında durur.
+*/
+:root {
+  --neon: #c6ff1a;
+  --neon-yazi: #070b16;
+  --neon-hale: rgb(198 255 26 / 0.5);
+}
+:is([data-zemin="koyu"], [data-zemin="mavi"]) {
+  --color-vurgu: var(--neon);
+  --color-dugme-ust: var(--neon);
+  --color-dugme-ust-yazi: var(--neon-yazi);
+  --odak: var(--neon);
+  --fiyat: var(--neon);
+}
+/* Gecenin içindeki beyaz parçada fiyat yine koyu yazılır */
+:is([data-zemin="acik"], [data-zemin="gri"]) {
+  --fiyat: initial;
+}
+::selection {
+  background: var(--neon);
+  color: var(--neon-yazi);
+}
+
+/* ------------------------------------------------------------------ Işık */
+:is(.isaret-isik, .isaret-hale),
+body:has(main > .sb[data-zemin="mavi"]) .ust:not([data-dolu]) :is(.isaret-isik, .isaret-hale) {
+  fill: var(--neon);
+}
+.sahne-tabela::before {
+  background: var(--neon);
+  box-shadow: 0 0 0.875rem 0.1875rem var(--neon-hale);
+}
+.surec-adim:nth-child(2)::before,
+.surec-adim:nth-child(3)::before {
+  background: var(--neon);
+  box-shadow: 0 0 2rem 0.375rem var(--neon-hale);
+}
+
+/* ------------------------------------------------------------------ Etkin olan */
+.ust-bag::after {
+  background: var(--neon);
+}
+/* Sayfanın asıl düğmesi: üst menüde, telefon menüsünde ve sayfa sonunda (orada üst menü gizlenir) */
+.ust .dugme-kucuk,
+.menu-pencere .dugme-dolu,
+[aria-labelledby="cagri-baslik"] .dugme-dolu {
+  background: var(--neon);
+  color: var(--neon-yazi);
+}
+/* Süreç: ilerleyen adımın üst kenarı */
+.surec-serit li::before {
+  box-shadow: inset 0 0.25rem 0 var(--neon);
+}
+/* Açık sorunun artısı dönünce işaretteki eşkenar dörtgene benzer */
+.sss-isaret {
+  box-sizing: content-box;
+  margin: -0.125rem 0.375rem -0.25rem 0;
+  padding: 0.25rem;
+  transition:
+    rotate 0.4s var(--ease-yay),
+    background-color 0.2s,
+    color 0.2s;
+}
+.sss[open] .sss-isaret,
+.sss summary:hover .sss-isaret {
+  background: var(--neon);
+  color: var(--neon-yazi);
+}
+.secenek:has(:checked) .secenek-im {
+  border-color: var(--neon);
+  background: var(--neon);
+  color: var(--neon-yazi);
+}
+/* Rehber yazısı: kısa cevabın kenarı */
+.kisa-cevap {
+  border-left-color: var(--neon);
+}
+
+/* ------------------------------------------------------------------ Fiyat ve oklar (yalnız gece ve mavi zeminde) */
+.rakam {
+  color: var(--fiyat, inherit);
+}
+/* Fiyatlar sayfasındaki dev yenileme rakamı beyaz kalır: o boyda neon, sayfadaki her şeyi bastırıyordu */
+#yenileme {
+  --fiyat: initial;
+}
+[data-zemin="koyu"] .is-ok,
+.rk:is([data-zemin="koyu"], [data-zemin="mavi"]) .rk-ok {
+  color: var(--neon);
+}
+:is(.tahta-kutu, .sb-hucre) .rakam {
+  transition: color 0.25s;
+}
+.rk {
+  transition:
+    background-color 0.25s,
+    color 0.25s,
+    box-shadow 0.25s;
+}
+:is(.is-ok, .rk-ok) {
+  transition:
+    color 0.25s,
+    transform 0.35s var(--ease-yay);
+}
+/* Fanus sahnesinin altındaki şerit: beş rakam birden yanmaz. Ana sayfada seçili hizmetin, hizmet sayfasında ilk
+   hücrenin (hizmetin kendi fiyatı) rakamı neon; telefonda kartlar tek tek görüldüğü için hepsi */
+.sahne-tek[aria-labelledby="sayfa-basligi"] li:first-child .rakam {
+  color: var(--neon);
+}
+@media (min-width: 64rem) and (min-aspect-ratio: 13/10) {
+  [data-secili] > .sahne-hucre {
+    box-shadow: inset 0 0.25rem 0 var(--neon);
+  }
+  [data-secili] > .sahne-hucre :is(.rakam, .sahne-ok) {
+    color: var(--neon);
+  }
+}
+@media (max-width: 63.99rem), (max-aspect-ratio: 13/10) {
+  .sahne-ana .sahne-hucre :is(.rakam, .sahne-ok) {
+    color: var(--neon);
+  }
+}
+
+/* ------------------------------------------------------------------ Üzerine gelince: neon zemin, koyu yazı */
+.is-kutu:is(:hover, :focus-within) .is-isim {
+  background: var(--neon);
+  color: var(--neon-yazi);
+}
+.is-kutu:is(:hover, :focus-within) :is(.is-isim p, .is-ok) {
+  color: var(--neon-yazi);
+}
+.ust-panel a:is(:hover, :focus-visible) {
+  background: var(--neon);
+}
+.ust-panel a:is(:hover, :focus-visible) * {
+  color: var(--neon-yazi);
+}
+@media (hover: hover) {
+  .ust .dugme-kucuk:hover,
+  [aria-labelledby="cagri-baslik"] .dugme-dolu:hover {
+    background: #ffffff;
+  }
+  .dugme-dolu:hover {
+    background: var(--neon);
+    color: var(--neon-yazi);
+  }
+  .tahta-kutu:hover,
+  .sb-hucre:not(.sb-olgu):hover {
+    background: var(--neon);
+    color: var(--neon-yazi);
+  }
+  .tahta-kutu:hover :is(.tahta-metin, .tahta-not, .rakam),
+  .sb-hucre:not(.sb-olgu):hover :is(.rakam, span) {
+    color: var(--neon-yazi);
+  }
+  /* Rehber karosu büyüktür, tamamı yanmaz: rengi asıl tasarımdaki gibi değişir, üst kenarı ve oku neon olur */
+  .rk:hover {
+    box-shadow: inset 0 0.25rem 0 var(--neon);
+  }
+  .rk:hover .rk-ok {
+    color: var(--neon);
+  }
+  /* Bağlantı: üstünden fosforlu kalem geçmiş gibi */
+  .bag:hover,
+  .yazi-govde a:not(.dugme):hover,
+  .icindekiler a:hover {
+    background: var(--neon);
+    color: var(--neon-yazi);
+    text-decoration-color: currentColor;
+  }
+  .sss summary:hover {
+    color: inherit;
+  }
+  footer[data-zemin="koyu"] a:not(.bag):hover {
+    color: var(--neon);
+  }
+}
+@media (hover: hover) and (min-width: 64rem) and (min-aspect-ratio: 13/10) {
+  .sahne-tek .sahne-hucre:hover {
+    background: var(--neon);
+  }
+  .sahne-tek li .sahne-hucre:hover > :is(.rakam, span) {
+    color: var(--neon-yazi);
+  }
+}
