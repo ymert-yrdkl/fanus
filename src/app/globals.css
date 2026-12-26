@@ -26,6 +26,7 @@
   --color-gece: #04070f;
   --color-mavi: #1f55e6;
   --color-beyaz: #ffffff;
+  --color-logo: #4080ff; /* logodaki "soft": düz mavi, gecede okunacak kadar açık */
   /* Işık: işaretin noktası, tabeladaki lamba, fanustaki ateş */
   --color-isik: #7f93ff;
   --color-isik-koyu: #2f72f5;
@@ -343,6 +344,9 @@ strong {
 /* Mavi başlayan sayfada (fiyatlar) saydam menünün işaretindeki ışık beyazdır: mavi üstünde mavi görünmez */
 body:has(main > .sb[data-zemin="mavi"]) .ust:not([data-dolu]) :is(.isaret-isik, .isaret-hale) {
   fill: #ffffff;
+}
+body:has(main > .sb[data-zemin="mavi"]) .ust:not([data-dolu]) {
+  --color-logo: var(--color-soluk);
 }
 .ust[data-gizli]:not(:focus-within) {
   transform: translateY(-105%);

@@ -11,8 +11,8 @@ PatiSkor (App Store). Hedef seviye: ziyaretçi "keşke bende de olsa" desin.
 
 1. Dil: arayüz, metin ve kod adları Türkçe; teknik terimler İngilizce kalabilir. Yusuf TypeScript öğreniyor: sade,
    az soyutlamalı kod.
-2. Tasarım dili `docs/tasarim-dili.md` (gece, dolu mavi, beyaz; keskin köşe). Renk yalnız `src/app/globals.css`
-   token'larıyla (Tailwind'in hazır paleti kapalı: `bg-zemin`, `text-yazi`, `text-soluk`, `text-vurgu`...); zemini
+2. Tasarım dili `docs/tasarim-dili.md` (gece, dolu mavi, beyaz; küçük yerlerde neon yeşil ışık; keskin
+   köşe). Renk yalnız `src/app/globals.css` token'larıyla (Tailwind'in hazır paleti kapalı: `bg-zemin`, `text-yazi`, `text-soluk`, `text-vurgu`...); zemini
    `data-zemin="koyu|mavi|gri"` değiştirir. Uzun çizgi (—) yok, şişirme sözcük yok, uydurma sayı, iddia ya da ekran yok:
    gösterilen her ekran yayındaki bir işten. Yeni iddianın kaynağı ilgili içerik dosyasının başına yazılır.
 3. İletişim ve kimlik ayarları tek yer: `src/site/ayarlar.ts`; Yusuf'tan beklenenler `docs/acik-kararlar.md`. İki telefon da
@@ -69,8 +69,8 @@ Stil: `globals.css` (token, ortak sınıflar, menü), `sahne.css` (fanus sahnele
   kodu `ayarlar.ts` › `dogrulama.google`, silinmesin.
 - Saklanan iş: dinamik QR/NFC hizmeti git stash'te (`git stash list` › "dinamik-qr hizmeti"); eski tasarıma göre yazıldı,
   alınırsa yeniden uyarlanır.
-- Neon sürümü: `neon` dalı, klasörü `../fanus-neon` (git worktree), önizleme `fanus-neon` (:3410). YAYINDA DEĞİL; Yusuf ayrı
-  bir sürüm olarak dursun dedi (26 Aralık 2026). Tek dosya `src/app/neon.css`, kuralı o daldaki `docs/tasarim-dili.md`. Dalın
-  ilk commit'i yalnız ana sayfadaki işler bölümünün sadeleşmesi: neon olmadan da ana dala alınabilir.
+- Neon ışık YAYINDA (26 Aralık 2026, Yusuf: "yayına alsana neonluyu"): tek dosya `src/app/neon.css`, kuralı
+  `docs/tasarim-dili.md`. Mavi hâle dönüş: `layout.tsx`'teki import satırı, sekme simgesi ve paylaşım görseli; mavi hâlin son
+  sürümü `8db28e8`. `neon` dalı ana dala katıldı, klasörü `../fanus-neon` artık yalnız kopya.
 - Sırada: Yusuf'tan beklenenler (`docs/acik-kararlar.md`: e-posta kutusu, Hakkımızda bilgisi, iş sayfaları için izin),
   hesap gerektiren SEO adımları (`docs/seo.md`), sosyal medya görsel dili.

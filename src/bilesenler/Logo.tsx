@@ -17,12 +17,13 @@ export function FanusIsareti({ className = "size-7" }: { className?: string }) {
   );
 }
 
+/** Yazı: "fanus" zeminin yazı renginde, "soft" düz mavi (Yusuf, 26 Aralık 2026) */
 export function Logo() {
   return (
     <span className="flex items-center gap-2">
       <FanusIsareti className="size-8" />
       <span className="baslik text-[1.5rem] leading-none">
-        fanus<span className="text-soluk">soft</span>
+        fanus<span className="text-logo">soft</span>
       </span>
     </span>
   );

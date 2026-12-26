@@ -2,7 +2,7 @@
 
 **Okuma:** yazılım ve teknoloji çözümleri firmasının tanıtım sitesi; kitle Türkiye'nin her yerinden küçük ve orta
 işletme sahipleri ile üretim yapan firmalar. Dil sıcak, somut, abartısız. Sistem (25 Aralık 2026, sürüm 3): **gece,
-dolu mavi ve beyaz**; keskin köşe, sert çizgi, sıkı ızgara. Sitede yuvarlak olan tek şey cam fanus; içinde
+dolu mavi ve beyaz, küçük yerlerde neon yeşil ışık**; keskin köşe, sert çizgi, sıkı ızgara. Sitede yuvarlak olan tek şey cam fanus; içinde
 yayındaki gerçek işlerimiz durur.
 
 ## Neden bu sistem (Yusuf'un sözleri, 25 Aralık 2026)
@@ -19,10 +19,10 @@ yayındaki gerçek işlerimiz durur.
 ## İşaret ve ışık
 
 İşaret `[ · ]`: fanusun iki cam duvarı kare çerçeve kurar, ortadaki ışık eşkenar dörtgen (`Logo.tsx`, `icon.svg`). Düz metinde `[.]`. Yazım
-**fanus**soft ("soft" soluk). Işık mavi `--color-isik-koyu`, halesi mor-mavi `--color-isik`. Ateş (`ates.ts`): 2B
+**fanus**soft; "soft" düz mavi (`--color-logo` #4080ff; mavi başlayan sayfanın saydam menüsünde soluk). İşaretin ışığı neon yeşil (aşağıda "Neon ışık"). Ateş (`ates.ts`): 2B
 tuvalde yukarı akan gürültü; kenarı mor, gövdesi mavi, tabanı beyaz-mavi. Yalnız boş fanusta yanar (`AtesliFanus`:
-iletişim, sayfa sonu çağrıları, 404) ve yalnız ekrandayken çizilir. Reddedilenler: turuncu alev, düz ikon gibi alev,
-yeşil, sarı, koyu petrol.
+iletişim, sayfa sonu çağrıları, 404) ve yalnız ekrandayken çizilir. Reddedilenler: turuncu alev, düz ikon gibi alev;
+ana renk olarak yeşil, sarı, koyu petrol.
 
 ## Renk (yalnız token, `globals.css`)
 
@@ -37,24 +37,24 @@ Bileşenler her zeminde aynı token adlarını kullanır (`zemin`, `kart`, `cizg
 `dugme`…); değerler zemine göre değişir. Sayfa başlarının ve sahnelerin arkası "ufuk": geceden maviye geçen dikey
 ışık. Bütün yazı çiftleri WCAG AA'yı geçer (en az 4,5:1); görselin üstüne düşen yazılar da ölçüldü.
 
-## Neon teması (yalnız `neon` dalında, yayında değil)
+## Neon ışık (yayında, 26 Aralık 2026)
 
-Yusuf, 26 Aralık 2026: "mavi, beyaz, siyah fazla düz kalıyor", "neonu serpiştir, temanın farklı bir versiyonu gibi
-olsun". Tek dosya: `src/app/neon.css`; `layout.tsx`'teki import satırı silinince site mavi hâline döner.
+Yusuf, 26 Aralık 2026: "mavi, beyaz, siyah fazla düz kalıyor", "neonu serpiştir", "yayına alsana neonluyu". Tek dosya: `src/app/neon.css`; `layout.tsx`'teki import satırı silinince site mavi hâline döner.
 
 Kural: fanusun ışığı neon yeşil (`--neon` #c6ff1a), "yanan" her şey de o renkte.
 
-| Ne    | Nerede                                                                                                                       |
-| ----- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Işık  | logonun ortası, tabelanın lambası, süreçte yürüyen ışık çizgisi                                                              |
-| Etkin | menüde bulunulan sayfa, seçili hizmet, açık soru, işaretli kutu, asıl düğme (üst menü, telefon menüsü, sayfa sonu)           |
-| Fiyat | gece ve mavi zemindeki rakamlar; en yakın `data-zemin` karar verir (`--fiyat`)                                               |
-| Üzeri | fareyle gelinen kutu, düğme, bağlantı: neon zemin, koyu yazı. Rehber karosu büyük olduğu için yalnız üst kenarı ve oku yanar |
+| Ne    | Nerede                                                                                                             |
+| ----- | ------------------------------------------------------------------------------------------------------------------ |
+| Işık  | logonun ortası, tabelanın lambası, süreçte yürüyen ışık çizgisi                                                    |
+| Etkin | menüde bulunulan sayfa, seçili hizmet, açık soru, işaretli kutu, asıl düğme (üst menü, telefon menüsü, sayfa sonu) |
+| Fiyat | gece ve mavi zemindeki rakamlar; en yakın `data-zemin` karar verir (`--fiyat`)                                     |
+| Üzeri | fareyle gelinen kutu, düğme, bağlantı: neon zemin, koyu yazı. Rehber karosu büyük olduğu için yalnız oku yanar     |
 
 - Dururken küçük kalır: sayfaların alanının binde 1 ile 5'i. Fiyatlar sayfasındaki dev yenileme rakamı bu yüzden beyaz.
+- Kutunun üst kenarında neon çizgi yok: seçili hizmet ve ilerleyen süreç adımı düz mavi (Yusuf, 26 Aralık 2026).
 - Beyaz zeminde neon yazı yok (kontrast 1,2); orada yalnız koyu yazının ya da işaretin arkasında durur.
 - Kontrast: gecede 17, mavide 5,1; neonun üstündeki koyu yazı 16,6. Neon turuncu mavide 1,9 çıktı, elendi.
-- Yayına alınırsa sekme simgesi (`icon.svg`, `npm run simgeler`) ve paylaşım görseli de yenilenir; ikisi hâlâ mavi.
+- Sekme simgesi (`icon.svg`, `npm run simgeler`) ve paylaşım görseli de neon; mavi hâle dönülürse ikisi de geri alınır.
 
 ## Yazı
 

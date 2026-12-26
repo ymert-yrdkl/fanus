@@ -1,6 +1,6 @@
 /*
-  Neon teması (Yusuf, 26 Aralık 2026: "mavi, beyaz, siyah fazla düz kalıyor", "neonu serpiştir, temanın farklı bir
-  versiyonu gibi olsun"). Asıl tasarımın üstüne biner: layout.tsx'teki import satırı silinirse site mavi hâline döner.
+  Neon ışık (Yusuf, 26 Aralık 2026: "mavi, beyaz, siyah fazla düz kalıyor", "neonu serpiştir", "yayına alsana
+  neonluyu"). Asıl tasarımın üstüne biner: layout.tsx'teki import satırı silinirse site mavi hâline döner.
 
   Kural: fanusun ışığı neondur, "yanan" her şey de o renktedir.
     ışık     logonun ortası, tabelanın lambası, süreçte yürüyen ışık çizgisi
@@ -8,6 +8,7 @@
     fiyat    gece ve mavi zemindeki rakamlar
     üzeri    fareyle üzerine gelinen kutu, düğme ve bağlantı: neon zemin, koyu yazı
   Dururken yalnız küçük yerler neondur; ekranın enini tutan rakam ve karo bütünüyle yanmaz.
+  Kutunun üst kenarında neon çizgi olmaz: seçili kutu baştan aşağı düz mavidir (Yusuf beğenmedi).
   Beyaz zeminde neon yazı olmaz (kontrast 1,2): orada yalnız koyu yazının ya da işaretin arkasında durur.
 */
 :root {
@@ -57,10 +58,6 @@ body:has(main > .sb[data-zemin="mavi"]) .ust:not([data-dolu]) :is(.isaret-isik, 
   background: var(--neon);
   color: var(--neon-yazi);
 }
-/* Süreç: ilerleyen adımın üst kenarı */
-.surec-serit li::before {
-  box-shadow: inset 0 0.25rem 0 var(--neon);
-}
 /* Açık sorunun artısı dönünce işaretteki eşkenar dörtgene benzer */
 .sss-isaret {
   box-sizing: content-box;
@@ -101,12 +98,6 @@ body:has(main > .sb[data-zemin="mavi"]) .ust:not([data-dolu]) :is(.isaret-isik, 
 :is(.tahta-kutu, .sb-hucre) .rakam {
   transition: color 0.25s;
 }
-.rk {
-  transition:
-    background-color 0.25s,
-    color 0.25s,
-    box-shadow 0.25s;
-}
 :is(.is-ok, .rk-ok) {
   transition:
     color 0.25s,
@@ -118,9 +109,6 @@ body:has(main > .sb[data-zemin="mavi"]) .ust:not([data-dolu]) :is(.isaret-isik, 
   color: var(--neon);
 }
 @media (min-width: 64rem) and (min-aspect-ratio: 13/10) {
-  [data-secili] > .sahne-hucre {
-    box-shadow: inset 0 0.25rem 0 var(--neon);
-  }
   [data-secili] > .sahne-hucre :is(.rakam, .sahne-ok) {
     color: var(--neon);
   }
@@ -163,10 +151,7 @@ body:has(main > .sb[data-zemin="mavi"]) .ust:not([data-dolu]) :is(.isaret-isik, 
   .sb-hucre:not(.sb-olgu):hover :is(.rakam, span) {
     color: var(--neon-yazi);
   }
-  /* Rehber karosu büyüktür, tamamı yanmaz: rengi asıl tasarımdaki gibi değişir, üst kenarı ve oku neon olur */
-  .rk:hover {
-    box-shadow: inset 0 0.25rem 0 var(--neon);
-  }
+  /* Rehber karosu büyüktür, tamamı yanmaz: rengi asıl tasarımdaki gibi değişir, yalnız oku neon olur */
   .rk:hover .rk-ok {
     color: var(--neon);
   }
