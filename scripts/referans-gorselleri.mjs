@@ -11,7 +11,7 @@ const SITELER = [
   { ad: "ayyildizrobotics", adres: "https://ayyildizrobotics.com/" },
   { ad: "emrepide", adres: "https://emrepide.com.tr/" },
   { ad: "emrepide-menu", adres: "https://menu.emrepide.com.tr/" },
-  { ad: "nfcqrkartim", adres: "https://nfcqrkartimcom.ahmcloud.com/" },
+  { ad: "nfcqrkartim", adres: "https://nfcqrkartim.fanussoft.com/" },
 ];
 
 const secilen = process.argv[2];

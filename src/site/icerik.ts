@@ -755,13 +755,13 @@ export const REFERANSLAR: Referans[] = [
     telefon: { yol: "/isler/dijitalbaskimerkezim-telefon", aciklama: "Dijital Baskı Merkezim'in telefondaki görünümü" },
   },
   {
-    // Yusuf'un kendi ürünü ve sitesi (Projeler/nfcqrkartim; 2 Ekim 2026). Alan adı henüz alınmadı, demo adresi yayında.
+    // Yusuf'un kendi ürünü ve sitesi (Projeler/nfcqrkartim; 2 Ekim 2026). Kendi alan adı henüz alınmadı; 27 Aralık 2026'dan beri fanussoft alt adresinde.
     kod: "nfcqrkartim",
     hizmet: "eticaret",
     ad: "NFC QR Kartım",
-    alanAdi: "nfcqrkartimcom.ahmcloud.com",
+    alanAdi: "nfcqrkartim.fanussoft.com",
     gosterim: "nfcqrkartim",
-    adres: "https://nfcqrkartimcom.ahmcloud.com",
+    adres: "https://nfcqrkartim.fanussoft.com",
     tur: "Kendi ürünümüz: stand ve satış sitesi",
     ozet: "İşletmelerin kasasına konan NFC ve dinamik QR'lı pleksi standlar (Google yorum, Instagram takip) için ürün ve satış sitesi: sepet, ödeme, sipariş takibi ve yönetim paneli.",
     maddeler: [
