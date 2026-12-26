@@ -5,12 +5,19 @@ import type { Referans } from "@/site/icerik";
 import { isYolu } from "@/site/isler";
 import EkranGorseli from "./EkranGorseli";
 
+/** Bilgisayar ekranının sayfadaki eni (img `sizes`); telefonda bu görüntü indirilmez */
+const MASAUSTU_BOYUTU = {
+  genis: "(min-width: 64rem) 66vw, (min-width: 48rem) 100vw, 1px",
+  yarim: "(min-width: 64rem) 46vw, 1px",
+  tam: "(min-width: 48rem) 100vw, 1px",
+};
+
 const kaydir = (yuzde: number) => ({ "--kay": yuzde }) as CSSProperties;
 
 /**
  * Yayındaki bir iş: üstte adı ve türü, altında sitenin gerçek ekranı. Ekran, sayfa kaydıkça kutunun içinde de kayar
- * (bolumler.css › .is-kay). `bicim`: "genis" ve "tam" bilgisayar ekranını, "dar" telefon ekranını, "uc" uygulamanın üç
- * ekranını gösterir. Yana kayan dar duvarda ilk üçü telefon ekranına döner.
+ * (bolumler.css › .is-kay). `bicim`: "genis", "yarim" ve "tam" bilgisayar ekranını, "dar" telefon ekranını, "uc" uygulamanın üç
+ * ekranını gösterir. Yana kayan dar duvarda ilk dördü telefon ekranına döner.
  */
 export default function IsKutusu({
   is,
@@ -19,7 +26,7 @@ export default function IsKutusu({
   className = "",
 }: {
   is: Referans;
-  bicim: "genis" | "tam" | "dar" | "uc";
+  bicim: "genis" | "yarim" | "tam" | "dar" | "uc";
   baslikSeviyesi?: "h2" | "h3";
   className?: string;
 }) {
@@ -36,16 +43,12 @@ export default function IsKutusu({
         <ArrowUpRight size={24} weight="bold" aria-hidden="true" className="is-ok" />
       </div>
       <div className="is-sahne">
-        {(bicim === "genis" || bicim === "tam") && is.masaustu && (
+        {(bicim === "genis" || bicim === "yarim" || bicim === "tam") && is.masaustu && (
           <div className="is-masaustu is-kay" style={kaydir(bicim === "tam" ? 22 : 32)}>
             <EkranGorseli
               bicim="masaustu"
               yol={is.masaustu}
-              boyut={
-                bicim === "tam"
-                  ? "(min-width: 48rem) 100vw, 1px"
-                  : "(min-width: 64rem) 66vw, (min-width: 48rem) 100vw, 1px"
-              }
+              boyut={MASAUSTU_BOYUTU[bicim]}
               alt={`${is.ad} sitesinin bilgisayardaki görünümü`}
             />
           </div>

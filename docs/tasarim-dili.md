@@ -54,6 +54,9 @@ yazılır. Gövde 17 px.
 - Telefon ayrı tasarlanır: işler ve sahneler yana kayar, uzun ekran görüntülerinin telefondaki hâli gösterilir.
 - Sınıf adında tek başına "ad" parçası olmaz (`is-ad` gibi): reklam engelleyiciler gizliyor.
 
+- Ana sayfadaki işler (`duvar-ana`): üstte iki bilgisayar, altta üç telefon ekranı; hepsi aynı düz zeminde, kenarları
+  boşluklu. Ekranlar dip dibe ve tam boy durduğunda bölüm karışık görünüyordu (Yusuf).
+
 ## Fanus sahneleri
 
 Sitede 3B çalışmaz. Sahneler bu bilgisayarda ışın izlemeyle çizilir (`npm run sahneler`, `scripts/cam/`), sonra boylara
