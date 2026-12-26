@@ -69,5 +69,8 @@ Stil: `globals.css` (token, ortak sınıflar, menü), `sahne.css` (fanus sahnele
   kodu `ayarlar.ts` › `dogrulama.google`, silinmesin.
 - Saklanan iş: dinamik QR/NFC hizmeti git stash'te (`git stash list` › "dinamik-qr hizmeti"); eski tasarıma göre yazıldı,
   alınırsa yeniden uyarlanır.
+- Neon sürümü: `neon` dalı, klasörü `../fanus-neon` (git worktree), önizleme `fanus-neon` (:3410). YAYINDA DEĞİL; Yusuf ayrı
+  bir sürüm olarak dursun dedi (26 Aralık 2026). Tek dosya `src/app/neon.css`, kuralı o daldaki `docs/tasarim-dili.md`. Dalın
+  ilk commit'i yalnız ana sayfadaki işler bölümünün sadeleşmesi: neon olmadan da ana dala alınabilir.
 - Sırada: Yusuf'tan beklenenler (`docs/acik-kararlar.md`: e-posta kutusu, Hakkımızda bilgisi, iş sayfaları için izin),
   hesap gerektiren SEO adımları (`docs/seo.md`), sosyal medya görsel dili.

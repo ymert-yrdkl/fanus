@@ -12,6 +12,12 @@
       "runtimeExecutable": "npx",
       "runtimeArgs": ["next", "start", "--port", "3400"],
       "port": 3400
+    },
+    {
+      "name": "fanus-neon",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["../fanus-neon/node_modules/next/dist/bin/next", "start", "../fanus-neon", "--port", "3410"],
+      "port": 3410
     }
   ]
 }
