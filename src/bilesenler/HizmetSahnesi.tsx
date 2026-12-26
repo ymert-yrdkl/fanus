@@ -15,8 +15,15 @@ import SahneHucresi from "./SahneHucresi";
 export default function HizmetSahnesi({ hizmet }: { hizmet: Hizmet }) {
   const sahne = SAHNELER[hizmet.kod];
   const { sol, sag, harf, harfDar, bilgiler } = SAYFA_SAHNELERI[hizmet.kod];
-  if ([...sol, ...sag].join(" ") !== hizmet.sayfaBasligi) throw new Error(`Başlık bölümü eski: ${hizmet.kod}`);
-  const satirlar = (liste: string[]) => liste.map((s) => <span key={s}>{s} </span>);
+  if ([...sol, ...sag].flat().join(" ") !== hizmet.sayfaBasligi) throw new Error(`Başlık bölümü eski: ${hizmet.kod}`);
+  const satirlar = (liste: string[][]) =>
+    liste.map((satir) => (
+      <span key={satir[0]} className="sahne-satir">
+        {satir.map((s) => (
+          <span key={s}>{s} </span>
+        ))}
+      </span>
+    ));
   const paketler = hizmet.paketler.map(paketBul);
   const yenileme = paketler[0]!.yenileme;
 

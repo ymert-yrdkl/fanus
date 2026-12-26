@@ -382,6 +382,27 @@ export const SENARYOLAR = [
     },
   },
   {
+    ad: "Telefonda büyük başlığın satırları ucu ucuna sığmaz: yazı tipi geç gelince bölünüp altındaki fanusu kaydırmaz",
+    genislik: 412,
+    async calistir(sekme, kok, beklenti) {
+      for (const yol of ["/", "/hizmetler/qr-menu", "/hizmetler/mobil-uygulama"]) {
+        await sekme.git(`${kok}${yol}`);
+        await sekme.hazirBekle();
+        // Her satırın yazısı kutusunun yüzde kaçını kaplıyor?
+        const doluluk =
+          await sekme.degerlendir(`Math.max(0, ...[...document.querySelectorAll("h1 .sahne-satir")].map((satir) => {
+          const yazi = document.createRange();
+          yazi.selectNodeContents(satir);
+          return (100 * yazi.getBoundingClientRect().width) / satir.clientWidth;
+        }))`);
+        beklenti(
+          doluluk > 0 && doluluk < 97,
+          `${yol}: en uzun satır kutusunun %${Math.round(doluluk)} kadarını kaplıyor`,
+        );
+      }
+    },
+  },
+  {
     ad: "İlk ekran: hizmetin üstüne gelince o işin sahnesi fanusa gelir",
     genislik: 1440,
     async calistir(sekme, kok, beklenti) {

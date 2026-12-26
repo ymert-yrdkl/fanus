@@ -174,7 +174,8 @@ a.sahne-tabela:is(:hover, :active)::before {
   .sahne-baslik {
     font-size: min(calc(var(--sutun) / var(--harf, 4.2)), calc(var(--boy) * 0.163), 8.25rem);
   }
-  .sahne-baslik > span {
+  .sahne-baslik > span,
+  .sahne-satir > span {
     display: block;
   }
   .sahne-sol {
@@ -414,6 +415,14 @@ a.sahne-tabela:is(:hover, :active)::before {
     display: block;
     font-size: min(calc((100vw - 2 * var(--bosluk)) / var(--harf-dar, 8.55)), 6.5rem, 14svh);
     text-wrap: wrap;
+  }
+  /* Dik ekranda her satır ayrı kutudur ve sağ kenar boşluğunu pay olarak kullanır. Pay yokken en uzun satır ucu ucuna
+     sığıyordu: yazı tipi geç gelince ya da cihaz harfleri yuvarlayınca ikiye bölünüp altındaki her şeyi kaydırıyordu. */
+  @media (orientation: portrait) {
+    .sahne-satir {
+      display: block;
+      margin-right: calc(-1 * var(--bosluk));
+    }
   }
   .sahne-ana .sahne-dar-gizli {
     display: none;

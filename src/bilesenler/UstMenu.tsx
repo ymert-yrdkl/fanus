@@ -17,18 +17,18 @@ const fanuslariIndir = (olay: PointerEvent<HTMLElement>) => {
 /**
  * Üst menü: sahnenin altındaki şeridin ikizi, çizgilerle bölünmüş hücreler (ust-menu.css). Sayfanın başında zeminsiz
  * durur, kaydırınca gece zemin alır, aşağı inerken gizlenir, yukarı çıkarken gelir. `bilgiler` (sayfaların kısa
- * bilgisi), `hizmetler` (açılır panel), `iletisim` (numara ve WhatsApp) ve `pencere` (telefon menüsünün içi) sunucuda
- * hazırlanır (UstMenuIcerik.tsx).
+ * bilgisi), `hizmetler` (açılır panel), `whatsapp` ve `pencere` (telefon menüsünün içi) sunucuda hazırlanır
+ * (UstMenuIcerik.tsx).
  */
 export default function UstMenu({
   bilgiler,
   hizmetler,
-  iletisim,
+  whatsapp,
   pencere,
 }: {
   bilgiler: Record<string, string>;
   hizmetler: ReactNode;
-  iletisim: ReactNode;
+  whatsapp: ReactNode;
   pencere: ReactNode;
 }) {
   const kok = useRef<HTMLElement>(null);
@@ -178,7 +178,7 @@ export default function UstMenu({
             )}
           </ul>
 
-          {iletisim}
+          {whatsapp}
 
           <MenuBaglantisi adres="/iletisim" className="ust-hucre ust-teklif">
             Teklif al

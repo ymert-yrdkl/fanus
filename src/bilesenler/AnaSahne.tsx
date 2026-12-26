@@ -17,12 +17,19 @@ export default function AnaSahne() {
               Türkiye’nin her yerine
             </span>{" "}
             <span className="baslik sahne-baslik">
-              <span>Web’den</span> <span>üretime,</span>
+              <span className="sahne-satir">
+                <span>Web’den</span> <span>üretime,</span>
+              </span>
             </span>
           </span>{" "}
           <span className="sahne-sag">
             <span className="baslik sahne-baslik">
-              <span>işinizi</span> <span>yürüten</span> <span>yazılım.</span>
+              <span className="sahne-satir">
+                <span>işinizi</span> <span>yürüten</span>
+              </span>{" "}
+              <span className="sahne-satir">
+                <span>yazılım.</span>
+              </span>
             </span>
           </span>
         </h1>

@@ -90,11 +90,9 @@ body:has(main > .sb[data-zemin="mavi"]) .ust:not([data-dolu]) {
   }
 }
 .ust-baglar,
-.ust-tel,
 .ust-wa {
   display: none;
 }
-.ust-tel,
 .ust-wa {
   font-size: clamp(0.9375rem, 0.95cqw, 1.125rem);
   color: var(--color-soluk);
@@ -234,7 +232,7 @@ body:has(main > .sb[data-zemin="mavi"]) .ust:not([data-dolu]) {
   }
 }
 
-/* Bilgisayar: on eşit parça. Logo iki, bağlantılar ve numara birer; 1280'den dar ekranda bağlantılar 1,2 parça */
+/* Bilgisayar: on eşit parça. Logo üç, bağlantılar birer; 1280'den dar ekranda logo iki, bağlantılar 1,2 parça */
 @media (min-width: 64rem) {
   .ust-izgara {
     display: grid;
@@ -258,7 +256,6 @@ body:has(main > .sb[data-zemin="mavi"]) .ust:not([data-dolu]) {
   }
 }
 @media (min-width: 80rem) {
-  /* Logo iki parçalık hücresini doldurur */
   .ust-logo .baslik {
     font-size: 1.875rem;
   }
@@ -267,16 +264,12 @@ body:has(main > .sb[data-zemin="mavi"]) .ust:not([data-dolu]) {
     height: 2rem;
   }
   .ust-izgara {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 5fr) minmax(0, 1fr) minmax(0, 0.6fr) minmax(0, 1.4fr);
-  }
-  .ust-tel {
-    display: flex;
-    padding-right: 0;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 0.6fr) minmax(0, 1.4fr);
   }
 }
 @media (min-width: 90rem) {
   .ust-izgara {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 5fr) repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) repeat(2, minmax(0, 1fr));
   }
   .ust-wa {
     justify-content: flex-start;

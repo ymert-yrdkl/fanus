@@ -2,44 +2,117 @@
 
 @font-face {
   font-family: "Fanus Başlık";
-  src: url("/yazitipi/fanus-baslik.0c39da12.woff2") format("woff2");
+  src: url("/yazitipi/fanus-baslik.8027908d.woff2") format("woff2");
   font-weight: 600;
   font-display: swap;
 }
 
 @font-face {
   font-family: "Fanus Başlık Yedek";
-  src: local("Arial");
-  ascent-override: 90.83%;
-  descent-override: 24.28%;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold");
+  font-weight: 600;
+  ascent-override: 97.24%;
+  descent-override: 25.99%;
   line-gap-override: 0%;
-  size-adjust: 117.8%;
+  size-adjust: 110.03%;
+}
+
+@font-face {
+  font-family: "Fanus Başlık Yedek Android";
+  src: local("Roboto Medium"), local("Roboto-Medium"), local("Roboto Bold"), local("Roboto-Bold"), local("Roboto");
+  font-weight: 600;
+  ascent-override: 91.99%;
+  descent-override: 24.59%;
+  line-gap-override: 0%;
+  size-adjust: 116.32%;
+}
+
+@font-face {
+  font-family: "Fanus Başlık Yedek Linux";
+  src: local("DejaVu Sans Bold"), local("Verdana Bold");
+  font-weight: 600;
+  ascent-override: 117.79%;
+  descent-override: 31.48%;
+  line-gap-override: 0%;
+  size-adjust: 90.84%;
 }
 
 @font-face {
   font-family: "Fanus Metin";
-  src: url("/yazitipi/fanus-metin-400.d0023176.woff2") format("woff2");
+  src: url("/yazitipi/fanus-metin-400.6d0b4926.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Fanus Metin";
-  src: url("/yazitipi/fanus-metin-600.585d2f4d.woff2") format("woff2");
-  font-weight: 600;
-  font-display: swap;
-}
-
-@font-face {
   font-family: "Fanus Metin Yedek";
-  src: local("Arial");
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo"), local("Arimo Regular");
+  font-weight: 400;
   ascent-override: 98.88%;
   descent-override: 26.43%;
   line-gap-override: 0%;
   size-adjust: 108.21%;
 }
 
+@font-face {
+  font-family: "Fanus Metin Yedek Android";
+  src: local("Roboto"), local("Roboto Regular"), local("Roboto-Regular");
+  font-weight: 400;
+  ascent-override: 99.4%;
+  descent-override: 26.57%;
+  line-gap-override: 0%;
+  size-adjust: 107.64%;
+}
+
+@font-face {
+  font-family: "Fanus Metin Yedek Linux";
+  src: local("DejaVu Sans"), local("Verdana");
+  font-weight: 400;
+  ascent-override: 112.75%;
+  descent-override: 30.14%;
+  line-gap-override: 0%;
+  size-adjust: 94.9%;
+}
+
+@font-face {
+  font-family: "Fanus Metin";
+  src: url("/yazitipi/fanus-metin-600.e8291bf8.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fanus Metin Yedek";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold");
+  font-weight: 600;
+  ascent-override: 99.49%;
+  descent-override: 26.59%;
+  line-gap-override: 0%;
+  size-adjust: 107.55%;
+}
+
+@font-face {
+  font-family: "Fanus Metin Yedek Android";
+  src: local("Roboto Medium"), local("Roboto-Medium"), local("Roboto Bold"), local("Roboto-Bold"), local("Roboto");
+  font-weight: 600;
+  ascent-override: 94.11%;
+  descent-override: 25.16%;
+  line-gap-override: 0%;
+  size-adjust: 113.69%;
+}
+
+@font-face {
+  font-family: "Fanus Metin Yedek Linux";
+  src: local("DejaVu Sans Bold"), local("Verdana Bold");
+  font-weight: 600;
+  ascent-override: 120.51%;
+  descent-override: 32.21%;
+  line-gap-override: 0%;
+  size-adjust: 88.79%;
+}
+
 :root {
-  --yt-baslik: "Fanus Başlık", "Fanus Başlık Yedek";
-  --yt-metin: "Fanus Metin", "Fanus Metin Yedek";
+  --yt-baslik:
+    "Fanus Başlık", "Fanus Başlık Yedek", "Fanus Başlık Yedek Android", "Fanus Başlık Yedek Linux", sans-serif;
+  --yt-metin: "Fanus Metin", "Fanus Metin Yedek", "Fanus Metin Yedek Android", "Fanus Metin Yedek Linux", sans-serif;
 }

@@ -80,8 +80,9 @@ havada duran düğme yok; "Teklif al" sağ köşede tam boy bir hücredir.
 - Telefonda aynı hücreler: logo, "Teklif al", "Menü" (üç çizgi değil, yazı). Açılan menü ekranı doldurur: beş hizmet
   fanusu, adı ve fiyatıyla beş satır (hepsi ilk bakışta görünür; yana kayan raf denendi, beşin ikisini gösteriyordu),
   öteki sayfalar ikişer hücre, iki numara (yanlarında WhatsApp), altta "Teklif al". 360 x 640'ta kaydırmadan sığar.
-- Yazılar alttaki şeridin hizmet adlarıyla aynı boydadır (1920'de 22 piksel), numara ve WhatsApp bir boy küçüktür. Logo
-  hepsinden büyüktür (1,875 rem); işaretin kutusu 24 ya da 32 pikseldir ki duvarları tam piksele otursun.
+- 1280'den geniş ekranda logo üç parça, sağındaki yedi hücre (beş bağlantı, WhatsApp, "Teklif al") birer parçadır; 1440'tan
+  dar ekranda WhatsApp yalnız simgedir. Numara üst menüde yazmaz (Yusuf: "orada numara durmasın").
+- Yazılar alttaki şeridin hizmet adlarıyla aynı boydadır (1920'de 22 piksel), WhatsApp bir boy küçüktür. Logo hepsinden büyüktür (1,875 rem); işaretin kutusu 24 ya da 32 pikseldir ki duvarları tam piksele otursun.
 - 2,5'ten geniş ekranda (en/boy) fanusun tepesi menünün arkasına girer: menü orada baştan gece zeminlidir.
 - Panel görselleri ancak fare menüye girince iner (`-kare-480`, beşi yaklaşık 55 KB; keskin ekranda `-kare-750`).
 - JavaScript kapalıyken panel yine açılır; telefonda beş bağlantı logonun altına ikinci satır olur.
@@ -106,6 +107,9 @@ yazılır. Gövde 17 px.
   bölüm başlığının sağındaki yazı başlığın son satırıyla biter (`.bas`); konum yolu her sayfada aynı yerdedir.
 - Satır sonu: "e-ticaret" gibi sözcükler tireden bölünmez (`Satir.tsx`), paragraf ve madde tek sözcükle bitmez
   (`text-wrap`).
+- Sayfa açılırken hiçbir şey kaymaz: dik telefonda büyük başlığın satırları ucu ucuna sığmaz, kenarda pay kalır
+  (`.sahne-satir`; denetim ölçer) ve yazı tipi gelene kadar görünen yedekler cihaza göre ölçülüdür (Arial, Android'de
+  Roboto; `scripts/yazitipi-uret.py`).
 - Kalıplar: tam genişlik sahne, blok zeminli satırlar (metin 5 pay, ekran 7 pay; yanlar sırayla değişir), 1 px çizgiyle
   ayrılan karolar, renkli rehber karoları. "Solda başlık, sağda telefon maketi" kalıbı ve üç eş kart yok.
 - Fiyatı ya da tabloyu taşıyan ızgara sütunu `minmax(0, 1fr)`; dar telefonda taşmasın.

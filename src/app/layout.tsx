@@ -4,7 +4,7 @@ import Alt from "@/bilesenler/Alt";
 import { IsletmeAdiSaglayici } from "@/bilesenler/IsletmeAdi";
 import UstMenu from "@/bilesenler/UstMenu";
 import YumusakKaydirma from "@/bilesenler/YumusakKaydirma";
-import { HizmetPaneli, MENU_BILGILERI, MenuIletisim, MenuPenceresi } from "@/bilesenler/UstMenuIcerik";
+import { HizmetPaneli, MENU_BILGILERI, MenuPenceresi, MenuWhatsapp } from "@/bilesenler/UstMenuIcerik";
 import { SITE } from "@/site/ayarlar";
 import { YAZI_TIPI_DOSYALARI } from "@/site/yazitipleri";
 import { cekirdekVeri, jsonLd, MARKA } from "@/site/seo";
@@ -71,7 +71,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <UstMenu
             bilgiler={MENU_BILGILERI}
             hizmetler={<HizmetPaneli />}
-            iletisim={<MenuIletisim />}
+            whatsapp={<MenuWhatsapp />}
             pencere={<MenuPenceresi />}
           />
           {/* Sayfa değişince tarayıcının kendi geçişi (globals.css › sayfa-gecisi) */}

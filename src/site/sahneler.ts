@@ -46,9 +46,10 @@ export const SAHNELER: Record<HizmetKodu, Sahne> = {
 };
 
 export type SayfaSahnesi = {
-  /** Hizmet sayfasının başlığı (icerik.ts › sayfaBasligi) fanusun iki yanına bölünür */
-  sol: string[];
-  sag: string[];
+  /** Hizmet sayfasının başlığı (icerik.ts › sayfaBasligi) fanusun iki yanına bölünür. Geniş ekranda her parça bir
+      satırdır; dik telefonda aynı köşeli parantezdekiler tek satırda durur (sahne.css › .sahne-satir). */
+  sol: string[][];
+  sag: string[][];
   /** Bir yarının en uzun sözcüğünün eni (em); yazı boyu bundan çıkar (sahne.css) */
   harf: number;
   /** Dar ekranda bir satırın eni (em) */
@@ -59,8 +60,8 @@ export type SayfaSahnesi = {
 
 export const SAYFA_SAHNELERI: Record<HizmetKodu, SayfaSahnesi> = {
   eticaret: {
-    sol: ["Uyurken", "de satan"],
-    sag: ["mağaza."],
+    sol: [["Uyurken", "de satan"]],
+    sag: [["mağaza."]],
     harf: 4.35,
     harfDar: 8.65,
     bilgiler: [
@@ -69,8 +70,8 @@ export const SAYFA_SAHNELERI: Record<HizmetKodu, SayfaSahnesi> = {
     ],
   },
   kurumsal: {
-    sol: ["İlk", "bakışta"],
-    sag: ["güven", "veren", "site."],
+    sol: [["İlk", "bakışta"]],
+    sag: [["güven", "veren", "site."]],
     harf: 3.65,
     harfDar: 8.35,
     bilgiler: [
@@ -79,8 +80,8 @@ export const SAYFA_SAHNELERI: Record<HizmetKodu, SayfaSahnesi> = {
     ],
   },
   qrmenu: {
-    sol: ["Masadaki", "kod,"],
-    sag: ["telefondaki", "menü."],
+    sol: [["Masadaki", "kod,"]],
+    sag: [["telefondaki", "menü."]],
     harf: 5.55,
     harfDar: 8.95,
     bilgiler: [
@@ -89,8 +90,8 @@ export const SAYFA_SAHNELERI: Record<HizmetKodu, SayfaSahnesi> = {
     ],
   },
   otomasyon: {
-    sol: ["Tekrar", "eden işi"],
-    sag: ["yazılıma", "devredin."],
+    sol: [["Tekrar", "eden işi"]],
+    sag: [["yazılıma", "devredin."]],
     harf: 4.6,
     harfDar: 8.85,
     bilgiler: [
@@ -100,8 +101,8 @@ export const SAYFA_SAHNELERI: Record<HizmetKodu, SayfaSahnesi> = {
     ],
   },
   mobil: {
-    sol: ["Mağazada", "yayınlanan,"],
-    sag: ["cepte", "duran", "uygulama."],
+    sol: [["Mağazada"], ["yayınlanan,"]],
+    sag: [["cepte", "duran"], ["uygulama."]],
     harf: 5.5,
     harfDar: 7.6,
     bilgiler: [

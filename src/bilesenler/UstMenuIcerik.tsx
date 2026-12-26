@@ -77,16 +77,12 @@ export function HizmetPaneli() {
   );
 }
 
-/** Üst menünün sağındaki iki hücre: numara ve WhatsApp. */
-export function MenuIletisim() {
-  const numara = SITE.telefonlar[0];
+/** Üst menünün WhatsApp hücresi. Numara burada yazmaz (Yusuf); altbilgide, iletişim sayfasında ve telefon menüsündedir. */
+export function MenuWhatsapp() {
   return (
-    <>
-      <Telefon numara={numara} className="ust-hucre ust-tel" />
-      <Whatsapp numara={numara} className="ust-hucre ust-wa">
-        <span>WhatsApp</span>
-      </Whatsapp>
-    </>
+    <Whatsapp numara={SITE.telefonlar[0]} className="ust-hucre ust-wa">
+      <span>WhatsApp</span>
+    </Whatsapp>
   );
 }
 
