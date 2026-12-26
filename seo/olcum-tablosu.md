@@ -6,9 +6,10 @@
 
 Son 7 gün; marka dışı satırlar için sorgu süzgecinde "fanussoft"u hariç tut.
 
-| Hafta | Marka dışı tıklama | Marka dışı gösterim | Kayıtlı sayfa | İş getiren hareket (teklif e-postası) | Google yorumu | Not: ne değişti |
-| ----- | ------------------ | ------------------- | ------------- | ------------------------------------- | ------------- | --------------- |
-|       |                    |                     |               |                                       |               |                 |
+| Hafta                              | Marka dışı tıklama | Marka dışı gösterim | Kayıtlı sayfa | İş getiren hareket (teklif e-postası) | Google yorumu | Not: ne değişti                                                                                                                                                                            |
+| ---------------------------------- | ------------------ | ------------------- | ------------- | ------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 26.12.2026 (son 2 ay, marka dahil) | 4                  | 103                 | 24/25         | -                                     | -             | Ortalama sıra 43,5; en çok "qr menü" ve "dijital menü fiyatları". Dizin dışı tek sayfa: /rehber/uretici-firma-web-sitesi (tarandı, eklenmedi). Site haritası yeniden gönderildi (25 sayfa) |
+|                                    |                    |                     |               |                                       |               |                                                                                                                                                                                            |
 
 **Yanlış alarm:** yeni aramalara girdikçe ortalama sıra ve tıklanma oranı düşer. Tıklama ve gösterim artıyorsa iyi gidiyordur.
 Teklif e-postası sayılamıyor: merhaba@fanussoft.com kutusu açılana kadar bu sütun boş kalır.
