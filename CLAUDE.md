@@ -74,8 +74,8 @@ Stil: `globals.css` (token, ortak sınıflar, altbilgi), `ust-menu.css` (üst me
 - Neon ışık YAYINDA (26 Aralık 2026, Yusuf: "yayına alsana neonluyu"): tek dosya `src/app/neon.css`, kuralı
   `docs/tasarim-dili.md`. Mavi hâle dönüş: `layout.tsx`'teki import satırı, sekme simgesi ve paylaşım görseli; mavi hâlin son
   sürümü `8db28e8`. `neon` dalı ana dala katıldı, klasörü `../fanus-neon` artık yalnız kopya.
-- Tasarım gözden geçirmesi (26 Aralık 2026, Yusuf: "komple gözden geçir", "header'a güzel bir revize"): hücreli üst menü,
-  eşit şeritler ve dolan bar, yeniden çizilen fanuslar, kaydırma sahneleri. Kuralları `docs/tasarim-dili.md`'de. `main`'de
-  kayıtlı, YAYINDA DEĞİL: yayın Yusuf'un onayını bekliyor (canlı sürüm `02d8668`).
+- Tasarım gözden geçirmesi YAYINDA (26 Aralık 2026, Yusuf: "komple gözden geçir", "header'a güzel bir revize", "evet
+  yayına al"): hücreli üst menü, eşit şeritler ve dolan bar, yeniden çizilen fanuslar, kaydırma sahneleri. Kuralları
+  `docs/tasarim-dili.md`'de; önceki sürüm `02d8668`. Safari ve gerçek iPhone'da henüz denenmedi.
 - Sırada: Yusuf'tan beklenenler (`docs/acik-kararlar.md`: ters DNS, Hakkımızda bilgisi, iş sayfaları için izin),
   hesap gerektiren SEO adımları (`docs/seo.md`), sosyal medya görsel dili.
