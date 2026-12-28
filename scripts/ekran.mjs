@@ -170,6 +170,7 @@ export const KATMANLARI_GIZLE = `(() => {
  * @param {number} [secenek.olcek] cihaz piksel oranı
  * @param {number} [secenek.bekle] ms
  * @param {number} [secenek.enCokYukseklik]
+ * @param {boolean} [secenek.durgun] hareketi azaltan ziyaretçinin gördüğü hâl: kaydırmayla ilerleyen sahneler tek ekran kalır
  * @param {string} [secenek.betik] çekimden önce sayfada çalıştırılacak JS (ör. çerez bandını gizlemek)
  */
 export async function ekranGoruntusu(secenek) {
@@ -183,6 +184,7 @@ export async function ekranGoruntusu(secenek) {
     olcek = telefon ? 2 : 1,
     bekle: beklemeSuresi = 1500,
     enCokYukseklik = 12000,
+    durgun = false,
     betik,
   } = secenek;
 
@@ -203,6 +205,11 @@ export async function ekranGoruntusu(secenek) {
           "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36",
       });
     }
+
+    if (durgun)
+      await sekme.gonder("Emulation.setEmulatedMedia", {
+        features: [{ name: "prefers-reduced-motion", value: "reduce" }],
+      });
 
     const yuklendi = sekme.olayiBekle("Page.loadEventFired");
     await sekme.gonder("Page.navigate", { url: adres });

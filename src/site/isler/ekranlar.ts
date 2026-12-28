@@ -27,13 +27,13 @@ const hepsi = {
     alt: "Özel teklif formu: konu, işin açıklaması, adet, teslim tarihi ve dosya ekleme",
   },
   "emre-site": {
-    alt: "Emre Pide Salonu'nun ana sayfası: öne çıkanlar ve QR menü düğmeleri, günün pidesi",
+    alt: "Emre Pide Salonu'nun ana sayfası: “Hamuru bizden, içi sizden.” başlığı, taş tezgâhta kaşarlı yumurtalı pide ve fiyatı",
   },
   "emre-lezzet": {
-    alt: "Emre Pide'nin lezzetler sayfası: fotoğraflı ve fiyatlı pide kartları",
+    alt: "Emre Pide'nin menü sayfası: taş tezgâhta çekilmiş pideler, 1 ve 1,5 porsiyon fiyatlarıyla",
   },
-  "emre-blog": {
-    alt: "Emre Pide'nin blog sayfası: taş fırında pide yapımı ve pide çeşitleri yazıları",
+  "emre-trabzon": {
+    alt: "Emre Pide'nin ana sayfasından Trabzon pidesi bölümü: kırmızı zeminde bütün pide, tarifi ve fiyatı",
   },
 } satisfies Record<string, Ekran>;
 

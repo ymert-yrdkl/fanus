@@ -39,5 +39,5 @@ Sitede yer tutucu olan ya da onay bekleyen bilgiler. İletişim değerleri `src/
 
 ## Referans sitelerde görülen sorunlar (25 Aralık 2026)
 
-- **menu.emrepide.com.tr ve emrepide.com.tr**: açılmayan 20 menü fotoğrafı 26 Aralık 2026'da düzeltildi (dosya adları
-  sadeleşti, ymert-yrdkl/emre-pide `b719f09`); QR menü sayfasındaki "Menüyü burada açın" düğmesi geri geldi.
+- **emrepide.com.tr**: 28 Aralık 2026'da baştan yazıldı, menüsü menu.fanussoft.com'a geçti; fanustaki sahne, iş kutusu ve iş
+  sayfası aynı gün yenilendi. Eksik ürün bilgileri `../emre-pide/CLAUDE.md` içinde.

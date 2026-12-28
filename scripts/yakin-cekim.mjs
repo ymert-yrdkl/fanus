@@ -18,7 +18,8 @@ const TERMOS = `${D}/promosyon/termoslar-ve-mataralar/cunda-500-ml-termos-p620`;
 // genis: [kesitin solu, üstü, eni], pencere eni `en`; boyu eninin 0,8'i. tel: telefonda kesitin üst kenarı (telAdres:
 // telefonda başka sayfa). `capa`: verilirse üst kenar sayfanın başından değil, bu öğeden ölçülür ("table" ya da
 // başlığın ilk sözcükleri). `hazirla`: çekimden önce sayfada çalışır. `ekran`: telefonun kendi ekranı (yapışkan üst
-// çubuk yerinde), kesit değil.
+// çubuk yerinde), kesit değil. `pencere` ve `telPencere`: bölümleri ekran boyuna göre açılan sitede pencerenin boyu;
+// sayfa hareketi azaltan ziyaretçinin gördüğü hâliyle, sahneler tek ekran.
 const CEKIMLER = [
   { ad: "ayyildiz-katalog", adres: KATALOG, en: 1100, genis: [24, 176, 1052], tel: 215 },
   { ad: "ayyildiz-parca", adres: `${KATALOG}/pim/pim-din7-parallel-pin`, en: 1100, genis: [24, 236, 1052], tel: 1316 },
@@ -45,16 +46,31 @@ const CEKIMLER = [
   },
   { ad: "dbm-metre", adres: `${D}/urun/dtf-metre`, en: 760, genis: [0, 512, 760], tel: 580 },
   { ad: "dbm-teklif", adres: `${D}/teklif`, en: 1100, genis: [20, 216, 1046], tel: 120 },
-  { ad: "emre-site", adres: `${E}/`, en: 1024, genis: [0, 0, 1022], tel: 0 },
-  { ad: "emre-lezzet", adres: `${E}/lezzetler`, en: 1100, genis: [2, 616, 1096], tel: 594 },
-  { ad: "emre-blog", adres: `${E}/blog`, en: 1100, genis: [2, 530, 1096], tel: 560 },
+  { ad: "emre-site", adres: `${E}/`, en: 1100, pencere: 880, telPencere: 672, genis: [0, 0, 1100], tel: 0 },
+  { ad: "emre-lezzet", adres: `${E}/lezzetler`, en: 1100, capa: "Pideler", genis: [24, -40, 1052], tel: -28 },
+  {
+    ad: "emre-trabzon",
+    adres: `${E}/`,
+    en: 1100,
+    pencere: 880,
+    telPencere: 640,
+    capa: ".trabzon",
+    genis: [0, 0, 1100],
+    tel: 0,
+  },
   // Menü telefonda açılır: üç kategori, telefonun kendi ekranıyla
   ...["Pideler", "Kiremit", "İçecekler"].map((k, i) => ({
     ad: `emre-menu-${i + 1}`,
     adres: M,
     ekran: true,
-    capa: k,
-    tel: -146,
+    tel: 0,
+    hazirla: `(async () => {
+      const bas = (ad) => [...document.querySelectorAll("a, button")].find((b) => b.textContent.trim().startsWith(ad)).click();
+      bas("Menüyü aç");
+      await new Promise((r) => setTimeout(r, 1200));
+      bas("${k}");
+      await new Promise((r) => setTimeout(r, 1200));
+    })()`,
   })),
 ];
 
@@ -88,7 +104,10 @@ async function cek(port, c, telefon) {
       mobile: telefon,
     });
   const boy = !telefon ? Math.round(c.genis[2] * 0.8) : c.ekran ? 820 : 600;
-  await boyutla(c.ekran ? boy : 1700);
+  const pencere = telefon ? c.telPencere : c.pencere;
+  await boyutla(c.ekran ? boy : (pencere ?? 1700));
+  if (pencere)
+    await s.gonder("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
   if (telefon) await s.gonder("Emulation.setTouchEmulationEnabled", { enabled: true });
   const yuklendi = s.olayiBekle("Page.loadEventFired", 15000);
   await s.gonder("Page.navigate", { url: (telefon && c.telAdres) || c.adres });
@@ -109,8 +128,8 @@ async function cek(port, c, telefon) {
     c.capa && !(telefon && c.telAdres)
       ? await js(`(() => {
           const aranan = ${JSON.stringify(c.capa)};
-          const el = aranan === "table"
-            ? document.querySelector("main table")
+          const el = aranan === "table" || aranan[0] === "."
+            ? document.querySelector("main " + aranan)
             : [...document.querySelectorAll("h1, h2, h3")].find((h) => h.textContent.trim().startsWith(aranan));
           return el ? el.getBoundingClientRect().top + scrollY : null;
         })()`)
@@ -119,7 +138,7 @@ async function cek(port, c, telefon) {
   const ust = Math.max(0, Math.round(capa + (telefon ? c.tel : c.genis[1])));
   if (c.ekran) await js(`scrollTo(0, ${ust})`);
   // Kesit pencerenin içinde kalsın: yapışkan çubuklar kesitin dışında durur
-  else if (ust + boy + 160 > 1700) await boyutla(ust + boy + 160);
+  else if (!pencere && ust + boy + 160 > 1700) await boyutla(ust + boy + 160);
   // Görünen görseller inene kadar bekle (en çok 8 sn)
   await js(`(async () => {
     const son = Date.now() + 8000;
@@ -136,7 +155,11 @@ async function cek(port, c, telefon) {
   const clip = telefon
     ? { x: 0, y: c.ekran ? await js("scrollY") : ust, width: 390, height: boy, scale: 1 }
     : { x: c.genis[0], y: ust, width: c.genis[2], height: boy, scale: 1 };
-  const { data } = await s.gonder("Page.captureScreenshot", { format: "png", clip });
+  const { data } = await s.gonder("Page.captureScreenshot", {
+    format: "png",
+    clip,
+    captureBeyondViewport: Boolean(pencere),
+  });
   await s.gonder("Page.close").catch(() => {});
   s.kapat();
   return Buffer.from(data, "base64");
