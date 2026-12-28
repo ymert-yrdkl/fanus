@@ -7,7 +7,7 @@ import Sss from "./Sss";
 const YAZILAR = [
   "web-sitesi-fiyatlari-neye-gore-degisir",
   "e-ticaret-sitesi-kurmak-icin-gerekenler",
-  "qr-menu-nedir-nasil-calisir",
+  "web-sitesi-yaptirirken-dikkat-edilecekler",
 ];
 
 /** Ana sayfa: solda sorular, sağda rehber yazıları */

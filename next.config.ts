@@ -32,6 +32,18 @@ const nextConfig: NextConfig = {
       })),
       // Eski adresler (kalıcı): "Özel yazılım ve otomasyon" sayfası anahtar kelimeli adrese taşındı (26 Ekim 2026)
       { source: "/hizmetler/web-otomasyonu", destination: "/hizmetler/ozel-yazilim", permanent: true },
+      // QR menü kendi sitesinde satılıyor (28 Aralık 2026): her sayfa oradaki karşılığına
+      { source: "/hizmetler/qr-menu", destination: "https://menu.fanussoft.com", permanent: true },
+      {
+        source: "/rehber/qr-menu-nedir-nasil-calisir",
+        destination: "https://menu.fanussoft.com/qr-menu-nasil-yapilir",
+        permanent: true,
+      },
+      {
+        source: "/rehber/qr-menu-zorunlu-mu",
+        destination: "https://menu.fanussoft.com/qr-menu-zorunlu-mu",
+        permanent: true,
+      },
     ];
   },
   async headers() {

@@ -7,14 +7,14 @@ import Gorsel from "@/bilesenler/Gorsel";
 import Satir from "@/bilesenler/Satir";
 import SayfaBasi from "@/bilesenler/SayfaBasi";
 import { dugmeSinifi } from "@/bilesenler/dugme";
-import { HIZMETLER, SUREC } from "@/site/icerik";
+import { HIZMETLER, hizmetYolu, SUREC } from "@/site/icerik";
 import { SAHNELER } from "@/site/sahneler";
 import { jsonLd, sayfaMetasi, sayfaVerisi, tamAdres } from "@/site/seo";
 
 const SEO = {
   baslik: "Web Tasarım ve Yazılım Hizmetleri",
   aciklama:
-    "Kurumsal web sitesi, e-ticaret, QR menü, mobil uygulama, özel yazılım ve otomasyon: her hizmetin canlı örneği, özellikleri ve fiyatı kendi sayfasında.",
+    "Kurumsal web sitesi, e-ticaret, QR menü, mobil uygulama, özel yazılım ve otomasyon: her hizmetin canlı örneği, özellikleri ve fiyatı bir arada.",
   yol: "/hizmetler",
 };
 
@@ -30,7 +30,7 @@ const yapilandirilmisVeri = {
       itemListElement: HIZMETLER.map((h, i) => ({
         "@type": "ListItem",
         position: i + 1,
-        url: tamAdres(`/hizmetler/${h.adres}`),
+        url: tamAdres(hizmetYolu(h.adres)),
         name: h.ad,
       })),
     },
@@ -103,8 +103,8 @@ export default function HizmetlerSayfasi() {
                     <EnDusukFiyat adres={h.adres} className="hs-fiyat" />
                     <span className="mt-2 block text-soluk">{h.fiyatNotu}</span>
                   </p>
-                  <Link href={`/hizmetler/${h.adres}`} className={dugmeSinifi.dolu}>
-                    {h.kisaAd} ayrıntıları
+                  <Link href={hizmetYolu(h.adres)} className={dugmeSinifi.dolu}>
+                    {h.adres === "qr-menu" ? "QR menüyü deneyin" : `${h.kisaAd} ayrıntıları`}
                   </Link>
                 </div>
               </div>

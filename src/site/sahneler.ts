@@ -1,4 +1,4 @@
-import type { HizmetKodu, PaketKodu } from "./icerik";
+import type { Hizmet, HizmetKodu, PaketKodu } from "./icerik";
 
 /** Fanusta duran gerçek iş: ekran görüntüleri yayındaki sitelerden (25 Aralık 2026), çizim scripts/cam. */
 export type Sahne = {
@@ -8,8 +8,8 @@ export type Sahne = {
   adres: string;
   /** Görselin yazılı karşılığı */
   alt: string;
-  /** Gösterilen işin paketi: ana sayfada altında bu paketin fiyatı yazar */
-  paket: PaketKodu;
+  /** Gösterilen işin paketi: ana sayfada altında bu paketin fiyatı yazar (QR menüde kendi ürününün fiyatı) */
+  paket?: PaketKodu;
 };
 
 export const SAHNELER: Record<HizmetKodu, Sahne> = {
@@ -27,7 +27,6 @@ export const SAHNELER: Record<HizmetKodu, Sahne> = {
   },
   qrmenu: {
     is: "menu.emrepide.com.tr",
-    paket: "qr-menu",
     adres: "https://menu.emrepide.com.tr",
     alt: "Cam fanusun içinde Emre Pide'nin QR menüsü: telefonda fiyatlı pide listesi, arkada restoranın sitesi, önde menüyü açan QR kod",
   },
@@ -58,7 +57,7 @@ export type SayfaSahnesi = {
   bilgiler: { ad: string; deger: string }[];
 };
 
-export const SAYFA_SAHNELERI: Record<HizmetKodu, SayfaSahnesi> = {
+export const SAYFA_SAHNELERI: Record<Hizmet["kod"], SayfaSahnesi> = {
   eticaret: {
     sol: [["Uyurken", "de satan"]],
     sag: [["mağaza."]],
@@ -77,16 +76,6 @@ export const SAYFA_SAHNELERI: Record<HizmetKodu, SayfaSahnesi> = {
     bilgiler: [
       { ad: "Hazır tema", deger: "Yok" },
       { ad: "Tam pakette", deger: "Panel ve çok dil" },
-    ],
-  },
-  qrmenu: {
-    sol: [["Masadaki", "kod,"]],
-    sag: [["telefondaki", "menü."]],
-    harf: 5.55,
-    harfDar: 8.95,
-    bilgiler: [
-      { ad: "Uygulama indirme", deger: "Gerekmez" },
-      { ad: "Fiyat değişince", deger: "Kod aynı kalır" },
     ],
   },
   otomasyon: {

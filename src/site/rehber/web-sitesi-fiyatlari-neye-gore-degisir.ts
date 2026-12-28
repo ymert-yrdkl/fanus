@@ -2,6 +2,7 @@ import type { RehberYazisi } from "./turler";
 
 // Fiyatlar, paket içerikleri ve yenilemenin kapsamı: src/site/icerik.ts › PAKETLER, YENILEMEYE_DAHIL (KDV hariç).
 // Pakete teklifle eklenen işler (ölçüyle arama, tasarım ekranı): src/site/isler/*.ts › benzer
+// QR menü fiyatı: icerik.ts › QR_MENU (ayrı ürün, KDV dahil)
 // Dış bilgilerin kaynakları (hepsi 25 Aralık 2026'da okundu):
 // - Her sayfanın içeriğini anlatan ayrı bir başlığı olmalı: developers.google.com/search/docs/appearance/title-link?hl=tr
 // - Sayfanın dil sürümleri Google'a bildirilir: developers.google.com/search/docs/specialty/international/localized-versions?hl=tr
@@ -25,7 +26,7 @@ const yazi: RehberYazisi = {
   kisaCevap:
     "Web sitesinin fiyatını kapsamı belirler: sayfa sayısı, yönetim paneli, sitede satış yapılıp yapılmayacağı, dil sayısı ve içeriği kimin hazırlayacağı. Bizde tek sayfa site ₺9.999 +KDV, çok sayfalı kurumsal site ₺45.000 +KDV, e-ticaret sitesi ₺65.000 +KDV. Yıllık yenileme üçünde de ₺2.399 +KDV.",
   tarih: "2026-10-26",
-  guncelleme: "2026-12-25",
+  guncelleme: "2026-12-28",
   okumaDakika: 5,
   ilgiliHizmet: "kurumsal-site",
   ilgiliIs: "emrepide",
@@ -58,7 +59,12 @@ const yazi: RehberYazisi = {
             "₺2.399 +KDV",
             "Ürününü kendi sitesinden satacak işletme",
           ],
-          ["[QR menü](/hizmetler/qr-menu)", "₺9.999 +KDV'den başlar", "₺2.399 +KDV", "Restoran, kafe ve pastane"],
+          [
+            "[QR menü](https://menu.fanussoft.com)",
+            "₺2.990, KDV dahil",
+            "₺2.990, KDV dahil",
+            "Restoran, kafe ve pastane",
+          ],
           [
             "[Özel yazılım](/hizmetler/ozel-yazilim), [mobil uygulama](/hizmetler/mobil-uygulama)",
             "Teklifle",
@@ -113,7 +119,6 @@ const yazi: RehberYazisi = {
           ["Sepet ve kartla ödeme", "Evet", "E-ticaret paketinde var"],
           ["Pazaryeri, muhasebe ya da ERP bağlantısı", "Evet", "Ayrıca kurulur, yazılı teklifle"],
           ["Pakette olmayan işlev: ölçüyle arama, tasarım ekranı", "Evet", "Yazılı teklifle eklenir"],
-          ["QR menüde dil, şube ya da masadan sipariş", "Evet", "Başlangıç fiyatı kapsama göre artar"],
           ["Tam pakette ikinci, üçüncü dil", "Hayır", "Pakete dahil; çeviriyi kimin yapacağı teklifte yazılır"],
           ["Tam pakette yeni blog yazısı, haber, referans", "Hayır", "Panelden siz eklersiniz"],
           ["Mağazaya yeni ürün ve kategori", "Hayır", "Panelden siz eklersiniz, sınır yok"],
@@ -127,7 +132,7 @@ const yazi: RehberYazisi = {
       paragraflar: [
         "Yayındaki bir site için her yıl iki şey ödenir: alan adı (sitenizin adresi) ve siteyi yayında tutan bakım.",
         "Alan adının ücreti kayıt kuruluşuna (alan adını satan firma) ödenir; uzantıya ve firmaya göre değişir. İlk yıl indirimli olabilir, bu yüzden yenileme fiyatını da sorun. Bu ücretin teklife dahil olup olmadığı yazılı olsun.",
-        "Bakım, site yayında kaldıkça sürer. Bizde bunun karşılığı yıllık yenilemedir; tek sayfa, tam paket, e-ticaret ve QR menüde aynıdır: ₺2.399 +KDV. Yenileme şunları kapsar:",
+        "Bakım, site yayında kaldıkça sürer. Bizde bunun karşılığı yıllık yenilemedir; tek sayfa, tam paket ve e-ticarette aynıdır: ₺2.399 +KDV. Yenileme şunları kapsar:",
       ],
       maddeler: [
         "Sunucu (sitenin çalıştığı bilgisayar) ve trafik",

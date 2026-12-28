@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, WhatsappLogo } from "@phosphor-icons/react/dist/ssr";
 import { SITE, whatsappBaglantisi } from "@/site/ayarlar";
-import { fiyatYaz, HIZMETLER, KDV_EKI, PAKETLER, REFERANSLAR, type HizmetKodu } from "@/site/icerik";
+import { fiyatYaz, HIZMETLER, hizmetYolu, KDV_EKI, PAKETLER, REFERANSLAR, type HizmetKodu } from "@/site/icerik";
 import { SAYFALAR } from "@/site/menu";
 import { REHBER } from "@/site/rehber";
 import { SAHNELER } from "@/site/sahneler";
@@ -63,7 +63,7 @@ export function HizmetPaneli() {
     <ul>
       {HIZMETLER.map((h) => (
         <li key={h.kod}>
-          <MenuBaglantisi adres={`/hizmetler/${h.adres}`}>
+          <MenuBaglantisi adres={hizmetYolu(h.adres)}>
             <HizmetFanusu kod={h.kod} boyut="min(24vw, 29rem)" />
             <span className="ust-panel-yazi">
               <b className="baslik-4">{h.kisaAd}</b>
@@ -98,7 +98,7 @@ export function MenuPenceresi() {
       <ul className="menu-hizmetler">
         {HIZMETLER.map((h) => (
           <li key={h.kod}>
-            <MenuBaglantisi adres={`/hizmetler/${h.adres}`} className="menu-hizmet">
+            <MenuBaglantisi adres={hizmetYolu(h.adres)} className="menu-hizmet">
               <HizmetFanusu kod={h.kod} boyut="6.5rem" />
               <b>{h.kisaAd}</b>
               <EnDusukFiyat adres={h.adres} />

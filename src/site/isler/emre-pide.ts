@@ -59,17 +59,17 @@ const sayfa: IsSayfasi = {
   benzer: {
     baslik: "Restoranınız varsa",
     metin:
-      "Yalnız masadaki menü için QR menü paketi yeter. Salonunuzu anlatan ayrı bir site de istiyorsanız kurumsal site eklenir; ikisi birbirine bağlanır.",
-    paket: "qr-menu",
-    hizmet: "qr-menu",
+      "Yalnız masadaki menü yetiyorsa [menu.fanussoft.com](https://menu.fanussoft.com) adresinde kendiniz kurarsınız. Salonunuzu anlatan ayrı bir site de istiyorsanız onu biz yaparız; ikisi birbirine bağlanır.",
+    paket: "kurumsal",
+    hizmet: "kurumsal-site",
     satirlar: [
-      ["Kategorili menü, fotoğraf, porsiyona göre fiyat", "QR menü paketinde"],
-      ["Masalar için baskıya hazır QR kod", "QR menü paketinde"],
-      ["Arama ve WhatsApp sipariş düğmeleri", "QR menü paketinde"],
+      ["Kategorili menü, fotoğraf, porsiyona göre fiyat", "QR menüde"],
+      ["Masalar için baskıya hazır QR kod", "QR menüde"],
+      ["Arama ve WhatsApp düğmeleri", "QR menüde"],
       ["Ayrı restoran sitesi, lezzetler ve blog", "Kurumsal tam pakette"],
     ],
   },
-  rehber: ["qr-menu-zorunlu-mu", "qr-menu-nedir-nasil-calisir"],
+  rehber: ["tek-sayfa-mi-kurumsal-site-mi", "web-sitesi-yaptirirken-dikkat-edilecekler"],
 };
 
 export default sayfa;

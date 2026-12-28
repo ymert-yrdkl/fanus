@@ -2,7 +2,16 @@
 // (llmstxt.org biçimi). Bütün bilgi src/site'tan okunur; sitede ne yazıyorsa burada da o yazar.
 
 import { SITE } from "@/site/ayarlar";
-import { fiyatYaz, HIZMETLER, PAKETLER, REFERANSLAR, YENILEMEYE_DAHIL, YILLIK_YENILEME } from "@/site/icerik";
+import {
+  fiyatYaz,
+  HIZMETLER,
+  hizmetYolu,
+  PAKETLER,
+  QR_MENU,
+  REFERANSLAR,
+  YENILEMEYE_DAHIL,
+  YILLIK_YENILEME,
+} from "@/site/icerik";
 import { MARKA, tamAdres } from "@/site/seo";
 import { IS_SAYFALARI } from "@/site/isler";
 import { REHBER } from "@/site/rehber";
@@ -22,12 +31,13 @@ export function GET() {
     "",
     "## Hizmetler",
     "",
-    ...HIZMETLER.map((h) => `- [${h.ad}](${tamAdres(`/hizmetler/${h.adres}`)}): ${h.seoAciklamasi}`),
+    ...HIZMETLER.map((h) => `- [${h.ad}](${tamAdres(hizmetYolu(h.adres))}): ${h.metin}`),
     "",
     "## Paketler ve fiyatlar",
     "",
     ...PAKETLER.map((p) => `- ${p.ad}: ${paketFiyati(p.fiyat, p.baslangic)}. ${p.ozet}`),
     `- Yıllık yenileme: ${fiyatYaz(YILLIK_YENILEME)} (+KDV). Dahil olanlar: ${YENILEMEYE_DAHIL.join("; ")}.`,
+    `- QR menü (${QR_MENU.site}): müşterinin kendi kurduğu ayrı ürün, yılda ${fiyatYaz(QR_MENU.yillik)}'dan başlar (KDV dahil), 5 gün ücretsiz deneme.`,
     `- Bütün paketler: ${tamAdres("/fiyatlar")}`,
     "",
     "## Yayındaki işler",
@@ -48,7 +58,7 @@ export function GET() {
     `- [Hizmetler](${tamAdres("/hizmetler")}): her hizmetin canlı örneği`,
     `- [Fiyatlar](${tamAdres("/fiyatlar")})`,
     `- [İşler](${tamAdres("/isler")}): yayındaki siteler ve uygulamalar`,
-    `- [Rehber](${tamAdres("/rehber")}): web sitesi, e-ticaret, QR menü, mobil uygulama ve özel yazılım üzerine yazılar`,
+    `- [Rehber](${tamAdres("/rehber")}): web sitesi, e-ticaret, mobil uygulama ve özel yazılım üzerine yazılar`,
     `- [İletişim ve teklif](${tamAdres("/iletisim")})`,
     "",
     "## İletişim",

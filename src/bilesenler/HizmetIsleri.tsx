@@ -1,17 +1,16 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
-import { REFERANSLAR, type Hizmet, type HizmetKodu } from "@/site/icerik";
+import { REFERANSLAR, type Hizmet } from "@/site/icerik";
 import { SAHNELER } from "@/site/sahneler";
-import CanliMenu from "./CanliMenu";
 import EkranGorseli from "./EkranGorseli";
 import IsKutusu from "./IsKutusu";
 
 const isBul = (kod: string) => REFERANSLAR.find((r) => r.kod === kod)!;
 
-/** Hizmet sayfasında o hizmetin yayındaki işleri. QR menüde işin kendisi sayfada çalışır. */
+/** Hizmet sayfasında o hizmetin yayındaki işleri. */
 const ISLER: Record<
-  HizmetKodu,
+  Hizmet["kod"],
   { baslik: string; metin: string; icerik: ReactNode; bag?: { ad: string; adres: string } }
 > = {
   eticaret: {
@@ -32,12 +31,6 @@ const ISLER: Record<
         <IsKutusu is={isBul("ayyildizrobotics")} bicim="tam" className="is-ilk is-son lg:col-span-12" />
       </div>
     ),
-  },
-  qrmenu: {
-    baslik: "Masada okutulan gerçek menü.",
-    metin: "Emre Pide Salonu’nun müşterisi kodu okutuyor, menü telefonunda açılıyor.",
-    icerik: <CanliMenu />,
-    bag: { ad: "Emre Pide’nin sitesi ve menüsü", adres: "/isler/emre-pide" },
   },
   otomasyon: {
     baslik: "Bir mağazaya eklenen tasarım aracı.",

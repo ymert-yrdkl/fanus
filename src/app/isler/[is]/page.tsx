@@ -158,7 +158,9 @@ export default async function IsinSayfasi({ params }: PageProps<"/isler/[is]">) 
             <h2 id="benzer-baslik" className="baslik-1">
               {s.benzer.baslik}
             </h2>
-            <p className="on-yazi mt-6 max-w-[30em]">{s.benzer.metin}</p>
+            <p className="on-yazi mt-6 max-w-[30em]">
+              <Satir metin={s.benzer.metin} />
+            </p>
           </div>
           <div>
             <p className="font-semibold text-soluk">{paket.ad}</p>

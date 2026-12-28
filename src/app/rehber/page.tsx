@@ -8,7 +8,7 @@ import { jsonLd, sayfaMetasi, sayfaVerisi, tamAdres } from "@/site/seo";
 const SEO = {
   baslik: "Web Sitesi, E-ticaret ve Yazılım Rehberi",
   aciklama:
-    "E-ticaret sitesi kurmak, web sitesi fiyatları, QR menü, mobil uygulama ve özel yazılım üzerine sade yazılar: yaptırmadan önce bilinmesi gerekenler.",
+    "E-ticaret sitesi kurmak, web sitesi fiyatları, mobil uygulama ve özel yazılım üzerine sade yazılar: yaptırmadan önce bilinmesi gerekenler.",
   yol: "/rehber",
 };
 

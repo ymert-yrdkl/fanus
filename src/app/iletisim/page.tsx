@@ -24,7 +24,7 @@ const ADRES =
 const SEO = {
   baslik: "İletişim ve Teklif Al",
   aciklama:
-    "Web sitesi, e-ticaret, QR menü, mobil uygulama ya da özel yazılım için teklif alın: isteğinizi seçin, hazırlanan mesajı WhatsApp'tan ya da e-postayla gönderin.",
+    "Web sitesi, e-ticaret, mobil uygulama ya da özel yazılım için teklif alın: isteğinizi seçin, hazırlanan mesajı WhatsApp'tan ya da e-postayla gönderin.",
   yol: "/iletisim",
 };
 

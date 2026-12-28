@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { HIZMETLER, REFERANSLAR } from "@/site/icerik";
+import { HIZMET_SAYFALARI, REFERANSLAR } from "@/site/icerik";
 import { IS_SAYFALARI } from "@/site/isler";
 import { REHBER } from "@/site/rehber";
 import { SAYFALARIN_GUNCELLENMESI, tamAdres } from "@/site/seo";
@@ -31,7 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const sayfalar: { yol: string; tarih: string; gorseller: string[] }[] = [
     { yol: "/", tarih: t, gorseller: [paylasimGorseli, ...referansGorselleri(butunIsler)] },
     { yol: "/hizmetler", tarih: t, gorseller: [] },
-    ...HIZMETLER.map((h) => ({
+    ...HIZMET_SAYFALARI.map((h) => ({
       yol: `/hizmetler/${h.adres}`,
       tarih: t,
       gorseller: [tamAdres(`/sahne/${h.kod}-1500.webp`), ...referansGorselleri(h.referanslar ?? [])],

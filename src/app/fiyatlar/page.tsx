@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Cagri from "@/bilesenler/Cagri";
+import EnDusukFiyat from "@/bilesenler/EnDusukFiyat";
 import PaketFiyati from "@/bilesenler/PaketFiyati";
 import PaketSatiri from "@/bilesenler/PaketSatiri";
 import RehberListesi from "@/bilesenler/RehberListesi";
@@ -10,9 +11,10 @@ import YenilemeBolumu from "@/bilesenler/YenilemeBolumu";
 import { SITE } from "@/site/ayarlar";
 import {
   fiyatYaz,
-  HIZMETLER,
+  HIZMET_SAYFALARI,
   kdvHaricYaz,
   PAKETLER,
+  QR_MENU,
   paketBul,
   SSS,
   YILLIK_YENILEME,
@@ -27,7 +29,7 @@ export const revalidate = 86400;
 const fiyat = (kod: PaketKodu) => fiyatYaz(paketBul(kod).fiyat ?? 0);
 const seoYaz = () => ({
   baslik: `Web Sitesi Fiyatları ${new Date().getFullYear()}: Kurumsal ve E-ticaret`,
-  aciklama: `Tek sayfa site ${fiyat("tek-sayfa")}, kurumsal site ${fiyat("kurumsal")}, e-ticaret ${fiyat("e-ticaret")}, QR menü ${fiyat("qr-menu")}'dan (+KDV). Her paketin içeriği ve yıllık yenileme bir arada.`,
+  aciklama: `Tek sayfa site ${fiyat("tek-sayfa")}, kurumsal site ${fiyat("kurumsal")}, e-ticaret ${fiyat("e-ticaret")} (+KDV). Her paketin içeriği ve yıllık yenileme bir arada.`,
   yol: "/fiyatlar",
 });
 
@@ -40,7 +42,6 @@ const KISA_ADLAR: Record<PaketKodu, string> = {
   "tek-sayfa": "Tek sayfa site",
   kurumsal: "Kurumsal site",
   "e-ticaret": "E-ticaret sitesi",
-  "qr-menu": "QR menü",
   otomasyon: "Özel yazılım",
   mobil: "Mobil uygulama",
 };
@@ -58,10 +59,10 @@ const SORULAR = [
   "Fiyatlar neye göre belirleniyor?",
   "Yıllık yenileme ne demek?",
   "Tek sayfayla başlayıp sonra büyütebilir miyim?",
-  "QR menü fiyatı neden ₺9.999'dan başlıyor?",
+  "QR menüyü nasıl alırım?",
   "Özel yazılımın fiyatı neden yazmıyor?",
   "Bir site ne kadar sürede hazır olur?",
-].map((soru) => [...SSS, ...HIZMETLER.flatMap((h) => h.sss)].find((s) => s.soru === soru)!);
+].map((soru) => [...SSS, ...HIZMET_SAYFALARI.flatMap((h) => h.sss)].find((s) => s.soru === soru)!);
 
 const YAZILAR = ["web-sitesi-fiyatlari-neye-gore-degisir", "tek-sayfa-mi-kurumsal-site-mi"].map((adres) =>
   REHBER.find((y) => y.adres === adres)!,
@@ -89,6 +90,15 @@ export default function FiyatlarSayfasi() {
     })),
   };
   const yapilandirilmisVeri = { "@context": "https://schema.org", "@graph": [sayfaVerisi(seoYaz()), katalog] };
+  // QR menü ayrı ürün: hücresi dördüncü sırada, kendi sitesine gider
+  const qrMenuHucresi = (
+    <li key="qr-menu">
+      <a href={QR_MENU.site} className="sb-hucre">
+        <b className="baslik-4">QR menü</b>
+        <EnDusukFiyat adres="qr-menu" />
+      </a>
+    </li>
+  );
   const paketAdi = (kod: PaketKodu) => <a href={`#${kod}`}>{KISA_ADLAR[kod]}</a>;
 
   return (
@@ -99,7 +109,7 @@ export default function FiyatlarSayfasi() {
         iz={[{ ad: "Fiyatlar" }]}
         ustBaslik={`Web sitesi fiyatları ${new Date().getFullYear()}`}
         baslik="Fiyatı baştan söylüyoruz."
-        metin={`Her paketin içeriği bu sayfada. Site, mağaza ve QR menüde yayından sonra bize yılda bir yenileme ödersiniz: ${kdvHaricYaz(YILLIK_YENILEME)}.`}
+        metin={`Her paketin içeriği bu sayfada. Site ve mağazada yayından sonra bize yılda bir yenileme ödersiniz: ${kdvHaricYaz(YILLIK_YENILEME)}.`}
       >
         <ul className="sb-serit sb-serit-fiyat">
           {PAKETLER.map((p) => (
@@ -109,7 +119,7 @@ export default function FiyatlarSayfasi() {
                 <PaketFiyati {...p} />
               </a>
             </li>
-          ))}
+          )).toSpliced(3, 0, qrMenuHucresi)}
         </ul>
       </SayfaBasi>
 
@@ -123,13 +133,7 @@ export default function FiyatlarSayfasi() {
         <div className="mt-10 md:mt-16">
           <Tablo
             etiket="Paketlerin karşılaştırması"
-            darBasliklar={[
-              "",
-              KISA_ADLAR["tek-sayfa"],
-              KISA_ADLAR.kurumsal,
-              KISA_ADLAR["e-ticaret"],
-              KISA_ADLAR["qr-menu"],
-            ]}
+            darBasliklar={["", KISA_ADLAR["tek-sayfa"], KISA_ADLAR.kurumsal, KISA_ADLAR["e-ticaret"], "QR menü"]}
             basliklar={[
               <span key="konu" className="sr-only">
                 Konu
@@ -137,7 +141,9 @@ export default function FiyatlarSayfasi() {
               paketAdi("tek-sayfa"),
               paketAdi("kurumsal"),
               paketAdi("e-ticaret"),
-              paketAdi("qr-menu"),
+              <a key="qr-menu" href={QR_MENU.site}>
+                QR menü
+              </a>,
             ]}
             satirlar={[
               [
@@ -154,13 +160,14 @@ export default function FiyatlarSayfasi() {
                 "Arama ve WhatsApp düğmesi",
                 "Teklif ve iletişim formları",
                 "Kart, havale, kapıda ödeme",
-                "Telefonla ve WhatsApp’tan sipariş",
+                "Yok, siparişi garson alır",
               ],
               [
                 "Fiyat",
-                ...(["tek-sayfa", "kurumsal", "e-ticaret", "qr-menu"] as const).map((k) => (
+                ...(["tek-sayfa", "kurumsal", "e-ticaret"] as const).map((k) => (
                   <PaketFiyati key={k} {...paketBul(k)} />
                 )),
+                <EnDusukFiyat key="qr-menu" adres="qr-menu" />,
               ],
             ]}
           />

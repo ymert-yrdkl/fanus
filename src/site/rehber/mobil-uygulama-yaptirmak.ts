@@ -55,7 +55,7 @@ const yazi: RehberYazisi = {
       baslik: "Önce karar: uygulama mı, site mi?",
       paragraflar: [
         "Mobil uygulama, App Store ya da Google Play'den indirilip telefona kurulan yazılımdır. Mobil uyumlu bir site ise her telefonun tarayıcısında açılır ve kurulum istemez. Site de bildirim gönderebilir, ama iPhone'da bunun için kullanıcının siteyi önce ana ekranına eklemesi gerekir.",
-        "Ziyaretçi sizi bir kez bulup ürünlerinize bakacak, teklif isteyecek ya da sipariş verecekse siteyle başlayın; mağazadan indirme adımı araya girmez. Restoranda menü göstermek için de uygulama gerekmez: [QR menü](/rehber/qr-menu-nedir-nasil-calisir) telefonun tarayıcısında açılır. Siteye karar verirseniz sıradaki soru [tek sayfa mı, kurumsal site mi](/rehber/tek-sayfa-mi-kurumsal-site-mi) olur; hangisinin ne kadar tuttuğunu [web sitesi fiyatları yazısı](/rehber/web-sitesi-fiyatlari-neye-gore-degisir) gösteriyor.",
+        "Ziyaretçi sizi bir kez bulup ürünlerinize bakacak, teklif isteyecek ya da sipariş verecekse siteyle başlayın; mağazadan indirme adımı araya girmez. Restoranda menü göstermek için de uygulama gerekmez: [QR menü](https://menu.fanussoft.com) telefonun tarayıcısında açılır. Siteye karar verirseniz sıradaki soru [tek sayfa mı, kurumsal site mi](/rehber/tek-sayfa-mi-kurumsal-site-mi) olur; hangisinin ne kadar tuttuğunu [web sitesi fiyatları yazısı](/rehber/web-sitesi-fiyatlari-neye-gore-degisir) gösteriyor.",
         "Uygulama, kullanıcının sık sık döndüğü işler içindir. Müşteriniz onu ayda kaç kez açacak, önce bunu sorun. Şu durumlarda uygulama doğru seçimdir:",
       ],
       maddeler: [

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Hizmet } from "@/site/icerik";
+import { hizmetYolu, type HizmetTanitimi } from "@/site/icerik";
 import AtesliFanus from "./AtesliFanus";
 import { dugmeSinifi } from "./dugme";
 import EnDusukFiyat from "./EnDusukFiyat";
@@ -30,7 +30,7 @@ export default function Cagri({
   /** Fanusta ateş yanmaz (404) */
   sonuk?: boolean;
   /** Altta duran öbür hizmetler (hizmet sayfası) */
-  hizmetler?: Hizmet[];
+  hizmetler?: HizmetTanitimi[];
   /** 404 sayfasında sahne sayfanın kendisidir: h1 */
   baslikSeviyesi?: "h1" | "h2";
 }) {
@@ -60,7 +60,7 @@ export default function Cagri({
       {hizmetler.length > 0 && (
         <ul className="sahne-serit" aria-label="Diğer hizmetler">
           {hizmetler.map((h) => (
-            <SahneHucresi key={h.kod} ad={h.ad} adres={`/hizmetler/${h.adres}`}>
+            <SahneHucresi key={h.kod} ad={h.ad} adres={hizmetYolu(h.adres)}>
               <EnDusukFiyat adres={h.adres} />
             </SahneHucresi>
           ))}

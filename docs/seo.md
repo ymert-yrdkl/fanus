@@ -29,7 +29,6 @@ sayfalarınınki `src/site/isler/<iş>.ts`.
 | `/hizmetler`                    | web tasarım ve yazılım hizmetleri                  | Web Tasarım ve Yazılım Hizmetleri                 |
 | `/hizmetler/e-ticaret`          | e-ticaret sitesi yaptırma, fiyatları               | E-ticaret Sitesi Yaptırma ve Fiyatı               |
 | `/hizmetler/kurumsal-site`      | kurumsal web sitesi yaptırma, fiyatları, paketleri | Kurumsal Web Sitesi Yaptırma ve Fiyatları         |
-| `/hizmetler/qr-menu`            | qr menü, qr menü fiyatları                         | QR Menü Sistemi ve Fiyatları: Restoran ve Kafe    |
 | `/hizmetler/ozel-yazilim`       | yazılım yaptırmak, özel yazılım, otomasyon         | Özel Yazılım Yaptırma ve İş Otomasyonu            |
 | `/hizmetler/mobil-uygulama`     | mobil uygulama yaptırma                            | Mobil Uygulama Yaptırma: iOS ve Android           |
 | `/fiyatlar`                     | web sitesi fiyatları (yıl)                         | Web Sitesi Fiyatları (yıl): Kurumsal ve E-ticaret |
@@ -62,7 +61,7 @@ Kurallar:
   sitesi nedir, kimler yaptırmalı?" gibi bir soru ve ilk cümlesinde cevap veren iki paragraf. Google ve yapay zekâ
   aramaları sayfanın başındaki, kendi başına anlaşılan bu tür bölümleri alıntılar. Her hizmette 5 soru-cevap;
   bölüm başlıklarında hizmetin adı ("Kurumsal web sitesi fiyatları.").
-- **Rehber** (`/rehber`, `src/site/rehber/`, her yazı ayrı dosya): 11 yazı. 25 Aralık 2026'da beşi eklendi (QR menü
+- **Rehber** (`/rehber`, `src/site/rehber/`, her yazı ayrı dosya): 9 yazı (28 Aralık 2026'da iki QR menü yazısı menu.fanussoft.com'a yönlendi). 25 Aralık 2026'da beşi eklendi (QR menü
   zorunlu mu, e-ticaret sitesi maliyeti, üretici firma sitesi, yaptırırken dikkat edilecekler, site yenileme), altı
   eskisi güçlendirildi: her yazı başlıktaki soruya cevap veren "Kısa cevap" kutusuyla açılır, tablo ve gerçek
   işlerden ekran görüntüsü taşır, sonunda bir hizmete ve bir işe bağlanır. Yasal bilgiler resmî kaynaklı; kaynak

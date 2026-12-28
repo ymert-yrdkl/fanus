@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { HIZMETLER, paketBul } from "@/site/icerik";
+import { HIZMETLER, hizmetYolu, paketBul } from "@/site/icerik";
 import { SAHNELER } from "@/site/sahneler";
 import { dugmeSinifi } from "./dugme";
+import EnDusukFiyat from "./EnDusukFiyat";
 import PaketFiyati from "./PaketFiyati";
 import SahneListesi from "./SahneListesi";
 
@@ -47,13 +48,16 @@ export default function AnaSahne() {
         </div>
       </div>
       <SahneListesi
-        ogeler={HIZMETLER.map((h) => ({
-          ...SAHNELER[h.kod],
-          kod: h.kod,
-          ad: h.kisaAd,
-          sayfa: `/hizmetler/${h.adres}`,
-          fiyat: <PaketFiyati {...paketBul(SAHNELER[h.kod].paket)} />,
-        }))}
+        ogeler={HIZMETLER.map((h) => {
+          const { paket, ...sahne } = SAHNELER[h.kod];
+          return {
+            ...sahne,
+            kod: h.kod,
+            ad: h.kisaAd,
+            sayfa: hizmetYolu(h.adres),
+            fiyat: paket ? <PaketFiyati {...paketBul(paket)} /> : <EnDusukFiyat adres={h.adres} />,
+          };
+        })}
       />
     </section>
   );

@@ -270,6 +270,13 @@ dd {
 .fiyat-ek + .kdv {
   margin-left: 0.35em;
 }
+/* QR menü fiyatının ikinci eki: dar hücrede alt satıra geçince sola yaslanır */
+.kdv-dahil {
+  margin-left: 0;
+}
+.fiyat-yillik {
+  white-space: normal;
+}
 
 /* ------------------------------------------------------------------ Düğme (sınıf adları: src/bilesenler/dugme.ts) */
 .dugme {

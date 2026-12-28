@@ -14,7 +14,6 @@ const MESAJ_ADLARI: Record<PaketKodu, string> = {
   "tek-sayfa": "tek sayfa kurumsal site",
   kurumsal: "tam paket kurumsal site",
   "e-ticaret": "e-ticaret sitesi",
-  "qr-menu": "QR menü",
   otomasyon: "özel yazılım ve otomasyon",
   mobil: "mobil uygulama",
 };

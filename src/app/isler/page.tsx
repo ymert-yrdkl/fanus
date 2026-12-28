@@ -8,7 +8,7 @@ import { UcEkran } from "@/bilesenler/IsKutusu";
 import Satir from "@/bilesenler/Satir";
 import SayfaBasi from "@/bilesenler/SayfaBasi";
 import { dugmeSinifi } from "@/bilesenler/dugme";
-import { HIZMETLER, REFERANSLAR } from "@/site/icerik";
+import { HIZMETLER, hizmetYolu, REFERANSLAR } from "@/site/icerik";
 import { IS_SAYFALARI } from "@/site/isler";
 import { jsonLd, sayfaMetasi, sayfaVerisi } from "@/site/seo";
 
@@ -116,7 +116,7 @@ export default function IslerSayfasi() {
                     Nasıl çalışıyor?
                   </Link>
                 )}
-                <Link href={`/hizmetler/${hizmet.adres}`} className="bag inline-flex min-h-11 items-center">
+                <Link href={hizmetYolu(hizmet.adres)} className="bag inline-flex min-h-11 items-center">
                   {hizmet.ad} hizmeti
                 </Link>
               </div>

@@ -18,11 +18,11 @@ function bolunmez(metin: string) {
 
 /** İçerik dosyalarındaki düz metni basar; "[bağlantı metni](/yol)" parçalarını site içi bağlantıya çevirir. */
 export default function Satir({ metin }: { metin: string }) {
-  const parcalar = metin.split(/(\[[^\]]+\]\(\/[^)]*\))/g);
+  const parcalar = metin.split(/(\[[^\]]+\]\((?:\/|https:)[^)]*\))/g);
   return (
     <>
       {parcalar.map((parca, i) => {
-        const eslesme = parca.match(/^\[([^\]]+)\]\((\/[^)]*)\)$/);
+        const eslesme = parca.match(/^\[([^\]]+)\]\(((?:\/|https:)[^)]*)\)$/);
         if (!eslesme) return <Fragment key={i}>{bolunmez(parca)}</Fragment>;
         return (
           <Link key={i} href={eslesme[2]!}>

@@ -41,8 +41,8 @@ const yazi: RehberYazisi = {
           ["Tek bir ürünü ya da etkinliği tanıtacaksınız", "Tek sayfa", "Bütün bilgi tek bağlantıda durur"],
           [
             "Kafe, pastane ya da restoran işletiyorsunuz",
-            "Tek sayfa ve [QR menü](/rehber/qr-menu-nedir-nasil-calisir)",
-            "Menü ayrı durur, fiyatı panelden değişir",
+            "Tek sayfa ve [QR menü](https://menu.fanussoft.com)",
+            "Menü ayrı durur, fiyatı telefondan değişir",
           ],
           ["Her hizmetiniz Google'da ayrı aranıyor", "Tam paket", "Her hizmetin kendi sayfası olur"],
           ["Kataloğunuz ya da teknik tablolarınız var", "Tam paket", "Her ürün grubu ayrı sayfa ister"],

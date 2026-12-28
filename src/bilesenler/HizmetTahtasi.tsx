@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
-import { HIZMETLER, YILLIK_YENILEME } from "@/site/icerik";
+import { HIZMETLER, hizmetYolu, YILLIK_YENILEME } from "@/site/icerik";
 import EnDusukFiyat from "./EnDusukFiyat";
 import PaketFiyati from "./PaketFiyati";
 import Satir from "./Satir";
@@ -24,7 +24,7 @@ export default function HizmetTahtasi() {
         {HIZMETLER.map((h) => (
           <li key={h.kod} className="tahta-kutu">
             <h3 className="baslik-3 pr-10">
-              <Link href={`/hizmetler/${h.adres}`} className="kutu-bag">
+              <Link href={hizmetYolu(h.adres)} className="kutu-bag">
                 {h.ad}
               </Link>
             </h3>
@@ -51,7 +51,7 @@ export default function HizmetTahtasi() {
           <p className="tahta-fiyat">
             <PaketFiyati fiyat={YILLIK_YENILEME} />
           </p>
-          <p className="tahta-not">Yılda bir; site, mağaza ve QR menüde aynı</p>
+          <p className="tahta-not">Yılda bir; site ve mağazada aynı</p>
           <ArrowUpRight size={24} weight="bold" aria-hidden="true" className="tahta-ok" />
         </li>
       </ul>

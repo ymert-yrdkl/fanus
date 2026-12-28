@@ -2,14 +2,26 @@
 // sayı ya da iddia eklerken kaynağını bu dosyaya not düşün. Fiyatlar Yusuf'tan (20 Ekim 2026).
 
 export type HizmetKodu = "eticaret" | "kurumsal" | "otomasyon" | "qrmenu" | "mobil";
-export type HizmetAdresi = "e-ticaret" | "kurumsal-site" | "qr-menu" | "ozel-yazilim" | "mobil-uygulama";
-export type PaketKodu = "tek-sayfa" | "kurumsal" | "e-ticaret" | "qr-menu" | "otomasyon" | "mobil";
+export type HizmetAdresi = "e-ticaret" | "kurumsal-site" | "ozel-yazilim" | "mobil-uygulama";
+export type PaketKodu = "tek-sayfa" | "kurumsal" | "e-ticaret" | "otomasyon" | "mobil";
+
+/**
+ * QR menü ayrı bir ürün: müşteri kendi kurar, kendi öder (Yusuf, 28 Aralık 2026: "Hepsini yönlendir"). Bu sitede sayfası
+ * ve paketi yok, bütün bağlantılar oraya gider. Fiyat KDV DAHİL; kaynağı qr-menu deposu › src/site/paketler.ts.
+ */
+export const QR_MENU = { site: "https://menu.fanussoft.com", yillik: 2990 };
 
 export type OzellikGrubu = { baslik: string; maddeler: string[] };
 export type Soru = { soru: string; cevap: string };
 
-export type Hizmet = {
+/** Listelerde (ilk ekran, menü, fiyat tahtası, altbilgi) görünen hizmet: kendi sayfası olanlar ve QR menü */
+export type HizmetTanitimi = Pick<Hizmet, "ad" | "kisaAd" | "metin" | "maddeler" | "fiyatNotu"> & {
   kod: HizmetKodu;
+  adres: HizmetAdresi | "qr-menu";
+};
+
+export type Hizmet = {
+  kod: Exclude<HizmetKodu, "qrmenu">;
   /** Sayfa adresi: /hizmetler/<adres> */
   adres: HizmetAdresi;
   ad: string;
@@ -132,28 +144,6 @@ export const PAKETLER: Paket[] = [
     },
   },
   {
-    kod: "qr-menu",
-    ad: "QR menü",
-    hizmet: "qr-menu",
-    fiyat: 9999,
-    baslangic: true,
-    yenileme: YILLIK_YENILEME,
-    ozet: "Restoran, kafe ve pastaneler için masadan okutulan dijital menü; fiyatları panelden anında değiştirirsiniz.",
-    maddeler: [
-      "Sınırsız ürün ve kategori",
-      "Ürün fotoğrafları ve açıklamaları",
-      "Porsiyona göre fiyat (1 porsiyon, 1,5 porsiyon gibi)",
-      "Panelden anında fiyat ve ürün güncelleme",
-      "Masalar için baskıya hazır QR kodlar",
-      "Arama ve WhatsApp sipariş düğmeleri",
-      "İşletmenizin logosu ve renkleri",
-    ],
-    disinda: {
-      baslik: "Fiyatı artıranlar",
-      maddeler: ["Birden çok dil", "Birden çok şube", "Masadan sipariş alma"],
-    },
-  },
-  {
     kod: "otomasyon",
     ad: "Özel yazılım ve otomasyon",
     hizmet: "ozel-yazilim",
@@ -231,7 +221,8 @@ const paketFiyati = (kod: PaketKodu) => kdvHaricYaz(paketBul(kod).fiyat!, paketB
 // - Google'ın tarama süresi ("birkaç günden birkaç haftaya"): developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl
 // - Apple Developer Program yıllık 99 USD: developer.apple.com/support/enrollment
 // - Google Play tek seferlik 25 USD kayıt ücreti: support.google.com/googleplay/android-developer/answer/6112435
-export const HIZMETLER: Hizmet[] = [
+/** Bu sitede kendi sayfası olan hizmetler */
+export const HIZMET_SAYFALARI: Hizmet[] = [
   {
     kod: "eticaret",
     adres: "e-ticaret",
@@ -422,94 +413,6 @@ export const HIZMETLER: Hizmet[] = [
         soru: "Site yayına girince Google'da ne zaman görünür?",
         cevap:
           "Yayından sonra site haritası Search Console'a gönderilir. Google'a göre taramanın tamamlanması birkaç günden birkaç haftaya kadar sürebilir. Sıralama ise rekabete, içeriğe ve sitenin geçmişine bağlıdır; hiç kimse belirli bir sırayı garanti edemez.",
-      },
-    ],
-  },
-  {
-    kod: "qrmenu",
-    adres: "qr-menu",
-    ad: "QR menü",
-    kisaAd: "QR menü",
-    baslik: "Masadaki kod, telefondaki menü.",
-    metin:
-      "Müşteri masadaki QR kodu okutur, menünüz telefonunda açılır. Fiyatı panelden değiştirirsiniz; menüyü yeniden bastırmanız gerekmez.",
-    maddeler: [
-      "Kategoriler, fotoğraflar ve porsiyonlar",
-      "Panelden anında fiyat güncelleme",
-      "Telefonla ve WhatsApp'tan sipariş",
-      "Birden çok dil (fiyatı artırır)",
-    ],
-    ustBaslik: "QR menü sistemi",
-    sayfaBasligi: "Masadaki kod, telefondaki menü.",
-    sayfaMetni:
-      "Restoran, kafe ve pastaneler için dijital menü. Müşteri okutur, menü açılır; fiyatı panelden değiştirirsiniz, kod aynı kalır.",
-    seoBasligi: "QR Menü Sistemi ve Fiyatları: Restoran ve Kafe",
-    seoAciklamasi: `Masadan okutulan dijital menü: kategoriler, fotoğraflar, porsiyon fiyatları, panelden anında güncelleme, baskıya hazır kodlar. Fiyatı: ${paketFiyati("qr-menu")}.`,
-    nedir: {
-      baslik: "QR menüyle masada ne değişir?",
-      paragraflar: [
-        "QR menü, müşterinin masadaki kodu telefonunun kamerasıyla okutup menünüzü tarayıcıda açtığı dijital menüdür; uygulama indirmek gerekmez. Fiyatı, fotoğrafı ya da tükenen ürünü panelden değiştirirsiniz; değişiklik aynı kodla açılan menüde hemen görünür, menüyü yeniden bastırmazsınız.",
-        "Restoran, kafe, pastane ve otel işletmeleri için logonuz ve renklerinizle kurulur; isterseniz birden çok dilde ve telefonla ya da WhatsApp'tan sipariş düğmesiyle. Masalar için kodlar baskıya hazır teslim edilir. Türkiye'nin her yerine uzaktan kurulur: ürün listenizi ve fotoğraflarınızı gönderirsiniz, menü bağlantıyla onayınıza gelir.",
-      ],
-    },
-    kimlerIcin: ["Restoranlar", "Kafeler", "Pastaneler", "Otel ve plaj işletmeleri"],
-    ozellikler: [
-      {
-        baslik: "Menü",
-        maddeler: [
-          "Kategoriler ve ürün sıralaması",
-          "Ürün fotoğrafları ve açıklamaları",
-          "Porsiyona göre fiyat",
-          "Günün önerisi ve tükendi işareti",
-        ],
-      },
-      {
-        baslik: "Panel",
-        maddeler: [
-          "Fiyatı anında değiştirme",
-          "Ürün ekleme, gizleme, sıralama",
-          "Telefondan da kullanılır",
-          "Kod değişmez, yeniden baskı yok",
-        ],
-      },
-      {
-        baslik: "Masada",
-        maddeler: [
-          "Baskıya hazır QR kodlar",
-          "İşletmenizin logosu ve renkleri",
-          "Arama ve WhatsApp sipariş düğmesi",
-          "Birden çok dil (fiyatı artırır)",
-        ],
-      },
-    ],
-    paketler: ["qr-menu"],
-    fiyatNotu: "Sınırsız ürün. Dil, şube ve masadan sipariş artırır",
-    okumalar: ["qr-menu-zorunlu-mu", "qr-menu-nedir-nasil-calisir"],
-    referanslar: ["emrepide", "nfcqrkartim"],
-    sss: [
-      {
-        soru: "Fiyatı değiştirince QR kodu yeniden bastırmam gerekir mi?",
-        cevap:
-          "Hayır. Kod menünün adresini taşır; panelden değiştirdiğiniz fiyat aynı kodla açılan menüde hemen görünür.",
-      },
-      {
-        soru: "QR menü fiyatı neden ₺9.999'dan başlıyor?",
-        cevap:
-          "Başlangıç fiyatı tek şube ve tek dilde bir menü içindir; ürün sayısında sınır yoktur. Birden çok dil, birden çok şube ya da masadan sipariş istenince fiyat artar; tutarı işe başlamadan yazılı söyleriz.",
-      },
-      {
-        soru: "Müşterinin uygulama indirmesi gerekir mi?",
-        cevap: "Hayır. Telefonun kamerasıyla okutmak yeterli; menü tarayıcıda açılır.",
-      },
-      {
-        soru: "QR menü varken basılı fiyat listesi de gerekir mi?",
-        cevap:
-          "Evet. Fiyat Etiketi Yönetmeliği'ne göre lokanta, restoran, kafe ve pastanelerde giriş kapısına fiyat listesi konur. Masalardaki liste karekodla gösterilebilir, ama müşteri isterse listeyi ayrıca vermeniz gerekir. Ayrıntılar ve kaynaklar [QR menü zorunlu mu?](/rehber/qr-menu-zorunlu-mu) yazısında.",
-      },
-      {
-        soru: "Menü birden çok dilde olur mu?",
-        cevap:
-          "Olur. Ürün adları ve açıklamaları istediğiniz dillerde girilir, müşteri menüde dilini seçer. Çok dilli menüde fiyat, dil sayısına göre başlangıç fiyatının üstüne çıkar.",
       },
     ],
   },
@@ -708,7 +611,35 @@ export const HIZMETLER: Hizmet[] = [
 export const duzMetin = (metin: string) => metin.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1");
 
 export function hizmetBul(adres: string) {
-  return HIZMETLER.find((h) => h.adres === adres);
+  return HIZMET_SAYFALARI.find((h) => h.adres === adres);
+}
+
+const QR_MENU_TANITIMI: HizmetTanitimi = {
+  kod: "qrmenu",
+  adres: "qr-menu",
+  ad: "QR menü",
+  kisaAd: "QR menü",
+  metin:
+    "Müşteri masadaki QR kodu okutur, menünüz telefonunda açılır. Menünüzü kendiniz kurar, fiyatı telefondan değiştirirsiniz; kod aynı kalır.",
+  maddeler: [
+    "Kategoriler, fotoğraflar, videolar ve porsiyonlar",
+    "Telefondan anında fiyat güncelleme",
+    "Kendi renginizle, baskıya hazır masa kartı",
+    "İçindekiler, alerjen ve kalori alanları",
+  ],
+  fiyatNotu: "5 gün ücretsiz deneme, kart bilgisi istenmez",
+};
+
+/** Bütün hizmetler, sitede göründükleri sırayla: QR menü üçüncü */
+export const HIZMETLER: HizmetTanitimi[] = [
+  ...HIZMET_SAYFALARI.slice(0, 2),
+  QR_MENU_TANITIMI,
+  ...HIZMET_SAYFALARI.slice(2),
+];
+
+/** Hizmetin sayfası; QR menüde ürünün kendi sitesi */
+export function hizmetYolu(adres: HizmetTanitimi["adres"]) {
+  return adres === "qr-menu" ? QR_MENU.site : `/hizmetler/${adres}`;
 }
 
 export type Referans = {
@@ -883,9 +814,8 @@ export const SSS = [
       "Tam paket kurumsal sitede, e-ticaret sitesinde ve QR menüde evet: metin, görsel, ürün ve fiyatları yönetim panelinden teknik bilgi gerekmeden değiştirirsiniz. Tek sayfa sitede panel yoktur; içeriği biz güncelleriz, küçük değişiklikler yıllık yenilemeye dahildir.",
   },
   {
-    soru: "QR menüdeki fiyatı değiştirince kodu yeniden bastırmak gerekir mi?",
-    cevap:
-      "Hayır. QR kod menünün adresini taşır; panelden değiştirdiğiniz fiyat aynı kodla açılan menüde hemen görünür.",
+    soru: "QR menüyü nasıl alırım?",
+    cevap: `Kendi sitesinden: [menu.fanussoft.com](${QR_MENU.site}). Menünüzü kendiniz kurar, 5 gün ücretsiz denersiniz; kart bilgisi istenmez. Sonrası yılda ${fiyatYaz(QR_MENU.yillik)}'dan başlar, KDV dahil.`,
   },
   {
     soru: "Türkiye'nin her yerinde çalışıyor musunuz?",

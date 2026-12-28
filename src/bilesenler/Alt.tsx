@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUp, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { SITE } from "@/site/ayarlar";
-import { HIZMETLER, REFERANSLAR } from "@/site/icerik";
+import { HIZMETLER, hizmetYolu, REFERANSLAR } from "@/site/icerik";
 import { SAYFALAR } from "@/site/menu";
 import { Logo } from "./Logo";
 import Telefon from "./Telefon";
@@ -45,7 +45,7 @@ export default function Alt() {
           <ul className="mt-2 max-md:columns-2 max-md:gap-x-6">
             {HIZMETLER.map((h) => (
               <li key={h.kod}>
-                <Link href={`/hizmetler/${h.adres}`} className={BAG}>
+                <Link href={hizmetYolu(h.adres)} className={BAG}>
                   {h.kisaAd}
                 </Link>
               </li>

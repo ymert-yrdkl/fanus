@@ -6,7 +6,7 @@
 
 import type { Metadata } from "next";
 import { SITE, uluslararasiNumara } from "./ayarlar";
-import { HIZMETLER, PAKETLER } from "./icerik";
+import { HIZMETLER, hizmetYolu, PAKETLER } from "./icerik";
 
 /** Aramada ve paylaşımda görünen marka adı. */
 export const MARKA = "fanussoft";
@@ -21,10 +21,10 @@ export const HIZMET_BOLGESI = { "@type": "Country", name: "Türkiye" };
  * Sayfaların içeriğinin son değiştiği gün (site haritasındaki lastmod). Google bu tarihi ancak doğruysa dikkate alır:
  * yalnız sayfa metni değişince güncellenir, her yayında değil. Rehber yazılarının kendi tarihi var.
  */
-export const SAYFALARIN_GUNCELLENMESI = "2026-12-25";
+export const SAYFALARIN_GUNCELLENMESI = "2026-12-28";
 
-/** Tam adres: "/hizmetler" → "https://fanussoft.com/hizmetler". */
-export const tamAdres = (yol: string) => `${SITE.adres}${yol === "/" ? "" : yol}`;
+/** Tam adres: "/hizmetler" → "https://fanussoft.com/hizmetler". Zaten tam olan (QR menünün sitesi) aynen kalır. */
+export const tamAdres = (yol: string) => (yol.startsWith("https://") ? yol : `${SITE.adres}${yol === "/" ? "" : yol}`);
 
 /**
  * Sayfanın başlığı, açıklaması, kanonik adresi ve paylaşım etiketleri (Open Graph, X).
@@ -121,7 +121,7 @@ export function cekirdekVeri() {
         name: "Hizmetler",
         itemListElement: HIZMETLER.map((h) => ({
           "@type": "Offer",
-          itemOffered: { "@type": "Service", name: h.ad, url: tamAdres(`/hizmetler/${h.adres}`) },
+          itemOffered: { "@type": "Service", name: h.ad, url: tamAdres(hizmetYolu(h.adres)) },
         })),
       },
     },

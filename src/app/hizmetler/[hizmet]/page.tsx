@@ -9,14 +9,14 @@ import RehberListesi from "@/bilesenler/RehberListesi";
 import Satir from "@/bilesenler/Satir";
 import Sss from "@/bilesenler/Sss";
 import { SITE } from "@/site/ayarlar";
-import { duzMetin, fiyatYaz, HIZMETLER, hizmetBul, paketBul } from "@/site/icerik";
+import { duzMetin, fiyatYaz, HIZMET_SAYFALARI, hizmetBul, HIZMETLER, paketBul } from "@/site/icerik";
 import { rehberBul } from "@/site/rehber";
 import { HIZMET_BOLGESI, ISLETME, jsonLd, sayfaMetasi, sayfaVerisi } from "@/site/seo";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return HIZMETLER.map((h) => ({ hizmet: h.adres }));
+  return HIZMET_SAYFALARI.map((h) => ({ hizmet: h.adres }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/hizmetler/[hizmet]">): Promise<Metadata> {

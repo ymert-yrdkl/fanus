@@ -34,7 +34,7 @@ PatiSkor (App Store). Hedef seviye: ziyaretçi "keşke bende de olsa" desin.
 
 - `npm run dev` (:3300) · `npm run build` · `npm run lint` · `npm run typecheck` · `npm run format`. Yeni dinamik sayfadan
   sonra tip hatası çıkarsa `npx next typegen`.
-- `npm run denetim [-- <adres>] [--hizli | --sayfa=/isler | --senaryo]`: bütün sayfalar 9 genişlikte (320-2560) ve 23
+- `npm run denetim [-- <adres>] [--hizli | --sayfa=/isler | --senaryo]`: bütün sayfalar 9 genişlikte (320-2560) ve 22
   etkileşim senaryosu, yaklaşık 2-3 dakika; rapor `.denetim/rapor.md`. Yerelde üretim derlemesine karşı: `npm run build` +
   launch.json `fanus-uretim` (:3400). Her değişiklikten sonra 0 hata. `npm run denetim:lighthouse -- <adres>`.
 - Görseller: `npm run referanslar [kod]` (yayındaki sitelerin uzun ekranları, `public/isler/`), `npm run yakinlar [ad]` (iş
@@ -47,8 +47,8 @@ PatiSkor (App Store). Hedef seviye: ziyaretçi "keşke bende de olsa" desin.
 ## Sayfalar
 
 `/` (ilk ekranda içinde gerçek site duran fanus ve beş hizmet, yayındaki işler, hizmet ve fiyat tahtası, süreç, sorular) ·
-`/hizmetler` · `/hizmetler/[e-ticaret|kurumsal-site|qr-menu|ozel-yazilim|mobil-uygulama]` · `/fiyatlar` · `/isler` ·
-`/isler/[ayyildiz-robotics|dijital-baski-merkezim|emre-pide]` · `/rehber` ve 11 yazı · `/iletisim` (`?paket=` ile seçili
+`/hizmetler` · `/hizmetler/[e-ticaret|kurumsal-site|ozel-yazilim|mobil-uygulama]` · `/fiyatlar` · `/isler` ·
+`/isler/[ayyildiz-robotics|dijital-baski-merkezim|emre-pide]` · `/rehber` ve 9 yazı · `/iletisim` (`?paket=` ile seçili
 gelir) · 404.
 
 İçerik dosyaları: fiyat, paket, hizmet, referans, soru `src/site/icerik.ts`; rehber `src/site/rehber/<yazı>.ts`; iş
@@ -63,12 +63,15 @@ Stil: `globals.css` (token, ortak sınıflar, altbilgi), `ust-menu.css` (üst me
   sayfası, rehbere beş yeni yazı, altı eski yazının güçlendirilmesi, animasyon kütüphanelerinin kalkması. Eski tasarımın
   son sürümü `c768545`. Rakip analizi ve çalışma notları git dışında: `.ekran/yeni-tasarim/`.
 - SEO kuralı: değişiklikler tek pakette çıkar, sonra bir ay dokunulmaz. Son paket yeni tasarımla 25 Aralık 2026'da çıktı;
-  sonraki en erken 25 Ocak 2027 (yanlış bilgi, kırık bağlantı gibi düzeltmeler beklemez). Günlük `seo/olcum-tablosu.md`.
+  sonraki en erken 28 Ocak 2027 (yanlış bilgi, kırık bağlantı gibi düzeltmeler beklemez). Günlük `seo/olcum-tablosu.md`.
 - E-posta: merhaba@fanussoft.com kendi sunucumuzda çalışıyor (26 Aralık 2026, `../posta-sunucusu`). Ters DNS (PTR)
   bekliyor (Yusuf/Ahmet, Hostinger): o olmadan Gmail'e giden postalar spam'e düşebilir.
 - Yayına alma: push sonrası Coolify'da elle Deploy, sonra `npm run indexnow` ve PageSpeed; ayrıntı `docs/yayina-alma.md`.
 - Google hesapları: softfanus@gmail.com (Chrome'un ayrı profili). Search Console mülkü https://fanussoft.com/; doğrulama
   kodu `ayarlar.ts` › `dogrulama.google`, silinmesin.
+- QR menü ayrı ürün: https://menu.fanussoft.com (`../qr-menu`). Buradaki hizmet sayfası, iki rehber yazısı ve ₺9.999'luk
+  paket 28 Aralık 2026'da kalktı, adresleri oraya kalıcı yönlenir (`next.config.ts`; Yusuf: "Hepsini yönlendir"). QR menü
+  kartları duruyor ve oraya gider: fiyatı `icerik.ts` › `QR_MENU`, orada fiyat değişince burada da değiştirilir.
 - Saklanan iş: dinamik QR/NFC hizmeti git stash'te (`git stash list` › "dinamik-qr hizmeti"); eski tasarıma göre yazıldı,
   alınırsa yeniden uyarlanır.
 - Neon ışık YAYINDA (26 Aralık 2026, Yusuf: "yayına alsana neonluyu"): tek dosya `src/app/neon.css`, kuralı
