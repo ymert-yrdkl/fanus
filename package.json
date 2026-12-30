@@ -9,6 +9,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
+    "test": "node --test scripts/hesap.test.mjs",
     "ekran": "node scripts/ekran.mjs",
     "referanslar": "node scripts/referans-gorselleri.mjs",
     "gorseller": "node scripts/gorsel-uret.mjs",

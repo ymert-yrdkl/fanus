@@ -1493,3 +1493,65 @@
     }
   }
 }
+
+/* Rehber yazısının başındaki hesap aracı (Araclar.tsx) */
+.arac {
+  margin-bottom: clamp(3rem, 4.4vw, 4.75rem);
+}
+.arac-alanlar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+.yazi-govde .arac-not {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  color: var(--color-soluk);
+}
+.arac-sonuc,
+.arac-barkod {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+.arac-sonuc dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  padding-block: 0.625rem;
+  border-top: 1px solid var(--color-cizgi);
+}
+.arac-sonuc dl > div:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.arac-sonuc dd {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.arac-sonuc dl > div:first-child dd {
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+.arac-barkod {
+  display: grid;
+  place-items: center;
+  min-height: 16rem;
+  background: #ffffff;
+  border: 1px solid var(--color-cizgi-guclu);
+  color: #070b16;
+}
+.arac-barkod svg {
+  width: 100%;
+  max-width: 24rem;
+  height: auto;
+}
+/* Tarayıcının kendi oku kenara yapışık duruyor */
+select.alan {
+  padding-right: 3rem;
+  appearance: none;
+  background: var(--color-zemin)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23070b16' stroke-width='2'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E")
+    no-repeat right 1.125rem center / 1rem;
+}

@@ -48,7 +48,7 @@ PatiSkor (App Store). Hedef seviye: ziyaretçi "keşke bende de olsa" desin.
 
 `/` (ilk ekranda içinde gerçek site duran fanus ve beş hizmet, yayındaki işler, hizmet ve fiyat tahtası, süreç, sorular) ·
 `/hizmetler` · `/hizmetler/[e-ticaret|kurumsal-site|ozel-yazilim|mobil-uygulama]` · `/fiyatlar` · `/isler` ·
-`/isler/[ayyildiz-robotics|dijital-baski-merkezim|emre-pide]` · `/rehber` ve 9 yazı · `/iletisim` (`?paket=` ile seçili
+`/isler/[ayyildiz-robotics|dijital-baski-merkezim|emre-pide]` · `/rehber` ve 14 yazı (dördü hesap aracı: `Araclar.tsx`, hesap `src/site/hesap.ts`, `npm test`) · `/iletisim` (`?paket=` ile seçili
 gelir) · 404.
 
 İçerik dosyaları: fiyat, paket, hizmet, referans, soru `src/site/icerik.ts`; rehber `src/site/rehber/<yazı>.ts`; iş

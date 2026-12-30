@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, CaretDown } from "@phosphor-icons/react/dist/ssr";
+import Arac from "@/bilesenler/Araclar";
 import Cagri from "@/bilesenler/Cagri";
 import EnDusukFiyat from "@/bilesenler/EnDusukFiyat";
 import IlgiliIs from "@/bilesenler/IlgiliIs";
@@ -131,6 +132,7 @@ export default async function RehberYazisiSayfasi({ params }: PageProps<"/rehber
             </summary>
             {icindekiler}
           </details>
+          {y.arac && <Arac kod={y.arac} />}
           <p className="kisa-cevap">
             <b>Kısa cevap:</b> <Satir metin={y.kisaCevap} />
           </p>

@@ -23,22 +23,27 @@ tamamlamasından (17 Aralık 2026). Başlık ve açıklama `src/site/seo.ts` ›
 sayfalarınınki `src/site/icerik.ts` › `seoBasligi`, `seoAciklamasi`, rehberinki `src/site/rehber/<yazı>.ts`, iş
 sayfalarınınki `src/site/isler/<iş>.ts`.
 
-| Sayfa                           | Ana arama                                          | Başlık                                            |
-| ------------------------------- | -------------------------------------------------- | ------------------------------------------------- |
-| `/`                             | web sitesi yaptırma                                | Web Sitesi Yaptırma, E-ticaret ve Özel Yazılım    |
-| `/hizmetler`                    | web tasarım ve yazılım hizmetleri                  | Web Tasarım ve Yazılım Hizmetleri                 |
-| `/hizmetler/e-ticaret`          | e-ticaret sitesi yaptırma, fiyatları               | E-ticaret Sitesi Yaptırma ve Fiyatı               |
-| `/hizmetler/kurumsal-site`      | kurumsal web sitesi yaptırma, fiyatları, paketleri | Kurumsal Web Sitesi Yaptırma ve Fiyatları         |
-| `/hizmetler/ozel-yazilim`       | yazılım yaptırmak, özel yazılım, otomasyon         | Özel Yazılım Yaptırma ve İş Otomasyonu            |
-| `/hizmetler/mobil-uygulama`     | mobil uygulama yaptırma                            | Mobil Uygulama Yaptırma: iOS ve Android           |
-| `/fiyatlar`                     | web sitesi fiyatları (yıl)                         | Web Sitesi Fiyatları (yıl): Kurumsal ve E-ticaret |
-| `/isler`                        | web sitesi örnekleri, referanslar                  | Web Sitesi Örnekleri ve Referanslar               |
-| `/rehber`                       | web sitesi, e-ticaret ve yazılım rehberi           | Web Sitesi, E-ticaret ve Yazılım Rehberi          |
-| `/isler/ayyildiz-robotics`      | üretici firma sitesi, parça kataloğu örneği        | Üretici Firma Sitesi Örneği: Ayyıldız Robotics    |
-| `/isler/dijital-baski-merkezim` | e-ticaret sitesi örneği                            | E-ticaret Sitesi Örneği: Dijital Baskı Merkezim   |
-| `/isler/emre-pide`              | restoran web sitesi, QR menü örneği                | Restoran Web Sitesi ve QR Menü Örneği: Emre Pide  |
-| `/rehber/<yazı>`                | bilgi arayan sorular ("ne kadar", "neler gerekir") | yazının kendi başlığı                             |
-| `/iletisim`                     | teklif                                             | İletişim ve Teklif Al                             |
+| Sayfa                                 | Ana arama                                          | Başlık                                             |
+| ------------------------------------- | -------------------------------------------------- | -------------------------------------------------- |
+| `/`                                   | web sitesi yaptırma                                | Web Sitesi Yaptırma, E-ticaret ve Özel Yazılım     |
+| `/hizmetler`                          | web tasarım ve yazılım hizmetleri                  | Web Tasarım ve Yazılım Hizmetleri                  |
+| `/hizmetler/e-ticaret`                | e-ticaret sitesi yaptırma, fiyatları               | E-ticaret Sitesi Yaptırma ve Fiyatı                |
+| `/hizmetler/kurumsal-site`            | kurumsal web sitesi yaptırma, fiyatları, paketleri | Kurumsal Web Sitesi Yaptırma ve Fiyatları          |
+| `/hizmetler/ozel-yazilim`             | yazılım yaptırmak, özel yazılım, otomasyon         | Özel Yazılım Yaptırma ve İş Otomasyonu             |
+| `/hizmetler/mobil-uygulama`           | mobil uygulama yaptırma                            | Mobil Uygulama Yaptırma: iOS ve Android            |
+| `/fiyatlar`                           | web sitesi fiyatları (yıl)                         | Web Sitesi Fiyatları (yıl): Kurumsal ve E-ticaret  |
+| `/isler`                              | web sitesi örnekleri, referanslar                  | Web Sitesi Örnekleri ve Referanslar                |
+| `/rehber`                             | web sitesi, e-ticaret ve yazılım rehberi           | Web Sitesi, E-ticaret ve Yazılım Rehberi           |
+| `/isler/ayyildiz-robotics`            | üretici firma sitesi, parça kataloğu örneği        | Üretici Firma Sitesi Örneği: Ayyıldız Robotics     |
+| `/isler/dijital-baski-merkezim`       | e-ticaret sitesi örneği                            | E-ticaret Sitesi Örneği: Dijital Baskı Merkezim    |
+| `/isler/emre-pide`                    | restoran web sitesi, QR menü örneği                | Restoran Web Sitesi ve QR Menü Örneği: Emre Pide   |
+| `/rehber/<yazı>`                      | bilgi arayan sorular ("ne kadar", "neler gerekir") | yazının kendi başlığı                              |
+| `/rehber/etbis-kaydi`                 | etbis kaydı, etbis kayıt zorunluluğu               | ETBİS Kaydı Nasıl Yapılır, Kimlere Zorunlu? (2027) |
+| `/rehber/trendyol-komisyon-hesaplama` | trendyol komisyon hesaplama                        | Trendyol Komisyon Hesaplama ve Kâr Hesabı          |
+| `/rehber/kdv-hesaplama`               | kdv hesaplama, kdv dahil / hariç                   | KDV Hesaplama: KDV Dahil ve Hariç Tutar Bulma      |
+| `/rehber/desi-hesaplama`              | desi hesaplama                                     | Desi Hesaplama: Kargo Desisi Nasıl Hesaplanır?     |
+| `/rehber/barkod-olusturma`            | barkod oluşturma                                   | Barkod Oluşturma: Ücretsiz EAN-13 ve Code 128      |
+| `/iletisim`                           | teklif                                             | İletişim ve Teklif Al                              |
 
 Kurallar:
 
@@ -61,7 +66,7 @@ Kurallar:
   sitesi nedir, kimler yaptırmalı?" gibi bir soru ve ilk cümlesinde cevap veren iki paragraf. Google ve yapay zekâ
   aramaları sayfanın başındaki, kendi başına anlaşılan bu tür bölümleri alıntılar. Her hizmette 5 soru-cevap;
   bölüm başlıklarında hizmetin adı ("Kurumsal web sitesi fiyatları.").
-- **Rehber** (`/rehber`, `src/site/rehber/`, her yazı ayrı dosya): 9 yazı (28 Aralık 2026'da iki QR menü yazısı menu.fanussoft.com'a yönlendi). 25 Aralık 2026'da beşi eklendi (QR menü
+- **Rehber** (`/rehber`, `src/site/rehber/`, her yazı ayrı dosya): 14 yazı (30 Aralık 2026'da dört araç ve ETBİS yazısı eklendi; 28 Aralık 2026'da iki QR menü yazısı menu.fanussoft.com'a yönlendi). 25 Aralık 2026'da beşi eklendi (QR menü
   zorunlu mu, e-ticaret sitesi maliyeti, üretici firma sitesi, yaptırırken dikkat edilecekler, site yenileme), altı
   eskisi güçlendirildi: her yazı başlıktaki soruya cevap veren "Kısa cevap" kutusuyla açılır, tablo ve gerçek
   işlerden ekran görüntüsü taşır, sonunda bir hizmete ve bir işe bağlanır. Yasal bilgiler resmî kaynaklı; kaynak
@@ -95,6 +100,15 @@ Kurallar:
 - **Doğrulama etiketleri**: `src/site/ayarlar.ts` › `dogrulama` (Google, Bing, Yandex). Boşken yazılmaz.
 - **Hız**: sitede animasyon kütüphanesi ve 3B yok (25 Aralık 2026), hareket CSS; yazı tipleri kendi sunucumuzdan ve
   küçültülmüş; görseller önceden boylanmış AVIF ve WebP. Ayrıntı CLAUDE.md'de.
+
+## Trafik sayfaları (30 Aralık 2026)
+
+Hizmet aramalarının Türkiye'deki toplamı küçük; gösterimi büyütmek için e-ticaret yapacak işletmenin zaten aradığı
+hesaplara sayfa açıldı (Google Trends, son 12 ay: "kdv hesaplama" "web tasarım"ın yaklaşık dört katı aranıyor;
+"etbis" 18 Aralık'ta haberlerle birden arttı). Dört araç tarayıcıda çalışır, veri göndermez.
+
+**Ayda bir yeniden okunacaklar**: Trendyol hizmet bedeli ve kargo baremi (`trendyol-komisyon-hesaplama.ts`), her Aralık
+ETBİS cezaları ve KEP ücreti (`etbis-kaydi.ts`), KDV oranları. Tutar değişince `guncelleme` ve `kaynaklar.kontrol` de değişir.
 
 ## Sıradaki site işleri (bilgi ya da onay gerektirir)
 

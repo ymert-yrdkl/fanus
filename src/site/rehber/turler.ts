@@ -9,6 +9,9 @@ export type RehberTablosu = {
   satirlar: string[][];
 };
 
+/** Yazının başında çalışan hesap aracı (src/bilesenler/Araclar.tsx) */
+export type AracKodu = "kdv" | "desi" | "trendyol" | "barkod";
+
 /** Metinlerde iç bağlantı: [metin](/yol) */
 export type RehberBolumu = {
   baslik: string;
@@ -35,6 +38,7 @@ export type RehberYazisi = {
   ilgiliHizmet: HizmetAdresi;
   /** Yazının anlattığını yapan, yayındaki iş (REFERANSLAR kodu) */
   ilgiliIs?: string;
+  arac?: AracKodu;
   bolumler: RehberBolumu[];
   sss: { soru: string; cevap: string }[];
   /** Yasal yazılarda görünen kaynak listesi ve bilgilerin son kontrol edildiği gün */

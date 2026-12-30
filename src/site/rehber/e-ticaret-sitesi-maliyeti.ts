@@ -97,8 +97,8 @@ const yazi: RehberYazisi = {
     {
       baslik: "Kargo ve iadeden sonra bir siparişten size ne kalır?",
       paragraflar: [
-        "Satış fiyatından KDV'yi, ürünün maliyetini, kart komisyonunu, kargoyu, paketi ve o satışa düşen reklam giderini çıkarın. Kalanı yıllık sipariş sayınızla çarpın; muhasebe, yenileme ve alan adı gibi sabit giderleri karşılamıyorsa ürün fiyatını ya da ücretsiz kargo sınırını yükseltin.",
-        "Kargoda paketin kapladığı yer de ücretlenir. Kutunun enini, boyunu ve yüksekliğini santimetre olarak çarpıp 3000'e bölün; çıkan sayı desidir. Firmalar genellikle kilo ile desiden büyük olanı esas alır: 30 × 20 × 15 cm'lik bir kutu, içindeki ürün yarım kilo olsa bile 3 desi sayılır.",
+        "Satış fiyatından [KDV'yi](/rehber/kdv-hesaplama), ürünün maliyetini, kart komisyonunu, kargoyu, paketi ve o satışa düşen reklam giderini çıkarın. Kalanı yıllık sipariş sayınızla çarpın; muhasebe, yenileme ve alan adı gibi sabit giderleri karşılamıyorsa ürün fiyatını ya da ücretsiz kargo sınırını yükseltin.",
+        "Kargoda paketin kapladığı yer de ücretlenir. Kutunun enini, boyunu ve yüksekliğini santimetre olarak çarpıp 3000'e bölün; çıkan sayı [desidir](/rehber/desi-hesaplama). Firmalar genellikle kilo ile desiden büyük olanı esas alır: 30 × 20 × 15 cm'lik bir kutu, içindeki ürün yarım kilo olsa bile 3 desi sayılır.",
         "İadede bu gider ikiye katlanabilir. 1 Ocak 2026'dan beri bireysel müşteri, 14 gün içinde vazgeçtiği ürünü sizin belirttiğiniz kargo firmasıyla geri gönderirse kargo ücreti ödemez. Siparişte ondan aldığınız kargo ücretini de geri verirsiniz. Kuralın ayrıntısı [satışa başlamadan önce gerekenler yazısında](/rehber/e-ticaret-sitesi-kurmak-icin-gerekenler). Kargo firmasından teklif alırken gönderinin, iadenin ve kapıda ödeme tahsilatının ücretini ayrı ayrı sorun.",
       ],
     },
@@ -166,12 +166,12 @@ const yazi: RehberYazisi = {
     {
       soru: "ETBİS kaydı ve KEP adresi için ne öderim?",
       cevap:
-        "ETBİS kaydı ücretsizdir. Kayıttan önce almanız gereken KEP (kayıtlı elektronik posta) adresi ise ücretlidir; PTT'nin 4 Ocak 2027'de başlayan tarifesinde yıllık abonelik 265 TL.",
+        "[ETBİS kaydı](/rehber/etbis-kaydi) ücretsizdir. Kayıttan önce almanız gereken KEP (kayıtlı elektronik posta) adresi ise ücretlidir; PTT'nin 4 Ocak 2027'de başlayan tarifesinde yıllık abonelik 265 TL.",
     },
     {
       soru: "Pazaryerinde satıyorum, kendi sitemde komisyon öder miyim?",
       cevap:
-        "Pazaryeri komisyonu ödemezsiniz, kart komisyonu kalır. Buna karşılık müşteriyi siteye siz getirirsiniz; pazaryerine vermediğiniz payın bir kısmı reklama gidebilir.",
+        "[Pazaryeri komisyonu](/rehber/trendyol-komisyon-hesaplama) ödemezsiniz, kart komisyonu kalır. Buna karşılık müşteriyi siteye siz getirirsiniz; pazaryerine vermediğiniz payın bir kısmı reklama gidebilir.",
     },
     {
       soru: "Abonelikle başlayıp sonra kendi siteme geçebilir miyim?",
